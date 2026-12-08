@@ -81,7 +81,7 @@ a:focus-visible, summary:focus-visible {
 }
 .wordmark-qa { margin-left: .08em; color: var(--petrol); }
 .signature-q { display: inline-block; width: 1.12em; height: 1.12em; vertical-align: -.26em; margin-inline: -.08em -.08em; }
-.signature-a { display: inline-block; position: relative; top: .13em; margin-left: -.49em; }
+.signature-a { display: inline-block; position: relative; top: -.07em; margin-left: -.24em; }
 .header-tag { color: var(--muted); font-size: .89rem; white-space: nowrap; }
 .main-nav, .languages {
   display: flex;
