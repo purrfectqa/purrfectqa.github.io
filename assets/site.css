@@ -215,7 +215,7 @@ dd { color: var(--muted); }
 .severity { color: var(--error); font-weight: 650; font-size: .93rem; white-space: nowrap; }
 .report h3 { margin-block: .82rem; font-size: clamp(1.75rem, 2.75vw, 2.7rem); line-height: 1.1; }
 .report-facts { display: grid; gap: .7rem; font-size: 1rem; }
-.report-facts div { display: grid; grid-template-columns: minmax(5rem, .23fr) minmax(0, 1fr); gap: .7rem; }
+.report-facts div { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: .7rem; }
 .report details { border-top: 1px solid var(--line); margin-top: 1rem; font-size: 1rem; }
 .report summary { padding-top: .65rem; color: var(--petrol); font-weight: 650; cursor: pointer; }
 .report summary:hover { text-decoration: underline; }
@@ -281,6 +281,7 @@ dd { color: var(--muted); }
   .offer { grid-template-columns: 1fr; gap: .7rem; padding-block: 1.55rem 1.75rem; }
   .offer-meta { display: flex; align-items: baseline; gap: .8rem; grid-row: auto; }
   .offer-detail { grid-column: 1; }
+  .report-facts div { grid-template-columns: 1fr; gap: 0; }
   .site-footer { display: grid; gap: .15rem; }
   .site-footer .text-link { justify-self: start; }
 }
@@ -288,7 +289,6 @@ dd { color: var(--muted); }
   h1#hero-title { font-size: 2.7rem; }
   .trace-events li { gap: .22rem; }
   .trace-events li:not(:last-child)::after { left: 3.62rem; }
-  .report-facts div { grid-template-columns: 1fr; gap: 0; }
   .offer dl div { grid-template-columns: 1fr; gap: .15rem; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
