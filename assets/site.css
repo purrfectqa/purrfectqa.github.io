@@ -80,7 +80,7 @@ a:focus-visible, summary:focus-visible {
   letter-spacing: -.045em;
 }
 .wordmark-qa { margin-left: .08em; color: var(--petrol); }
-.signature-q { font-feature-settings: "ss01" 1; }
+.signature-q { display: inline-block; width: 1.12em; height: 1.12em; vertical-align: -.26em; margin-inline: -.08em -.08em; }
 .header-tag { color: var(--muted); font-size: .89rem; white-space: nowrap; }
 .main-nav, .languages {
   display: flex;
