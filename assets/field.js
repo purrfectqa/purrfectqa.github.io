@@ -243,7 +243,7 @@ async function switchLanguage(url, pushHistory = true) {
   const controller = new AbortController();
   languageRequest = controller;
   try {
-    const response = await fetch(url.href, { signal: controller.signal, mode: 'same-origin' });
+    const response = await fetch(url.href, { signal: controller.signal, mode: 'same-origin', cache: 'no-cache' });
     if (!response.ok) throw new Error('Language page is unavailable.');
     const next = new DOMParser().parseFromString(await response.text(), 'text/html');
     const nextConfig = JSON.parse(next.querySelector('#page-config').textContent);
