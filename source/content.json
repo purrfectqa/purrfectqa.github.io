@@ -1,0 +1,228 @@
+{
+  "email": "purrfectqa.consulting@gmail.com",
+  "name": "Tatiana Kashitsyna",
+  "linkedin": "https://www.linkedin.com/in/panipanda/",
+  "palettes": {
+    "petrol": {
+      "name": "Petrol and peony",
+      "description": "Dark petrol with a peony accent.",
+      "background": "#10252e",
+      "surface": "#18313a",
+      "ink": "#f3eee6",
+      "muted": "#bac9cb",
+      "accent": "#f1a0ba",
+      "line": "#7c9398",
+      "scheme": "dark"
+    }
+  },
+  "en": {
+    "skip": "Skip to content",
+    "role": "Independent senior QA",
+    "location": "Belgrade, working remotely",
+    "since": "In software QA since 2016",
+    "copy": "Copy email",
+    "copied": "Email copied.",
+    "copyFailed": "Please copy the address shown here.",
+    "work": "Selected work",
+    "about": "About me",
+    "language": "Language",
+    "photoAlt": "Tatiana Kashitsyna",
+    "legal": "Tatiana Kashitsyna PR Beograd · MB 66761002 · PIB 113351005",
+    "backgroundLink": "Professional background",
+    "aboutText": "My experience spans banking, trading, streaming, adtech and SaaS across web, mobile, desktop and Smart TV.",
+    "aboutMore": "I have tested payments and wallet integrations, real-time data and AI features. My banking work also includes a core banking migration to Temenos.",
+    "cases": {
+      "team": {
+        "short": "A QA team for three products",
+        "title": "Building a QA team around three different products.",
+        "context": "Three products had different release cycles, team structures and levels of QA maturity.",
+        "action": "I helped hire and onboard QA engineers, supported mentoring, and built regression scope, release processes and defect workflows for each product.",
+        "result": "A QA team was hired and onboarded for three products, with a testing approach adapted to each one.",
+        "relevance": "For a growing team, I can help define testing responsibilities and a workable QA process around the product.",
+        "resultLabel": "People and practice"
+      },
+      "regression": {
+        "short": "Regression coverage from scratch",
+        "title": "A regression model for an existing product.",
+        "context": "An existing product needed documented manual regression coverage.",
+        "action": "I built the regression model from scratch and wrote manual test cases for the project’s regression scenarios.",
+        "result": "Manual test cases covered around 90% of those scenarios.",
+        "relevance": "For a release review, this experience helps me define a testing scope from the product’s behaviour and the changes being made.",
+        "resultLabel": "Scenario coverage"
+      },
+      "tooling": {
+        "short": "Claude Code workflows for QA",
+        "title": "Improving the tools used for QA work.",
+        "context": "Test cases, bug reports, requirements tracking and release work needed clearer workflows.",
+        "action": "I contributed to developing QA tooling with Claude Code and improved its workflows and skills.",
+        "result": "Test cases and bug reports became clearer. The team could understand and follow the release process more easily.",
+        "relevance": "I use tools to make QA work more consistent and easier to review. Their output still needs checking against requirements and actual product behaviour.",
+        "resultLabel": "Clearer work"
+      }
+    },
+    "title": "Product QA before release.",
+    "intro": "I review requirements and test web, mobile and APIs. You get reproducible findings and a record of what was checked.",
+    "audience": "For founders and CTOs preparing a release.",
+    "workNav": "Work",
+    "aboutNav": "About",
+    "contactNav": "Discuss your release",
+    "choose": "Choose an area to explore.",
+    "scopeLabel": "Areas of review",
+    "deliverable": "What you get",
+    "scopeAction": "Discuss this scope",
+    "close": "Close",
+    "closeLabel": "Close this window",
+    "back": "Back to the review",
+    "identityLink": "Read about my work",
+    "workTitle": "Selected QA work",
+    "roleLabel": "My contribution",
+    "resultLabel": "Result",
+    "aboutTitle": "Tatiana Kashitsyna",
+    "aboutLead": "QA engineer and QA lead. In software QA since 2016.",
+    "aboutScope": "I work independently on release reviews, product testing and defect investigation. You discuss the scope and findings directly with me.",
+    "contactTitle": "Discuss your release.",
+    "contactIntro": "Send me a product link, a short description of the changes and your release date. If you have a specific concern, include it.",
+    "agreement": "I’ll review the details and propose a scope, timeframe and fee.",
+    "scopes": {
+      "requirements": {
+        "title": "Requirements",
+        "heading": "Clarify what the product should do.",
+        "body": "I review acceptance criteria, conflicting rules and missing decisions with your team, then turn the agreed behaviour into test scenarios.",
+        "output": "Open questions, a defined test scope and coverage notes."
+      },
+      "journeys": {
+        "title": "User journeys",
+        "heading": "Test beyond the expected path.",
+        "body": "I check agreed journeys across web, mobile and APIs, including interruptions, repeated actions, invalid input and recovery.",
+        "output": "Defects with reproduction steps and evidence, plus a record of the scenarios checked."
+      },
+      "regression": {
+        "title": "Regression",
+        "heading": "Check what this change could break.",
+        "body": "I review the impact of a change and the existing checks, then define regression coverage for the release. The review also records what remains outside its scope.",
+        "output": "A prioritised regression scope, coverage gaps and remaining risks."
+      },
+      "integrations": {
+        "title": "Integrations",
+        "heading": "Follow the action across systems.",
+        "body": "I trace a user action through APIs, events and available logs, checking failures, retries and inconsistent state across connected services.",
+        "output": "A flow map, reproducible findings and clear coverage limits."
+      },
+      "tooling": {
+        "title": "AI tooling",
+        "heading": "AI tools that follow your QA process.",
+        "body": "I adapt tools such as Claude Code to requirements tracking, test cases, bug reports and release preparation. I refine prompts and skills, and define checks against your product’s requirements.",
+        "output": "Configured workflows, reusable skills and a documented review process."
+      }
+    },
+    "toolingContact": {
+      "title": "Discuss your QA workflow.",
+      "intro": "Tell me how your team works, which tools you use and what you want to improve. Include any deadlines or constraints."
+    }
+  },
+  "sr": {
+    "skip": "Pređi na sadržaj",
+    "role": "Nezavisna senior QA inženjerka",
+    "location": "Beograd, rad na daljinu",
+    "since": "U testiranju softvera od 2016.",
+    "copy": "Kopiraj email",
+    "copied": "Email je kopiran.",
+    "copyFailed": "Kopirajte prikazanu adresu.",
+    "work": "Odabrani projekti",
+    "about": "O meni",
+    "language": "Jezik",
+    "photoAlt": "Tatiana Kashitsyna",
+    "legal": "Tatiana Kashitsyna PR Beograd · MB 66761002 · PIB 113351005",
+    "backgroundLink": "Profesionalno iskustvo",
+    "aboutText": "Imam iskustvo u bankarstvu, trgovanju, strimingu, adtech-u i SaaS-u, na vebu, mobilnim uređajima, desktopu i Smart TV-u.",
+    "aboutMore": "Testirala sam plaćanja, integracije digitalnih novčanika, podatke u realnom vremenu i AI funkcije. Rad u bankarstvu uključuje i migraciju centralnog bankarskog sistema na Temenos.",
+    "cases": {
+      "team": {
+        "short": "QA tim za tri proizvoda",
+        "title": "QA tim za tri različita proizvoda.",
+        "context": "Tri proizvoda imala su različite cikluse objavljivanja, organizaciju timova i nivoe QA zrelosti.",
+        "action": "Učestvovala sam u zapošljavanju i uvođenju QA inženjera u posao, pružala mentorstvo i za svaki proizvod gradila obim regresije, procese objavljivanja i rad sa greškama.",
+        "result": "QA tim je zaposlen i uveden u posao za tri proizvoda, uz pristup testiranju prilagođen svakom od njih.",
+        "relevance": "Timu koji raste mogu da pomognem da definiše odgovornosti za testiranje i primenljiv QA proces prema potrebama proizvoda.",
+        "resultLabel": "Ljudi i praksa"
+      },
+      "regression": {
+        "short": "Regresiona pokrivenost od nule",
+        "title": "Regresioni model za postojeći proizvod.",
+        "context": "Postojećem proizvodu bila je potrebna dokumentovana ručna regresiona pokrivenost.",
+        "action": "Izgradila sam regresioni model od nule i napisala ručne testove za regresione scenarije projekta.",
+        "result": "Ručni testovi pokrivali su oko 90% tih scenarija.",
+        "relevance": "Pri proveri izdanja, ovo iskustvo mi pomaže da definišem obim testiranja na osnovu ponašanja proizvoda i planiranih izmena.",
+        "resultLabel": "Pokrivenost scenarija"
+      },
+      "tooling": {
+        "short": "Claude Code tokovi rada za QA",
+        "title": "Unapređivanje alata za QA rad.",
+        "context": "Testovima, prijavama grešaka, praćenju zahteva i pripremi izdanja bili su potrebni jasniji tokovi rada.",
+        "action": "Učestvovala sam u razvoju QA alata uz Claude Code i unapređivala tokove rada i skills.",
+        "result": "Testovi i prijave grešaka postali su jasniji. Timu je bilo lakše da razume i prati proces pripreme izdanja.",
+        "relevance": "Alate koristim da QA rad bude dosledniji i lakši za pregled. Rezultate i dalje treba proveriti prema zahtevima i stvarnom ponašanju proizvoda.",
+        "resultLabel": "Jasniji rad"
+      }
+    },
+    "title": "Provera proizvoda pre objavljivanja.",
+    "intro": "Pregledam zahteve i testiram veb, mobilne aplikacije i API-je. Dobijate nalaze sa koracima za reprodukciju i pregled onoga što je provereno.",
+    "audience": "Za osnivače i CTO-ove koji pripremaju izdanje.",
+    "workNav": "Projekti",
+    "aboutNav": "O meni",
+    "contactNav": "Razgovarajmo o izdanju",
+    "choose": "Izaberite oblast koju treba proveriti.",
+    "scopeLabel": "Oblasti provere",
+    "deliverable": "Šta dobijate",
+    "scopeAction": "Razgovarajmo o ovoj proveri",
+    "close": "Zatvori",
+    "closeLabel": "Zatvori ovaj prozor",
+    "back": "Nazad na proveru",
+    "identityLink": "Pročitajte o mom radu",
+    "workTitle": "Odabrani QA projekti",
+    "roleLabel": "Moj doprinos",
+    "resultLabel": "Rezultat",
+    "aboutTitle": "Tatiana Kashitsyna",
+    "aboutLead": "QA inženjerka i vođa QA tima. U testiranju softvera od 2016.",
+    "aboutScope": "Samostalno radim na proverama izdanja, testiranju proizvoda i istraživanju grešaka. Sa mnom direktno razgovarate o obimu i nalazima.",
+    "contactTitle": "Razgovarajmo o vašem izdanju.",
+    "contactIntro": "Pošaljite mi link do proizvoda, kratak opis izmena i planirani datum objavljivanja. Ako vas nešto posebno brine, navedite i to.",
+    "agreement": "Pregledaću detalje i predložiti obim provere, rok i cenu.",
+    "scopes": {
+      "requirements": {
+        "title": "Zahtevi",
+        "heading": "Razjasnimo šta proizvod treba da radi.",
+        "body": "Sa vašim timom pregledam kriterijume prihvatanja, protivrečna pravila i nedostajuće odluke, a dogovoreno ponašanje pretvaram u test scenarije.",
+        "output": "Otvorena pitanja, definisan obim testiranja i pregled pokrivenosti."
+      },
+      "journeys": {
+        "title": "Korisnički tokovi",
+        "heading": "Provera van očekivanog toka.",
+        "body": "Proveravam dogovorene tokove na vebu, telefonu i kroz API-je, uključujući prekide, ponovljene radnje, neispravne podatke i oporavak.",
+        "output": "Greške sa koracima za reprodukciju i dokazima, uz pregled proverenih scenarija."
+      },
+      "regression": {
+        "title": "Regresija",
+        "heading": "Šta ova izmena može da pokvari?",
+        "body": "Pregledam uticaj izmene i postojeće provere, a zatim definišem regresionu pokrivenost za izdanje. Beležim i ono što ostaje van obima provere.",
+        "output": "Obim regresije po prioritetu, nedostaci u pokrivenosti i preostali rizici."
+      },
+      "integrations": {
+        "title": "Integracije",
+        "heading": "Pratimo radnju kroz povezane sisteme.",
+        "body": "Pratim korisničku radnju kroz API-je, događaje i dostupne logove. Proveravam greške, ponovne pokušaje i neusaglašena stanja između servisa.",
+        "output": "Mapa toka, nalazi sa koracima za reprodukciju i jasne granice pokrivenosti."
+      },
+      "tooling": {
+        "title": "AI alati",
+        "heading": "AI alati prilagođeni vašem QA procesu.",
+        "body": "Prilagođavam alate poput Claude Code-a vašem radu sa zahtevima, testovima, prijavama grešaka i izdanjima. Podešavam promptove i radna uputstva, kao i proveru rezultata prema zahtevima proizvoda.",
+        "output": "Podešeni tokovi rada, uputstva za ponovnu upotrebu i dokumentovan postupak provere rezultata."
+      }
+    },
+    "toolingContact": {
+      "title": "Razgovarajmo o vašem QA procesu.",
+      "intro": "Opišite kako vaš tim radi, koje alate koristite i šta želite da poboljšate. Navedite i eventualne rokove ili ograničenja."
+    }
+  }
+}

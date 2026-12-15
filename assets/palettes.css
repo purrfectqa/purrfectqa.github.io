@@ -1,0 +1,9 @@
+body[data-palette="petrol"] {
+  color-scheme: dark;
+  --background: #10252e;
+  --surface: #18313a;
+  --ink: #f3eee6;
+  --muted: #bac9cb;
+  --accent: #f1a0ba;
+  --line: #7c9398;
+}

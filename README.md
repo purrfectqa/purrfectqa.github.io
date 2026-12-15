@@ -1,0 +1,38 @@
+# PurrfectQA
+
+Independent QA consulting by Tatiana Kashitsyna. The site provides English and Serbian versions, five service areas, selected work, professional background, and direct contact details.
+
+## Build
+
+Python 3.9 or later is required. No third-party Python packages are needed.
+
+```sh
+python source/build.py
+```
+
+The builder generates eight HTML pages, the palette stylesheet, `robots.txt`, and `sitemap.xml`. Generated files are committed because GitHub Pages publishes the repository root.
+
+## Local preview
+
+```sh
+python -m http.server 8769 --bind 127.0.0.1
+```
+
+Open `http://127.0.0.1:8769/` or `http://127.0.0.1:8769/sr/`.
+
+## Editing
+
+- `source/content.json`: English and Serbian copy, contact details, and palette values.
+- `source/build.py`: shared HTML templates and production metadata.
+- `assets/field.css`: typography, header, responsive spacing, dialogs, and shared components.
+- `assets/layout.css`: the approved desktop service layout.
+- `assets/field.js`: service selection, language links, accessible dialogs, and email copying.
+- `assets/fonts/`: locally served Geologica and Petrona fonts with their license files.
+
+The portrait and original cat-Q geometry are retained. The palette uses petrol `#10252e`, peony `#f1a0ba`, and warm white `#f3eee6`. Social previews use the approved wordmark.
+
+## Deployment
+
+GitHub Pages serves the `main` branch from the repository root at https://purrfectqa.github.io/. Changes to `main` trigger the existing Pages deployment. `.nojekyll` keeps the site as plain static files. No external font service, analytics, contact backend, or package installation is required.
+
+The comparison gallery and rejected design variants are not included in production. Technical comments, documentation, and commit messages use English. Public site content remains English and Serbian Latin.

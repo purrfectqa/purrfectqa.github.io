@@ -1,0 +1,103 @@
+@media (min-width: 861px) {
+  body[data-layout] .topic-field {
+    min-height: 0;
+  }
+  body[data-layout] .topic {
+    grid-area: auto;
+    justify-self: start;
+    margin: 0;
+    transform: none;
+  }
+
+  /* Shared rows align services with the introduction without a guessed offset. */
+  body[data-layout="side"] .field-main {
+    grid-template-rows: repeat(4, auto);
+    row-gap: 0;
+    align-content: start;
+  }
+  body[data-layout="side"] .field-main > .introduction { display: contents; }
+  body[data-layout="side"] .introduction > h1 { grid-column: 1; grid-row: 1; }
+  body[data-layout="side"] .introduction > .intro-copy { grid-column: 1; grid-row: 2; }
+  body[data-layout="side"] .introduction > .audience { grid-column: 1; grid-row: 3; }
+  body[data-layout="side"] .introduction > .identity { grid-column: 1; grid-row: 4; align-self: end; }
+  body[data-layout="side"] .field-main .identity { align-items: flex-end; }
+  body[data-layout="side"] .field-main > .review-workspace {
+    grid-column: 2;
+    grid-row: 2 / span 3;
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    margin-top: -32px;
+  }
+  body[data-layout="side"] .field-main .desktop-workspace {
+    flex: 1;
+    align-items: stretch;
+  }
+  body[data-layout="side"] .field-main .topic-field { align-self: start; }
+  .js body[data-layout="side"] .field-main .scope-reading {
+    display: flex;
+    flex-direction: column;
+  }
+  .js body[data-layout="side"] .field-main .scope-pane[data-active] {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+  .js body[data-layout="side"] .field-main .scope-actions {
+    margin-top: auto;
+    padding-top: 16px;
+  }
+  body[data-layout="side"] .field-main .scope-contact {
+    min-height: 44px;
+    font-size: 13px;
+    line-height: 1.8;
+  }
+  body[data-layout="side"] .desktop-workspace {
+    display: grid;
+    grid-template-columns: minmax(145px, .38fr) minmax(0, 1fr);
+    column-gap: 32px;
+    align-items: start;
+  }
+  body[data-layout="side"] .topic-field {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  body[data-layout="side"] .topic {
+    font-size: clamp(19px, 1.55vw, 23px);
+    min-height: 48px;
+    align-items: flex-start;
+    white-space: normal;
+    line-height: 1.4;
+    letter-spacing: -.02em;
+  }
+  body[data-layout="side"] .scope-reading {
+    padding-top: 8px;
+    margin-top: 0;
+  }
+  body[data-layout="side"] .scope-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+  }
+
+  @media (max-width: 1130px) {
+    body[data-layout="side"] .field-main {
+      grid-template-columns: minmax(0, .9fr) minmax(0, 1.3fr);
+      column-gap: 32px;
+    }
+    body[data-layout="side"] .desktop-workspace {
+      grid-template-columns: 140px minmax(0, 1fr);
+      column-gap: 24px;
+    }
+    body[data-layout="side"] .topic { font-size: 19px; }
+  }
+}
+
+@media print {
+  body[data-layout="side"] .field-main > .introduction { display: block; }
+  body[data-layout="side"] .field-main > .review-workspace { margin-top: 0; }
+  body[data-layout] .desktop-workspace { display: block; }
+}

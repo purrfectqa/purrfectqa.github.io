@@ -1,0 +1,191 @@
+const config = JSON.parse(document.querySelector('#page-config').textContent);
+const keys = Object.keys(config.scopes);
+const media = window.matchMedia('(max-width: 860px)');
+const query = new URLSearchParams(location.search);
+const fragmentScope = location.hash.replace('#panel-', '');
+let selected = keys.includes(query.get('scope')) ? query.get('scope') : null;
+if (!selected && keys.includes(fragmentScope)) selected = fragmentScope;
+let active = selected || 'requirements';
+
+const tabs = [...document.querySelectorAll('[data-topic]')];
+const panes = [...document.querySelectorAll('[data-pane]')];
+const mobileAreas = [...document.querySelectorAll('[data-mobile-area]')];
+const tablist = document.querySelector('[data-topic-list]');
+
+function updateLinks() {
+  document.querySelectorAll('[data-language-link]').forEach(link => {
+    const url = new URL(link.getAttribute('href'), location.href);
+    if (tablist && selected) url.searchParams.set('scope', selected);
+    else url.searchParams.delete('scope');
+    link.href = url.href;
+  });
+}
+
+function updateURL() {
+  const url = new URL(location.href);
+  if (selected) url.searchParams.set('scope', selected);
+  else url.searchParams.delete('scope');
+  if (url.hash.startsWith('#panel-')) url.hash = '';
+  try {
+    history.replaceState(null, '', url);
+  } catch {
+    // Some file previews do not allow history changes. The controls still work.
+  }
+  updateLinks();
+  if (window.parent !== window) {
+    window.parent.postMessage({ type: 'purrfectqa:scope', scope: selected }, location.origin === 'null' ? '*' : location.origin);
+  }
+}
+
+function paintDesktop() {
+  tabs.forEach(tab => {
+    const current = tab.dataset.topic === active;
+    tab.toggleAttribute('data-active', current);
+    tab.setAttribute('aria-selected', String(current));
+    tab.tabIndex = current ? 0 : -1;
+  });
+  panes.forEach(pane => {
+    const current = pane.dataset.pane === active;
+    pane.toggleAttribute('data-active', current);
+    pane.hidden = !current;
+  });
+}
+
+function choose(key) {
+  selected = key;
+  active = key;
+  paintDesktop();
+  mobileAreas.forEach(area => { area.open = area.dataset.mobileArea === key; });
+  updateURL();
+}
+
+if (tablist) {
+  tablist.setAttribute('role', 'tablist');
+  const vertical = ['axis', 'side'].includes(document.body.dataset.layout);
+  tablist.setAttribute('aria-orientation', vertical ? 'vertical' : 'horizontal');
+  tabs.forEach(tab => {
+    tab.setAttribute('role', 'tab');
+    tab.setAttribute('aria-controls', 'panel-' + tab.dataset.topic);
+    tab.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      choose(tab.dataset.topic);
+    });
+    tab.addEventListener('keydown', event => {
+      if (event.altKey || event.ctrlKey || event.metaKey) return;
+      const index = tabs.indexOf(tab);
+      let next;
+      if (event.key === (vertical ? 'ArrowDown' : 'ArrowRight')) next = tabs[(index + 1) % tabs.length];
+      if (event.key === (vertical ? 'ArrowUp' : 'ArrowLeft')) next = tabs[(index - 1 + tabs.length) % tabs.length];
+      if (event.key === 'Home') next = tabs[0];
+      if (event.key === 'End') next = tabs[tabs.length - 1];
+      if (event.key === ' ' || event.key === 'Enter') next = tab;
+      if (!next) return;
+      event.preventDefault();
+      choose(next.dataset.topic);
+      next.focus();
+    });
+  });
+  panes.forEach(pane => {
+    pane.setAttribute('role', 'tabpanel');
+    pane.setAttribute('aria-labelledby', 'tab-' + pane.dataset.pane);
+    pane.tabIndex = 0;
+  });
+  mobileAreas.forEach(area => {
+    area.open = area.dataset.mobileArea === selected;
+    area.addEventListener('toggle', () => {
+      if (!media.matches) return;
+      if (area.open) {
+        if (selected !== area.dataset.mobileArea) choose(area.dataset.mobileArea);
+      } else if (selected === area.dataset.mobileArea && !mobileAreas.some(item => item.open)) {
+        selected = null;
+        updateURL();
+      }
+    });
+  });
+  paintDesktop();
+  updateLinks();
+  media.addEventListener('change', event => {
+    const focused = document.activeElement;
+    if (event.matches) {
+      mobileAreas.forEach(area => { area.open = area.dataset.mobileArea === selected; });
+      if (tabs.includes(focused) || focused.closest?.('[data-pane]')) {
+        mobileAreas.find(area => area.dataset.mobileArea === active)?.querySelector('summary').focus();
+      }
+    } else if (focused.closest?.('[data-mobile-area]')) {
+      tabs.find(tab => tab.dataset.topic === active)?.focus();
+    }
+  });
+}
+
+updateLinks();
+
+function setContactCopy(service) {
+  const copy = service === 'tooling' ? config.toolingContact : config.contact;
+  document.querySelectorAll('[data-contact-title]').forEach(title => { title.textContent = copy.title; });
+  document.querySelectorAll('[data-contact-intro]').forEach(intro => { intro.textContent = copy.intro; });
+  if (!config.home && document.querySelector('[data-contact-title]')) document.title = copy.title + ' — PurrfectQA';
+}
+setContactCopy(selected);
+
+let opener = null;
+document.querySelectorAll('[data-sheet]').forEach(link => {
+  const dialog = document.getElementById(link.dataset.sheet + '-dialog');
+  if (!dialog || typeof dialog.showModal !== 'function') return;
+  link.setAttribute('aria-haspopup', 'dialog');
+  link.addEventListener('click', event => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    opener = link;
+    if (link.dataset.sheet === 'contact') setContactCopy(link.dataset.contactService || selected);
+    dialog.querySelectorAll('[role="status"]').forEach(status => { status.textContent = ''; });
+    if (link.dataset.sheet === 'work') {
+      dialog.querySelectorAll('[data-case-entry]').forEach(entry => { entry.open = false; });
+    }
+    dialog.showModal();
+    document.documentElement.classList.add('modal-open');
+    dialog.scrollTop = 0;
+    dialog.querySelector('h2').focus({ preventScroll: true });
+  });
+});
+
+document.querySelectorAll('dialog').forEach(dialog => {
+  dialog.querySelector('[data-close]').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('keydown', event => {
+    if (event.key !== 'Tab') return;
+    const controls = [...dialog.querySelectorAll('a[href], button:not([disabled]), summary, input:not([disabled]), textarea:not([disabled]), select:not([disabled]), [tabindex="0"]')]
+      .filter(element => element.getClientRects().length && !element.closest('[hidden]'));
+    const first = controls[0];
+    const last = controls[controls.length - 1];
+    if (!first) return;
+    if (event.shiftKey && (document.activeElement === first || !controls.includes(document.activeElement))) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  });
+  dialog.addEventListener('close', () => {
+    document.documentElement.classList.remove('modal-open');
+    if (opener?.isConnected) opener.focus({ preventScroll: true });
+    opener = null;
+  });
+});
+
+document.querySelectorAll('[data-copy]').forEach(button => {
+  button.addEventListener('click', async () => {
+    const status = button.parentElement.querySelector('[role="status"]');
+    try {
+      await navigator.clipboard.writeText(config.email);
+      status.textContent = config.copied;
+    } catch {
+      status.textContent = config.copyFailed;
+    }
+  });
+});
+
+if (location.hash.startsWith('#case-')) {
+  const entry = document.getElementById(location.hash.slice(1));
+  if (entry?.tagName === 'DETAILS') entry.open = true;
+}

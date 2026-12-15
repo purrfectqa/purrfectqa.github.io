@@ -1,0 +1,290 @@
+from pathlib import Path
+from html import escape
+import json
+import re
+import hashlib
+
+ROOT = Path(__file__).resolve().parents[1]
+DATA = json.loads((ROOT / 'source/content.json').read_text(encoding='utf-8'))
+CAT = (ROOT / 'assets/cat-q.svg').read_text(encoding='utf-8').strip()
+CAT = CAT.replace('<svg ', '<svg class="logo-q" aria-hidden="true" focusable="false" ')
+CAT = re.sub(r'fill="#[0-9a-fA-F]{6}"', 'fill="currentColor"', CAT)
+ORDER = list(DATA['en']['scopes'])
+CASES = ['regression', 'team', 'tooling']
+LAYOUT = 'side'
+
+
+def e(value):
+    return escape(str(value), quote=True)
+
+
+def write_utf8(path, content):
+    with path.open('w', encoding='utf-8', newline='\n') as destination:
+        destination.write(content)
+
+
+def asset(prefix, name):
+    digest = hashlib.sha256((ROOT / 'assets' / name).read_bytes()).hexdigest()[:10]
+    return f'{prefix}assets/{name}?v={digest}'
+
+
+def logo():
+    return f'<a class="site-logo" href="index.html" aria-label="PurrfectQA">Purrfect<span class="logo-qa">{CAT}<span class="logo-a">A</span></span></a>'
+
+
+def photo(prefix, cropped=False):
+    image = f'<img src="{prefix}assets/portrait.jpg" alt="Tatiana Kashitsyna" width="1200" height="1800" decoding="async" class="portrait">'
+    return f'<span class="portrait-crop">{image}</span>' if cropped else image
+
+
+def languages(c, lang, page):
+    en = '../' + page if lang == 'sr' else './' + page
+    sr = './' + page if lang == 'sr' else 'sr/' + page
+    en_current = ' aria-current="page"' if lang == 'en' else ''
+    sr_current = ' aria-current="page"' if lang == 'sr' else ''
+    return f'''<nav class="languages" aria-label="{c['language']}">
+  <a href="{en}" data-language-link lang="en" hreflang="en"{en_current}>EN</a>
+  <span aria-hidden="true">/</span>
+  <a href="{sr}" data-language-link lang="sr-Latn" hreflang="sr-Latn"{sr_current}>SR</a>
+</nav>'''
+
+
+
+SITE_URL = 'https://purrfectqa.github.io/'
+
+
+def page_url(language, page):
+    folder = 'sr/' if language == 'sr' else ''
+    return SITE_URL + folder + ('' if page == 'index.html' else page)
+
+
+def metadata(c, title, page):
+    language = 'sr' if c['_lang'] == 'sr-Latn' else 'en'
+    canonical = page_url(language, page)
+    description = e(c['intro'])
+    full_title = e(title + ' — PurrfectQA')
+    return f'''<meta name="robots" content="index,follow">
+  <link rel="canonical" href="{canonical}">
+  <link rel="alternate" hreflang="en" href="{page_url('en', page)}">
+  <link rel="alternate" hreflang="sr-Latn" href="{page_url('sr', page)}">
+  <link rel="alternate" hreflang="x-default" href="{page_url('en', page)}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PurrfectQA">
+  <meta property="og:title" content="{full_title}">
+  <meta property="og:description" content="{description}">
+  <meta property="og:url" content="{canonical}">
+  <meta property="og:image" content="{SITE_URL}assets/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="PurrfectQA">
+  <meta name="twitter:card" content="summary_large_image">'''
+
+
+def head(c, prefix, palette, title, page="index.html"):
+    return f'''<!doctype html>
+<html lang="{c['_lang']}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {metadata(c, title, page)}
+  <meta name="description" content="{e(c['intro'])}">
+  <meta name="theme-color" content="{DATA['palettes'][palette]['background']}">
+  <title>{e(title)} — PurrfectQA</title>
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="icon" href="{asset(prefix, 'favicon.svg')}" type="image/svg+xml">
+  <link rel="stylesheet" href="{asset(prefix, 'field.css')}">
+  <link rel="stylesheet" href="{asset(prefix, 'palettes.css')}">
+  <link rel="stylesheet" href="{asset(prefix, 'layout.css')}">
+  <script src="{asset(prefix, 'field.js')}" defer></script>
+</head>
+<body data-palette="{palette}" data-layout="{LAYOUT}">
+<a class="skip-link" href="#main">{c['skip']}</a>'''
+
+
+def header(c, lang, page, home):
+    enhanced = ' data-sheet="work"' if home else ''
+    about_enhanced = ' data-sheet="about"' if home else ''
+    contact_enhanced = ' data-sheet="contact"' if home else ''
+    return f'''<header class="site-header">
+  {languages(c, lang, page)}
+  {logo()}
+  <nav class="site-navigation" aria-label="{'Main navigation' if lang == 'en' else 'Glavna navigacija'}">
+    <a href="work.html"{enhanced}>{c['workNav']}</a>
+    <a href="about.html"{about_enhanced}>{c['aboutNav']}</a>
+    <a class="nav-contact" href="contact.html"{contact_enhanced}>{c['contactNav']}</a>
+  </nav>
+</header>'''
+
+
+def footer(c):
+    return f'''<footer class="site-footer">
+  <p>{c['legal']}</p>
+  <a href="{DATA['linkedin']}" target="_blank" rel="me noopener noreferrer">LinkedIn</a>
+</footer>'''
+
+
+def scope_content(c, key, mobile=False):
+    s = c['scopes'][key]
+    heading = 'h2'
+    return f'''<{heading}>{s['heading']}</{heading}>
+  <p class="scope-description">{s['body']}</p>
+  <p class="scope-outcome"><strong>{c['deliverable']}</strong>{s['output']}</p>
+  <div class="scope-actions">
+    <a class="scope-contact" href="contact.html" data-sheet="contact" data-contact-service="{key}">{c['scopeAction']}</a>
+  </div>'''
+
+
+def case_list(c, modal):
+    output = []
+    title_tag = 'h3' if modal else 'h2'
+    label_tag = 'h4' if modal else 'h3'
+    for key in CASES:
+        case = c['cases'][key]
+        opened = not modal
+        output.append(f'''<details class="case" id="case-{key}" data-case-entry="{key}"{' open' if opened else ''}>
+  <summary><{title_tag}>{case['short']}</{title_tag}></summary>
+  <div class="case-prose">
+    <p>{case['context']}</p>
+    <{label_tag}>{c['roleLabel']}</{label_tag}>
+    <p>{case['action']}</p>
+    <{label_tag}>{c['resultLabel']}</{label_tag}>
+    <p class="case-result">{case['result']}</p>
+  </div>
+</details>''')
+    return '\n'.join(output)
+
+
+def page_content(c, kind, prefix, modal=False):
+    if kind == 'work':
+        return case_list(c, modal)
+    if kind == 'about':
+        return f'''<div class="about-content">
+  {photo(prefix)}
+  <div class="about-copy">
+    <p class="about-lead">{c['aboutLead']}</p>
+    <p>{c['aboutText']}</p>
+    <p>{c['aboutMore']}</p>
+    <p>{c['aboutScope']}</p>
+    <a href="{DATA['linkedin']}" target="_blank" rel="me noopener noreferrer">{c['backgroundLink']}</a>
+  </div>
+</div>'''
+    return f'''<div class="contact-content">
+  <p class="sheet-intro" data-contact-intro>{c['contactIntro']}</p>
+  <a class="email-address" href="mailto:{DATA['email']}">{DATA['email']}</a>
+  <div class="copy-row enhance-only">
+    <button type="button" class="copy-email" data-copy>{c['copy']}</button>
+    <span role="status" aria-live="polite"></span>
+  </div>
+  <p class="agreement">{c['agreement']}</p>
+</div>'''
+
+
+def sheets(c, prefix):
+    pieces = []
+    for kind in ['work', 'about', 'contact']:
+        title = c[kind + 'Title']
+        pieces.append(f'''<dialog class="sheet" id="{kind}-dialog" aria-labelledby="{kind}-dialog-heading">
+  <div class="sheet-header">
+    <h2 id="{kind}-dialog-heading" tabindex="-1"{' data-contact-title' if kind == 'contact' else ''}>{title}</h2>
+    <button type="button" class="sheet-close" aria-label="{c['closeLabel']}" data-close>{c['close']} <span aria-hidden="true">×</span></button>
+  </div>
+  <div class="sheet-body">{page_content(c, kind, prefix, True)}</div>
+</dialog>''')
+    return '\n'.join(pieces)
+
+
+def config(c, home):
+    public = {key: c[key] for key in ['copied', 'copyFailed']}
+    public['email'] = DATA['email']
+    public['scopes'] = {key: {'title': s['title']} for key, s in c['scopes'].items()}
+    public['home'] = home
+    public['contact'] = {'title': c['contactTitle'], 'intro': c['contactIntro']}
+    public['toolingContact'] = c['toolingContact']
+    safe = json.dumps(public, ensure_ascii=False).replace('<', chr(92) + 'u003c')
+    return f'<script type="application/json" id="page-config">{safe}</script>\n</body>\n</html>\n'
+
+
+def render_home(c, lang, prefix, palette):
+    controls = []
+    panels = []
+    mobile = []
+    for key in ORDER:
+        s = c['scopes'][key]
+        active = ' data-active' if key == 'requirements' else ''
+        controls.append(f'<a class="topic topic-{key}" id="tab-{key}" href="#panel-{key}" data-topic="{key}"{active}>{s["title"]}</a>')
+        panels.append(f'<section class="scope-pane" id="panel-{key}" data-pane="{key}"{active}>{scope_content(c, key)}</section>')
+        mobile.append(f'''<details class="mobile-area" name="review-area" data-mobile-area="{key}">
+  <summary><span class="area-title">{s['title']}</span><span class="disclosure-mark" aria-hidden="true"></span></summary>
+  <div class="mobile-scope">{scope_content(c, key, True)}</div>
+</details>''')
+    return head(c, prefix, palette, c['title']) + f'''
+<div class="site-shell">
+{header(c, lang, 'index.html', True)}
+<main class="field-main" id="main">
+  <div class="introduction">
+    <h1>{c['title']}</h1>
+    <p class="intro-copy">{c['intro']}</p>
+    <p class="audience">{c['audience']}</p>
+    <div class="identity">
+      {photo(prefix, True)}
+      <div class="identity-copy"><p class="person-name">{DATA['name']}</p><p>{c['role']}<br>{c['since']}</p><a href="work.html" data-sheet="work">{c['identityLink']}</a></div>
+    </div>
+  </div>
+  <div class="review-workspace">
+    <p class="choose-label" id="choose-area">{c['choose']}</p>
+    <div class="desktop-workspace">
+      <nav class="topic-field" aria-labelledby="choose-area" data-topic-list>
+        {''.join(controls)}
+      </nav>
+      <div class="scope-reading">{''.join(panels)}</div>
+    </div>
+    <div class="mobile-workspace">{''.join(mobile)}</div>
+  </div>
+</main>
+{footer(c)}
+</div>
+{sheets(c, prefix)}
+''' + config(c, True)
+
+
+def render_page(c, lang, prefix, palette, kind):
+    return head(c, prefix, palette, c[kind + 'Title'], kind + '.html') + f'''
+<div class="site-shell reading-shell">
+{header(c, lang, kind + '.html', False)}
+<main class="reading-page" id="main">
+  <a class="back-link" href="index.html">← {c['back']}</a>
+  <h1{' data-contact-title' if kind == 'contact' else ''}>{c[kind + 'Title']}</h1>
+  {page_content(c, kind, prefix)}
+</main>
+{footer(c)}
+</div>
+''' + config(c, False)
+
+
+def build():
+    rules = []
+    for key, palette in DATA['palettes'].items():
+        variables = '\n'.join(f'  --{name}: {palette[name]};' for name in ['background', 'surface', 'ink', 'muted', 'accent', 'line'])
+        rules.append(f'body[data-palette="{key}"] {{\n  color-scheme: {palette["scheme"]};\n{variables}\n}}')
+    write_utf8(ROOT/'assets/palettes.css', '\n\n'.join(rules)+'\n')
+    urls = []
+    for language in ['en', 'sr']:
+        content = dict(DATA[language], _lang='sr-Latn' if language == 'sr' else 'en')
+        destination = ROOT/'sr' if language == 'sr' else ROOT
+        destination.mkdir(parents=True, exist_ok=True)
+        prefix = '../' if language == 'sr' else ''
+        write_utf8(destination/'index.html', render_home(content, language, prefix, 'petrol'))
+        urls.append(page_url(language, 'index.html'))
+        for kind in ['work', 'about', 'contact']:
+            page = kind+'.html'
+            write_utf8(destination/page, render_page(content, language, prefix, 'petrol', kind))
+            urls.append(page_url(language, page))
+    sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    sitemap += ''.join(f'  <url><loc>{e(url)}</loc></url>\n' for url in urls)
+    write_utf8(ROOT/'sitemap.xml', sitemap+'</urlset>\n')
+    write_utf8(ROOT/'robots.txt', 'User-agent: *\nAllow: /\nSitemap: '+SITE_URL+'sitemap.xml\n')
+    print('Built eight production pages in English and Serbian.')
+
+
+if __name__ == '__main__':
+    build()
