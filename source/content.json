@@ -118,7 +118,9 @@
     "toolingContact": {
       "title": "Discuss your QA workflow.",
       "intro": "Tell me how your team works, which tools you use and what you want to improve. Include any deadlines or constraints."
-    }
+    },
+    "availability": "Open to full-time roles.",
+    "aboutEngagement": "Alongside consulting, I’m open to joining a product team full-time as a QA engineer or lead."
   },
   "sr": {
     "skip": "Pređi na sadržaj",
@@ -223,6 +225,8 @@
     "toolingContact": {
       "title": "Razgovarajmo o vašem QA procesu.",
       "intro": "Opišite kako vaš tim radi, koje alate koristite i šta želite da poboljšate. Navedite i eventualne rokove ili ograničenja."
-    }
+    },
+    "availability": "Otvorena za full-time angažman.",
+    "aboutEngagement": "Pored konsultantskog rada, otvorena sam i za rad u produktnom timu sa punim radnim vremenom, kao QA inženjerka ili vođa QA tima."
   }
 }

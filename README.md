@@ -31,6 +31,10 @@ Open `http://127.0.0.1:8769/` or `http://127.0.0.1:8769/sr/`.
 
 The portrait and original cat-Q geometry are retained. The palette uses petrol `#10252e`, peony `#f1a0ba`, and warm white `#f3eee6`. Social previews use the approved wordmark.
 
+Language links update translated text, navigation targets, and metadata in the current document. Portrait and SVG elements stay in place. Browser Back/Forward is supported, and ordinary static navigation remains the fallback when enhanced language loading fails. Resource URLs are rooted at `/assets/` to stay stable across language paths.
+
+Full-time availability appears as a short line in the identity block and a paragraph in About, alongside the consulting offer.
+
 ## Deployment
 
 GitHub Pages serves the `main` branch from the repository root at https://purrfectqa.github.io/. Changes to `main` trigger the existing Pages deployment. `.nojekyll` keeps the site as plain static files. No external font service, analytics, contact backend, or package installation is required.

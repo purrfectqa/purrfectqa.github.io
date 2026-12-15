@@ -1,4 +1,4 @@
-const config = JSON.parse(document.querySelector('#page-config').textContent);
+let config = JSON.parse(document.querySelector('#page-config').textContent);
 const keys = Object.keys(config.scopes);
 const media = window.matchMedia('(max-width: 860px)');
 const query = new URLSearchParams(location.search);
@@ -189,3 +189,110 @@ if (location.hash.startsWith('#case-')) {
   const entry = document.getElementById(location.hash.slice(1));
   if (entry?.tagName === 'DETAILS') entry.open = true;
 }
+
+let languageRequest;
+let documentPath = location.pathname;
+
+function collectLanguageChanges(current, next, baseURL, changes) {
+  if (current.nodeType !== next.nodeType || current.nodeName !== next.nodeName) {
+    throw new Error('Language documents have different structures.');
+  }
+  if (current.nodeType === Node.TEXT_NODE) {
+    if (current.nodeValue !== next.nodeValue) changes.push(() => { current.nodeValue = next.nodeValue; });
+    return;
+  }
+  if (current.nodeType !== Node.ELEMENT_NODE) return;
+  if (current.matches('img, svg, script')) return;
+  if (current.getAttribute('role') === 'status') {
+    changes.push(() => { current.textContent = ''; });
+    return;
+  }
+  for (const name of ['aria-label', 'aria-current', 'lang', 'hreflang', 'title']) {
+    const value = next.getAttribute(name);
+    if (current.getAttribute(name) !== value) {
+      changes.push(() => { if (value === null) current.removeAttribute(name); else current.setAttribute(name, value); });
+    }
+  }
+  if (current.matches('a[href]')) {
+    const href = new URL(next.getAttribute('href'), baseURL).href;
+    if (current.href !== href) changes.push(() => { current.href = href; });
+  }
+  if (current.childNodes.length !== next.childNodes.length) {
+    throw new Error('Language documents have different content structures.');
+  }
+  current.childNodes.forEach((child, index) => collectLanguageChanges(child, next.childNodes[index], baseURL, changes));
+}
+
+function updateLanguageMetadata(next) {
+  document.documentElement.lang = next.documentElement.lang;
+  document.title = next.title;
+  const metadata = [...document.head.querySelectorAll('meta[name], meta[property]')];
+  next.head.querySelectorAll('meta[name], meta[property]').forEach(meta => {
+    const current = metadata.find(item => item.getAttribute('name') === meta.getAttribute('name') && item.getAttribute('property') === meta.getAttribute('property'));
+    if (current) current.setAttribute('content', meta.getAttribute('content'));
+  });
+  next.head.querySelectorAll('link[rel="canonical"], link[rel="alternate"]').forEach(link => {
+    const current = [...document.head.querySelectorAll('link[rel="canonical"], link[rel="alternate"]')]
+      .find(item => item.rel === link.rel && item.hreflang === link.hreflang);
+    if (current) current.href = link.getAttribute('href');
+  });
+}
+
+async function switchLanguage(url, pushHistory = true) {
+  languageRequest?.abort();
+  const controller = new AbortController();
+  languageRequest = controller;
+  try {
+    const response = await fetch(url.href, { signal: controller.signal, mode: 'same-origin' });
+    if (!response.ok) throw new Error('Language page is unavailable.');
+    const next = new DOMParser().parseFromString(await response.text(), 'text/html');
+    const nextConfig = JSON.parse(next.querySelector('#page-config').textContent);
+    if (JSON.stringify(Object.keys(nextConfig.scopes)) !== JSON.stringify(keys)) {
+      throw new Error('Language pages have different service areas.');
+    }
+    const changes = [];
+    for (const selector of ['.site-shell', '#work-dialog', '#about-dialog', '#contact-dialog']) {
+      const current = document.querySelector(selector);
+      const translated = next.querySelector(selector);
+      if (!!current !== !!translated) throw new Error('Language page sections do not match.');
+      if (current) collectLanguageChanges(current, translated, url, changes);
+    }
+    if (controller.signal.aborted) return;
+    changes.forEach(change => change());
+    config = nextConfig;
+    document.querySelector('#page-config').textContent = JSON.stringify(nextConfig);
+    updateLanguageMetadata(next);
+    if (pushHistory) history.pushState(null, '', url);
+    documentPath = url.pathname;
+    const service = url.searchParams.get('scope');
+    selected = keys.includes(service) ? service : null;
+    active = selected || 'requirements';
+    paintDesktop();
+    mobileAreas.forEach(area => { area.open = area.dataset.mobileArea === selected; });
+    updateLinks();
+    setContactCopy(selected);
+  } catch (error) {
+    if (error.name === 'AbortError') return;
+    // Keep static language links as a fallback when enhanced navigation fails.
+    if (pushHistory) location.assign(url.href);
+    else location.reload();
+  }
+}
+
+document.querySelectorAll('[data-language-link]').forEach(link => {
+  link.addEventListener('click', event => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const url = new URL(link.href);
+    if (url.origin !== location.origin || !['http:', 'https:'].includes(url.protocol)) return;
+    event.preventDefault();
+    if (link.lang === document.documentElement.lang) {
+      languageRequest?.abort();
+      return;
+    }
+    switchLanguage(url);
+  });
+});
+
+window.addEventListener('popstate', () => {
+  if (location.pathname !== documentPath) switchLanguage(new URL(location.href), false);
+});

@@ -23,9 +23,9 @@ def write_utf8(path, content):
         destination.write(content)
 
 
-def asset(prefix, name):
+def asset(name):
     digest = hashlib.sha256((ROOT / 'assets' / name).read_bytes()).hexdigest()[:10]
-    return f'{prefix}assets/{name}?v={digest}'
+    return f'/assets/{name}?v={digest}'
 
 
 def logo():
@@ -33,7 +33,8 @@ def logo():
 
 
 def photo(prefix, cropped=False):
-    image = f'<img src="{prefix}assets/portrait.jpg" alt="Tatiana Kashitsyna" width="1200" height="1800" decoding="async" class="portrait">'
+    priority = ' fetchpriority="high"' if cropped else ''
+    image = f'<img src="/assets/portrait.jpg" alt="Tatiana Kashitsyna" width="1200" height="1800" decoding="async" class="portrait"{priority}>'
     return f'<span class="portrait-crop">{image}</span>' if cropped else image
 
 
@@ -91,11 +92,11 @@ def head(c, prefix, palette, title, page="index.html"):
   <meta name="theme-color" content="{DATA['palettes'][palette]['background']}">
   <title>{e(title)} — PurrfectQA</title>
   <script>document.documentElement.classList.add('js');</script>
-  <link rel="icon" href="{asset(prefix, 'favicon.svg')}" type="image/svg+xml">
-  <link rel="stylesheet" href="{asset(prefix, 'field.css')}">
-  <link rel="stylesheet" href="{asset(prefix, 'palettes.css')}">
-  <link rel="stylesheet" href="{asset(prefix, 'layout.css')}">
-  <script src="{asset(prefix, 'field.js')}" defer></script>
+  <link rel="icon" href="{asset('favicon.svg')}" type="image/svg+xml">
+  <link rel="stylesheet" href="{asset('field.css')}">
+  <link rel="stylesheet" href="{asset('palettes.css')}">
+  <link rel="stylesheet" href="{asset('layout.css')}">
+  <script src="{asset('field.js')}" defer></script>
 </head>
 <body data-palette="{palette}" data-layout="{LAYOUT}">
 <a class="skip-link" href="#main">{c['skip']}</a>'''
@@ -165,6 +166,7 @@ def page_content(c, kind, prefix, modal=False):
     <p>{c['aboutText']}</p>
     <p>{c['aboutMore']}</p>
     <p>{c['aboutScope']}</p>
+    <p>{c['aboutEngagement']}</p>
     <a href="{DATA['linkedin']}" target="_blank" rel="me noopener noreferrer">{c['backgroundLink']}</a>
   </div>
 </div>'''
@@ -227,7 +229,7 @@ def render_home(c, lang, prefix, palette):
     <p class="audience">{c['audience']}</p>
     <div class="identity">
       {photo(prefix, True)}
-      <div class="identity-copy"><p class="person-name">{DATA['name']}</p><p>{c['role']}<br>{c['since']}</p><a href="work.html" data-sheet="work">{c['identityLink']}</a></div>
+      <div class="identity-copy"><p class="person-name">{DATA['name']}</p><p>{c['role']}<br>{c['since']}</p><p class="availability">{c['availability']}</p><a href="work.html" data-sheet="work">{c['identityLink']}</a></div>
     </div>
   </div>
   <div class="review-workspace">

@@ -46,6 +46,7 @@ img { display: block; max-width: 100%; }
 .portrait-crop .portrait { position: absolute; width: 240px; max-width: none; height: 360px; left: -58px; top: -83px; }
 .identity-copy { min-width: 0; color: var(--muted); font-size: 14px; line-height: 1.8; }
 .identity-copy .person-name { font-size: 17px; color: var(--ink); line-height: 1.4; margin-bottom: 9px; }
+.identity-copy .availability { margin-top: 8px; font-size: 13px; line-height: 1.5; color: var(--ink); }
 .identity-copy a { display: inline-flex; align-items: center; min-height: 44px; margin-top: 6px; color: var(--ink); font-size: 13px; }
 
 .review-workspace { min-width: 0; }
