@@ -15,7 +15,7 @@ h1, h2, h3, p, figure { margin: 0; }
 h1, h2, h3 { font-weight: 500; }
 a { color: inherit; text-underline-offset: .3em; }
 button { color: inherit; font: inherit; cursor: pointer; }
-button, a { -webkit-tap-highlight-color: transparent; }
+button, a, summary { -webkit-tap-highlight-color: transparent; }
 img { display: block; max-width: 100%; }
 [hidden] { display: none !important; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 5px; }

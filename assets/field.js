@@ -93,6 +93,22 @@ if (tablist) {
   });
   mobileAreas.forEach(area => {
     area.open = area.dataset.mobileArea === selected;
+    const summary = area.querySelector('summary');
+    summary.addEventListener('click', event => {
+      if (!media.matches || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      const top = summary.getBoundingClientRect().top;
+      if (area.open) {
+        area.open = false;
+        selected = null;
+        updateURL();
+      } else {
+        choose(area.dataset.mobileArea);
+      }
+      // Commit the grouped disclosure and keep the tapped row in place before paint.
+      summary.focus({ preventScroll: true });
+      window.scrollBy({ top: summary.getBoundingClientRect().top - top, behavior: 'instant' });
+    });
     area.addEventListener('toggle', () => {
       if (!media.matches) return;
       if (area.open) {
