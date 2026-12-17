@@ -11,6 +11,7 @@ const tabs = [...document.querySelectorAll('[data-topic]')];
 const panes = [...document.querySelectorAll('[data-pane]')];
 const mobileAreas = [...document.querySelectorAll('[data-mobile-area]')];
 const tablist = document.querySelector('[data-topic-list]');
+let mobileScrollFrame = 0;
 
 function updateLinks() {
   document.querySelectorAll('[data-language-link]').forEach(link => {
@@ -59,6 +60,29 @@ function choose(key) {
   updateURL();
 }
 
+function revealMobileArea(area, summary, previousTop) {
+  window.scrollBy({ top: summary.getBoundingClientRect().top - previousTop, behavior: 'instant' });
+  // Let disclosure layout, cancelled scrolling and keyboard focus settle first.
+  mobileScrollFrame = requestAnimationFrame(() => {
+    mobileScrollFrame = requestAnimationFrame(() => {
+      mobileScrollFrame = 0;
+      if (!media.matches || !area.open) return;
+      const viewport = window.visualViewport;
+      const height = viewport?.height || window.innerHeight;
+      const bounds = area.getBoundingClientRect();
+      const inset = (viewport?.offsetTop || 0) + Math.max(16, (height - bounds.height) / 2);
+      const top = Math.max(0, window.scrollY + bounds.top - inset);
+      const extraSpace = top - Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      // Leave enough room to centre the last service as well.
+      if (extraSpace > 0) area.parentElement.style.paddingBottom = Math.ceil(extraSpace) + 'px';
+      window.scrollTo({
+        top,
+        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
+      });
+    });
+  });
+}
+
 if (tablist) {
   tablist.setAttribute('role', 'tablist');
   const vertical = ['axis', 'side'].includes(document.body.dataset.layout);
@@ -97,7 +121,9 @@ if (tablist) {
     summary.addEventListener('click', event => {
       if (!media.matches || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
+      cancelAnimationFrame(mobileScrollFrame);
       const top = summary.getBoundingClientRect().top;
+      area.parentElement.style.paddingBottom = '';
       if (area.open) {
         area.open = false;
         selected = null;
@@ -105,9 +131,9 @@ if (tablist) {
       } else {
         choose(area.dataset.mobileArea);
       }
-      // Commit the grouped disclosure and keep the tapped row in place before paint.
       summary.focus({ preventScroll: true });
-      window.scrollBy({ top: summary.getBoundingClientRect().top - top, behavior: 'instant' });
+      if (area.open) revealMobileArea(area, summary, top);
+      else window.scrollBy({ top: summary.getBoundingClientRect().top - top, behavior: 'instant' });
     });
     area.addEventListener('toggle', () => {
       if (!media.matches) return;
