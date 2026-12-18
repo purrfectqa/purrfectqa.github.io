@@ -131,14 +131,30 @@
       "title": "Discuss your QA workflow.",
       "intro": "Tell me how your team works, which tools you use and what you want to improve. Include any deadlines or constraints."
     },
-    "availability": "Open to full-time roles.",
     "aboutEngagement": "Alongside consulting, I’m open to joining a product team full-time as a QA engineer or lead.",
     "toolsTitle": "Tools I use",
     "tools": [
-      {"label": "API testing and documentation", "items": "Postman, Swagger, OpenAPI"},
-      {"label": "Data checks", "items": "DBeaver"},
-      {"label": "Testing and team documentation", "items": "Jira, Confluence, TestRail"},
-      {"label": "QA workflows", "items": "Claude Code"}
+      {"label": "Web and traffic debugging", "items": "Chrome DevTools, Charles"},
+      {"label": "API and data checks", "items": "Postman, Swagger, OpenAPI, DBeaver"},
+      {"label": "Test management", "items": "TestRail, Allure TestOps"},
+      {"label": "Tracking and documentation", "items": "Jira, Confluence, Notion"},
+      {"label": "Design reviews", "items": "Figma"},
+      {"label": "QA workflows", "items": "Claude Code, Codex"}
+    ],
+    "faqTitle": "Frequently asked questions",
+    "faq": [
+      {
+        "question": "Which time zone do you work in?",
+        "answer": "I work on Belgrade time: CET in winter and CEST in summer. With teams in other time zones, we can arrange 2–3 hours of overlap."
+      },
+      {
+        "question": "Do you work remotely or onsite?",
+        "answer": "Mostly remotely from Belgrade. Office visits can be arranged in advance."
+      },
+      {
+        "question": "What is your hourly rate?",
+        "answer": "€20–30 per hour, depending on the task."
+      }
     ],
     "recommendationsTitle": "People I’ve worked with",
     "recommendationSource": "Read on LinkedIn",
@@ -266,14 +282,30 @@
       "title": "Razgovarajmo o vašem QA procesu.",
       "intro": "Opišite kako vaš tim radi, koje alate koristite i šta želite da poboljšate. Navedite i eventualne rokove ili ograničenja."
     },
-    "availability": "Otvorena za full-time angažman.",
     "aboutEngagement": "Pored konsultantskog rada, otvorena sam i za rad u produktnom timu sa punim radnim vremenom, kao QA inženjerka ili vođa QA tima.",
     "toolsTitle": "Alati koje koristim",
     "tools": [
-      {"label": "Testiranje i dokumentacija API-ja", "items": "Postman, Swagger, OpenAPI"},
-      {"label": "Provera podataka", "items": "DBeaver"},
-      {"label": "Testiranje i timska dokumentacija", "items": "Jira, Confluence, TestRail"},
-      {"label": "QA tokovi rada", "items": "Claude Code"}
+      {"label": "Provera veba i mrežnog saobraćaja", "items": "Chrome DevTools, Charles"},
+      {"label": "Provera API-ja i podataka", "items": "Postman, Swagger, OpenAPI, DBeaver"},
+      {"label": "Upravljanje testiranjem", "items": "TestRail, Allure TestOps"},
+      {"label": "Praćenje zadataka i dokumentacija", "items": "Jira, Confluence, Notion"},
+      {"label": "Provera dizajna", "items": "Figma"},
+      {"label": "QA tokovi rada", "items": "Claude Code, Codex"}
+    ],
+    "faqTitle": "Česta pitanja",
+    "faq": [
+      {
+        "question": "U kojoj vremenskoj zoni radite?",
+        "answer": "Radim po beogradskom vremenu: CET zimi i CEST leti. Sa timovima u drugim vremenskim zonama mogu da dogovorim 2–3 sata preklapanja radnog vremena."
+      },
+      {
+        "question": "Da li radite na daljinu ili u kancelariji?",
+        "answer": "Uglavnom radim na daljinu iz Beograda. Dolazak u kancelariju moguć je po prethodnom dogovoru."
+      },
+      {
+        "question": "Kolika je vaša satnica?",
+        "answer": "20–30 € po satu, u zavisnosti od zadatka."
+      }
     ],
     "recommendationsTitle": "Ljudi sa kojima sam radila",
     "recommendationSource": "Pročitajte na LinkedIn-u",

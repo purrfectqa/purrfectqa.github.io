@@ -6,6 +6,8 @@ The homepage also lists the tools used for API, data and QA work, and outlines f
 
 Two short recommendation excerpts credit former colleagues Olga Shadura (QA Lead) and Konstantin Oborotov (Senior Frontend Engineer / Tech Lead). The original English wording is preserved on both language versions and links to the received recommendations on Tatiana's LinkedIn profile. Shared excerpts and attribution live in `source/content.json`.
 
+The homepage FAQ covers Belgrade working time (CET/CEST), 2–3 hours of overlap with other time zones, remote work and agreed office visits, and an hourly rate of EUR 20–30 depending on the task. All three answers are visible without additional interaction.
+
 ## Build
 
 Python 3.9 or later is required. No third-party Python packages are needed.
@@ -37,7 +39,7 @@ The portrait and original cat-Q geometry are retained. The palette uses petrol `
 
 Language links update translated text, navigation targets, and metadata in the current document. Portrait and SVG elements stay in place. Browser Back/Forward is supported, and ordinary static navigation remains the fallback when enhanced language loading fails. Resource URLs are rooted at `/assets/` to stay stable across language paths.
 
-Full-time availability appears as a short line in the identity block and a paragraph in About, alongside the consulting offer.
+Full-time availability appears only in About, both in the homepage dialog and on the standalone About page.
 
 ## Deployment
 

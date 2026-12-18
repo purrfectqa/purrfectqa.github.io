@@ -242,6 +242,17 @@ def recommendations(c):
 </section>'''
 
 
+def faq(c):
+    entries = '\n'.join(f'''<div class="faq-item">
+      <dt>{e(item['question'])}</dt>
+      <dd>{e(item['answer'])}</dd>
+    </div>''' for item in c['faq'])
+    return f'''<section class="faq" aria-labelledby="faq-heading">
+  <h2 id="faq-heading">{e(c['faqTitle'])}</h2>
+  <dl class="faq-list">{entries}</dl>
+</section>'''
+
+
 def render_home(c, lang, prefix, palette):
     controls = []
     panels = []
@@ -265,7 +276,7 @@ def render_home(c, lang, prefix, palette):
     <p class="audience">{c['audience']}</p>
     <div class="identity">
       {photo(prefix, True)}
-      <div class="identity-copy"><p class="person-name">{DATA['name']}</p><p>{c['role']}<br>{c['since']}</p><p class="availability">{c['availability']}</p><a href="work.html" data-sheet="work">{c['identityLink']}</a></div>
+      <div class="identity-copy"><p class="person-name">{DATA['name']}</p><p>{c['role']}<br>{c['since']}</p><a href="work.html" data-sheet="work">{c['identityLink']}</a></div>
     </div>
   </div>
   <div class="review-workspace">
@@ -280,6 +291,7 @@ def render_home(c, lang, prefix, palette):
   </div>
   {collaboration(c)}
   {recommendations(c)}
+  {faq(c)}
 </main>
 {footer(c)}
 </div>
