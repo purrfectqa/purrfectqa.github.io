@@ -8,6 +8,12 @@ Two short recommendation excerpts credit former colleagues Olga Shadura (QA Lead
 
 The header's FAQ link opens a dialog on the homepage, with `faq.html` as a standalone fallback. It covers Belgrade working time (CET/CEST), 2–3 hours of overlap with other time zones, remote work and agreed office visits, and consulting rates of EUR 20–30 based on scope and complexity. All three answers are visible when the FAQ opens.
 
+## Call booking
+
+`source/content.json` stores the Google Calendar booking-page URL and agreed schedule: a free 30-minute introduction, Monday–Friday, 12:30–19:00 in `Europe/Belgrade`, using `purrfectqa.consulting@gmail.com`. The public booking link appears beside the identity and in the contact dialog and page once a real booking-page URL is configured. A missing URL leaves the email contact available and hides the booking link.
+
+Create the appointment schedule in the specified Google account, choose Google Meet, enable conflict checking against its calendar, then copy the actual booking-page link into `booking.url` and rebuild. The site only links to Google's booking page; it does not need calendar credentials, an embedded widget, or a contact backend. Booking URL validation accepts Google Calendar schedule links and `calendar.app.google` links.
+
 ## Build
 
 Python 3.9 or later is required. No third-party Python packages are needed.

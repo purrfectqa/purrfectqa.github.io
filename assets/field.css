@@ -47,6 +47,7 @@ img { display: block; max-width: 100%; }
 .identity-copy { min-width: 0; color: var(--muted); font-size: 14px; line-height: 1.8; }
 .identity-copy .person-name { font-size: 17px; color: var(--ink); line-height: 1.4; margin-bottom: 9px; }
 .identity-copy a { display: inline-flex; align-items: center; min-height: 44px; margin-top: 6px; color: var(--ink); font-size: 13px; }
+.identity-copy .booking-link { display: flex; width: fit-content; max-width: 100%; color: var(--accent); }
 
 .review-workspace { min-width: 0; }
 .choose-label { font-size: 14px; color: var(--muted); margin-bottom: 18px; }
@@ -128,6 +129,9 @@ html.modal-open { overflow: hidden; }
 .about-copy .about-lead { font-size: 19px; line-height: 1.5; margin-bottom: 24px; }
 .about-copy a { display: inline-flex; min-height: 44px; align-items: center; margin-top: 12px; }
 .contact-content .sheet-intro { color: var(--ink); font-size: 19px; line-height: 1.6; max-width: 560px; }
+.booking-option { margin-block: 0 22px; max-width: 560px; }
+.booking-option .booking-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); font-size: 17px; }
+.booking-option p { margin-top: 5px; color: var(--muted); font-size: 14px; line-height: 1.7; }
 .email-address { display: inline-block; max-width: 100%; min-height: 48px; padding-block: 9px; overflow-wrap: anywhere; color: var(--accent); font-size: clamp(16px, 2vw, 22px); line-height: 1.5; }
 .copy-row { align-items: center; gap: 18px; flex-wrap: wrap; margin-top: 5px; }
 .enhance-only { display: none; }

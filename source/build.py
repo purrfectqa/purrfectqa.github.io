@@ -3,6 +3,7 @@ from html import escape
 import json
 import re
 import hashlib
+from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = json.loads((ROOT / 'source/content.json').read_text(encoding='utf-8'))
@@ -127,6 +128,32 @@ def footer(c):
 </footer>'''
 
 
+def booking_link(c):
+    booking = DATA['booking']
+    url = booking['url']
+    if not url:
+        return ''
+    parsed = urlsplit(url)
+    valid_path = (
+        parsed.hostname == 'calendar.google.com' and '/appointments/schedules/' in parsed.path
+        or parsed.hostname == 'calendar.app.google' and bool(parsed.path.strip('/'))
+    )
+    if parsed.scheme != 'https' or parsed.username or parsed.password or not valid_path:
+        raise ValueError('Booking URL must be a Google Calendar appointment booking page.')
+    label = c['bookingLabel'].format(minutes=booking['durationMinutes'])
+    return f'<a class="booking-link" href="{e(url)}" target="_blank" rel="noopener noreferrer" aria-label="{e(label)}">{e(c["bookingAction"])}</a>'
+
+
+def booking_option(c):
+    link = booking_link(c)
+    if not link:
+        return ''
+    note = c['bookingNote'].format(
+        minutes=DATA['booking']['durationMinutes'], start=DATA['booking']['start'], end=DATA['booking']['end']
+    )
+    return f'<div class="booking-option">{link}<p>{e(note)}</p></div>'
+
+
 def scope_content(c, key, mobile=False):
     s = c['scopes'][key]
     heading = 'h2'
@@ -177,6 +204,7 @@ def page_content(c, kind, prefix, modal=False):
 </div>'''
     return f'''<div class="contact-content">
   <p class="sheet-intro" data-contact-intro>{c['contactIntro']}</p>
+{booking_option(c)}
   <a class="email-address" href="mailto:{DATA['email']}">{DATA['email']}</a>
   <div class="copy-row enhance-only">
     <button type="button" class="copy-email" data-copy>{c['copy']}</button>
@@ -278,7 +306,7 @@ def render_home(c, lang, prefix, palette):
     <p class="audience">{c['audience']}</p>
     <div class="identity">
       {photo(prefix, True)}
-      <div class="identity-copy"><p class="person-name">{DATA['name']}</p><p>{c['role']}<br>{c['since']}</p><a href="work.html" data-sheet="work">{c['identityLink']}</a></div>
+      <div class="identity-copy"><p class="person-name">{DATA['name']}</p><p>{c['role']}<br>{c['since']}</p>{booking_link(c)}<a href="work.html" data-sheet="work">{c['identityLink']}</a></div>
     </div>
   </div>
   <div class="review-workspace">
