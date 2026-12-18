@@ -61,7 +61,7 @@
       }
     },
     "title": "Product QA before release.",
-    "intro": "I review requirements and test web, mobile and APIs. You get reproducible findings and a record of what was checked.",
+    "intro": "I review requirements and test web applications, mobile apps and APIs. You get reproducible findings and a record of what was checked.",
     "audience": "For founders and CTOs preparing a release.",
     "workNav": "Work",
     "aboutNav": "About",
@@ -120,7 +120,33 @@
       "intro": "Tell me how your team works, which tools you use and what you want to improve. Include any deadlines or constraints."
     },
     "availability": "Open to full-time roles.",
-    "aboutEngagement": "Alongside consulting, I’m open to joining a product team full-time as a QA engineer or lead."
+    "aboutEngagement": "Alongside consulting, I’m open to joining a product team full-time as a QA engineer or lead.",
+    "toolsTitle": "Tools I use",
+    "tools": [
+      {"label": "API testing and documentation", "items": "Postman, Swagger, OpenAPI"},
+      {"label": "Data checks", "items": "DBeaver"},
+      {"label": "Testing and team documentation", "items": "Jira, Confluence, TestRail"},
+      {"label": "QA workflows", "items": "Claude Code"}
+    ],
+    "processTitle": "Working together",
+    "process": [
+      {
+        "title": "Understand the product",
+        "body": "We discuss your product, upcoming changes and release date. I review the available requirements and existing checks to identify where testing would help most."
+      },
+      {
+        "title": "Agree the priorities and scope",
+        "body": "You receive a proposal with the testing priorities, deliverables, timeframe and fee. We agree on browsers, devices and access before work starts."
+      },
+      {
+        "title": "Test and share findings",
+        "body": "I test the agreed scope and document findings with reproduction steps and evidence. I flag blocking issues as they appear and keep you informed about progress."
+      },
+      {
+        "title": "Review the results",
+        "body": "We go through the findings, coverage and remaining risks. Your team keeps the test materials and recommendations; we agree separately on retesting or ongoing support."
+      }
+    ]
   },
   "sr": {
     "skip": "Pređi na sadržaj",
@@ -168,7 +194,7 @@
       }
     },
     "title": "Provera proizvoda pre objavljivanja.",
-    "intro": "Pregledam zahteve i testiram veb, mobilne aplikacije i API-je. Dobijate nalaze sa koracima za reprodukciju i pregled onoga što je provereno.",
+    "intro": "Pregledam zahteve i testiram veb aplikacije, mobilne aplikacije i API-je. Dobijate nalaze sa koracima za reprodukciju i pregled onoga što je provereno.",
     "audience": "Za osnivače i CTO-ove koji pripremaju izdanje.",
     "workNav": "Projekti",
     "aboutNav": "O meni",
@@ -227,6 +253,32 @@
       "intro": "Opišite kako vaš tim radi, koje alate koristite i šta želite da poboljšate. Navedite i eventualne rokove ili ograničenja."
     },
     "availability": "Otvorena za full-time angažman.",
-    "aboutEngagement": "Pored konsultantskog rada, otvorena sam i za rad u produktnom timu sa punim radnim vremenom, kao QA inženjerka ili vođa QA tima."
+    "aboutEngagement": "Pored konsultantskog rada, otvorena sam i za rad u produktnom timu sa punim radnim vremenom, kao QA inženjerka ili vođa QA tima.",
+    "toolsTitle": "Alati koje koristim",
+    "tools": [
+      {"label": "Testiranje i dokumentacija API-ja", "items": "Postman, Swagger, OpenAPI"},
+      {"label": "Provera podataka", "items": "DBeaver"},
+      {"label": "Testiranje i timska dokumentacija", "items": "Jira, Confluence, TestRail"},
+      {"label": "QA tokovi rada", "items": "Claude Code"}
+    ],
+    "processTitle": "Kako sarađujemo",
+    "process": [
+      {
+        "title": "Upoznajemo proizvod",
+        "body": "Razgovaramo o vašem proizvodu, planiranim izmenama i datumu objavljivanja. Pregledam dostupne zahteve i postojeće provere da utvrdim gde bi testiranje najviše pomoglo."
+      },
+      {
+        "title": "Dogovaramo prioritete i obim",
+        "body": "Dobijate predlog sa prioritetima testiranja, rezultatima rada, rokom i cenom. Pre početka dogovaramo pregledače, uređaje i potreban pristup."
+      },
+      {
+        "title": "Testiram i delim nalaze",
+        "body": "Testiram dogovoreni obim i dokumentujem nalaze sa koracima za reprodukciju i dokazima. Odmah prijavljujem probleme koji blokiraju rad ili izdanje i obaveštavam vas o napretku."
+      },
+      {
+        "title": "Pregledamo rezultate",
+        "body": "Prolazimo kroz nalaze, pokrivenost i preostale rizike. Vašem timu ostaju testovi, dokumentacija i preporuke; ponovnu proveru ili dalju podršku dogovaramo zasebno."
+      }
+    ]
   }
 }

@@ -69,6 +69,19 @@ img { display: block; max-width: 100%; }
 .scope-actions .scope-contact { color: var(--accent); font-size: 14px; }
 .mobile-workspace { display: none; }
 
+.collaboration { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.25fr); column-gap: clamp(42px, 6vw, 96px); row-gap: 35px; margin-top: 44px; padding-top: 32px; border-top: 1px solid var(--line); }
+.collaboration h2 { font-size: 22px; line-height: 1.4; letter-spacing: -.02em; }
+.tool-list { margin: 24px 0 0; }
+.tool-group + .tool-group { margin-top: 18px; }
+.tool-list dt { color: var(--muted); font-size: 13px; line-height: 1.6; }
+.tool-list dd { margin: 4px 0 0; font-size: 15px; line-height: 1.7; }
+.process-list { margin: 23px 0 0; padding-left: 22px; }
+.process-list li { padding-left: 7px; }
+.process-list li + li { margin-top: 20px; }
+.process-list li::marker { color: var(--muted); font-size: 13px; }
+.process-list h3 { font-size: 16px; line-height: 1.5; }
+.process-list p { max-width: 66ch; margin-top: 6px; color: var(--muted); font-size: 14px; line-height: 1.7; }
+
 .site-footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 25px; padding-block: 15px 20px; font-size: 12px; color: var(--muted); }
 .site-footer a { display: inline-flex; align-items: center; min-height: 44px; font-size: 12px; }
 
@@ -119,6 +132,7 @@ html.modal-open { overflow: hidden; }
 @media (max-width: 1130px) {
   .site-shell { width: calc(100% - 72px); }
   .field-main { grid-template-columns: minmax(0, .9fr) minmax(0, 1.15fr); gap: 45px; }
+  .collaboration { grid-template-columns: minmax(0, .9fr) minmax(0, 1.3fr); column-gap: 32px; }
   .identity { gap: 17px; }
   .portrait-crop { flex-basis: 108px; width: 108px; height: 143px; }
   .portrait-crop .portrait { width: 216px; height: 324px; left: -52px; top: -74px; }
@@ -149,6 +163,10 @@ html.modal-open { overflow: hidden; }
   .identity-copy .person-name { font-size: 16px; }
   .desktop-workspace { display: none; }
   .mobile-workspace { display: block; }
+  .collaboration { grid-template-columns: minmax(0, 1fr); margin-top: 4px; padding-top: 28px; }
+  .tool-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 24px; margin-top: 18px; }
+  .tool-group + .tool-group { margin-top: 0; }
+  .process-list { margin-top: 18px; }
   .choose-label { font-size: 13px; margin-bottom: 10px; }
   .mobile-area { margin: 0; }
   .mobile-area summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; list-style: none; min-height: 59px; padding-block: 10px; width: fit-content; max-width: 100%; cursor: pointer; font-size: 27px; line-height: 1.3; letter-spacing: -.025em; }
@@ -199,6 +217,7 @@ html.modal-open { overflow: hidden; }
   .reading-page > h1 { font-size: 34px; }
 }
 @media (max-width: 350px) {
+  .tool-list { grid-template-columns: minmax(0, 1fr); }
   .introduction h1 { font-size: 32px; }
   .site-navigation { gap: 8px; }
   .site-navigation a { font-size: 12px; }

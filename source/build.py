@@ -206,6 +206,27 @@ def config(c, home):
     return f'<script type="application/json" id="page-config">{safe}</script>\n</body>\n</html>\n'
 
 
+def collaboration(c):
+    tools = '\n'.join(f'''<div class="tool-group">
+      <dt>{e(group['label'])}</dt>
+      <dd>{e(group['items'])}</dd>
+    </div>''' for group in c['tools'])
+    steps = '\n'.join(f'''<li>
+      <h3>{e(step['title'])}</h3>
+      <p>{e(step['body'])}</p>
+    </li>''' for step in c['process'])
+    return f'''<div class="collaboration">
+  <section class="working-tools" aria-labelledby="tools-heading">
+    <h2 id="tools-heading">{e(c['toolsTitle'])}</h2>
+    <dl class="tool-list">{tools}</dl>
+  </section>
+  <section class="working-process" aria-labelledby="process-heading">
+    <h2 id="process-heading">{e(c['processTitle'])}</h2>
+    <ol class="process-list">{steps}</ol>
+  </section>
+</div>'''
+
+
 def render_home(c, lang, prefix, palette):
     controls = []
     panels = []
@@ -242,6 +263,7 @@ def render_home(c, lang, prefix, palette):
     </div>
     <div class="mobile-workspace">{''.join(mobile)}</div>
   </div>
+  {collaboration(c)}
 </main>
 {footer(c)}
 </div>

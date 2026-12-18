@@ -2,6 +2,8 @@
 
 Independent QA consulting by Tatiana Kashitsyna. The site provides English and Serbian versions, five service areas, selected work, professional background, and direct contact details.
 
+The homepage also lists the tools used for API, data and QA work, and outlines four collaboration stages: product review, agreement on scope, testing, and handover. These sections share the existing typography and two-column layout, with no additional scripts or dependencies.
+
 ## Build
 
 Python 3.9 or later is required. No third-party Python packages are needed.
