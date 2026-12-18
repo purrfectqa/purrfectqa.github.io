@@ -4,6 +4,8 @@ Independent QA consulting by Tatiana Kashitsyna. The site provides English and S
 
 The homepage also lists the tools used for API, data and QA work, and outlines four collaboration stages: product review, agreement on scope, testing, and handover. These sections share the existing typography and two-column layout, with no additional scripts or dependencies.
 
+Two short recommendation excerpts credit former colleagues Olga Shadura (QA Lead) and Konstantin Oborotov (Senior Frontend Engineer / Tech Lead). The original English wording is preserved on both language versions and links to the received recommendations on Tatiana's LinkedIn profile. Shared excerpts and attribution live in `source/content.json`.
+
 ## Build
 
 Python 3.9 or later is required. No third-party Python packages are needed.

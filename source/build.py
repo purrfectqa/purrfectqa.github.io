@@ -227,6 +227,21 @@ def collaboration(c):
 </div>'''
 
 
+def recommendations(c):
+    entries = '\n'.join(f'''<figure class="recommendation">
+      <blockquote cite="{e(DATA['linkedin'])}" lang="en"><p>“{e(item['quote'])}”</p></blockquote>
+      <figcaption>
+        <p class="recommendation-name">{e(item['name'])}</p>
+        <p class="recommendation-role" lang="en">{e(item['role'])}</p>
+        <a href="{e(DATA['linkedin'])}" target="_blank" rel="noopener noreferrer">{e(c['recommendationSource'])}</a>
+      </figcaption>
+    </figure>''' for item in DATA['recommendations'])
+    return f'''<section class="recommendations" aria-labelledby="recommendations-heading">
+  <h2 id="recommendations-heading">{e(c['recommendationsTitle'])}</h2>
+  <div class="recommendation-list">{entries}</div>
+</section>'''
+
+
 def render_home(c, lang, prefix, palette):
     controls = []
     panels = []
@@ -264,6 +279,7 @@ def render_home(c, lang, prefix, palette):
     <div class="mobile-workspace">{''.join(mobile)}</div>
   </div>
   {collaboration(c)}
+  {recommendations(c)}
 </main>
 {footer(c)}
 </div>

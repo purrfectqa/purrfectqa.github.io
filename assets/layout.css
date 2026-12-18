@@ -21,6 +21,7 @@
   body[data-layout="side"] .introduction > .audience { grid-column: 1; grid-row: 3; }
   body[data-layout="side"] .introduction > .identity { grid-column: 1; grid-row: 4; align-self: end; }
   body[data-layout="side"] .field-main > .collaboration { grid-row: 5; }
+  body[data-layout="side"] .field-main > .recommendations { grid-row: 6; }
   body[data-layout="side"] .field-main .identity { align-items: flex-end; }
   body[data-layout="side"] .field-main > .review-workspace {
     grid-column: 2;

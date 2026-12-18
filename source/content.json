@@ -2,6 +2,18 @@
   "email": "purrfectqa.consulting@gmail.com",
   "name": "Tatiana Kashitsyna",
   "linkedin": "https://www.linkedin.com/in/panipanda/",
+  "recommendations": [
+    {
+      "name": "Olga Shadura",
+      "role": "QA Lead",
+      "quote": "…she got up to speed in complex systems on her own…"
+    },
+    {
+      "name": "Konstantin Oborotov",
+      "role": "Senior Frontend Engineer / Tech Lead",
+      "quote": "She is incredibly detail-oriented and thorough in everything she does…"
+    }
+  ],
   "palettes": {
     "petrol": {
       "name": "Petrol and peony",
@@ -128,6 +140,8 @@
       {"label": "Testing and team documentation", "items": "Jira, Confluence, TestRail"},
       {"label": "QA workflows", "items": "Claude Code"}
     ],
+    "recommendationsTitle": "People I’ve worked with",
+    "recommendationSource": "Read on LinkedIn",
     "processTitle": "Working together",
     "process": [
       {
@@ -261,6 +275,8 @@
       {"label": "Testiranje i timska dokumentacija", "items": "Jira, Confluence, TestRail"},
       {"label": "QA tokovi rada", "items": "Claude Code"}
     ],
+    "recommendationsTitle": "Ljudi sa kojima sam radila",
+    "recommendationSource": "Pročitajte na LinkedIn-u",
     "processTitle": "Kako sarađujemo",
     "process": [
       {
