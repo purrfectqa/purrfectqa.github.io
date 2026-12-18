@@ -148,9 +148,7 @@ def booking_option(c):
     link = booking_link(c)
     if not link:
         return ''
-    note = c['bookingNote'].format(
-        minutes=DATA['booking']['durationMinutes'], start=DATA['booking']['start'], end=DATA['booking']['end']
-    )
+    note = c['bookingNote'].format(minutes=DATA['booking']['durationMinutes'])
     return f'<div class="booking-option">{link}<p>{e(note)}</p></div>'
 
 

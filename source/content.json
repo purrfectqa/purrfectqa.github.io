@@ -6,10 +6,6 @@
     "url": "https://calendar.app.google/f7uph6YYaPsBwF5s7",
     "calendar": "purrfectqa.consulting@gmail.com",
     "durationMinutes": 30,
-    "timeZone": "Europe/Belgrade",
-    "weekdays": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-    "start": "12:30",
-    "end": "19:00",
     "free": true
   },
   "recommendations": [
@@ -91,7 +87,7 @@
     "contactNav": "Discuss your release",
     "bookingAction": "Book a call",
     "bookingLabel": "Book a free {minutes}-minute intro call",
-    "bookingNote": "Free {minutes}-minute intro via Google Meet. Mon–Fri, {start}–{end} (Belgrade time).",
+    "bookingNote": "Free {minutes}-minute intro via Google Meet. Check the calendar for current availability.",
     "choose": "Choose an area to explore.",
     "scopeLabel": "Areas of review",
     "deliverable": "What you get",
@@ -246,7 +242,7 @@
     "contactNav": "Razgovarajmo o izdanju",
     "bookingAction": "Zakažite razgovor",
     "bookingLabel": "Zakažite besplatan uvodni razgovor od {minutes} minuta",
-    "bookingNote": "Besplatan uvodni razgovor od {minutes} minuta preko Google Meet-a. Pon–pet, {start}–{end} (beogradsko vreme).",
+    "bookingNote": "Besplatan uvodni razgovor od {minutes} minuta preko Google Meet-a. Proverite dostupne termine u kalendaru.",
     "choose": "Izaberite oblast koju treba proveriti.",
     "scopeLabel": "Oblasti provere",
     "deliverable": "Šta dobijate",

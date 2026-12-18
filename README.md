@@ -10,7 +10,7 @@ The header's FAQ link opens a dialog on the homepage, with `faq.html` as a stand
 
 ## Call booking
 
-`source/content.json` stores the Google Calendar booking-page URL and agreed schedule: a free 30-minute introduction, Monday–Friday, 12:30–19:00 in `Europe/Belgrade`, using `purrfectqa.consulting@gmail.com`. The public booking link appears beside the identity and in the contact dialog and page once a real booking-page URL is configured. A missing URL leaves the email contact available and hides the booking link.
+`source/content.json` stores the Google Calendar booking-page URL and details for a free 30-minute introduction via Google Meet, using `purrfectqa.consulting@gmail.com`. Manage recurring hours and date exceptions in Google Calendar; the site directs visitors there for current availability and does not store a duplicate schedule. The public booking link appears beside the identity and in the contact dialog and page once a real booking-page URL is configured. A missing URL leaves the email contact available and hides the booking link.
 
 Create the appointment schedule in the specified Google account, choose Google Meet, enable conflict checking against its calendar, then copy the actual booking-page link into `booking.url` and rebuild. The site only links to Google's booking page; it does not need calendar credentials, an embedded widget, or a contact backend. Booking URL validation accepts Google Calendar schedule links and `calendar.app.google` links.
 
