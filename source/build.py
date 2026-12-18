@@ -11,6 +11,7 @@ CAT = CAT.replace('<svg ', '<svg class="logo-q" aria-hidden="true" focusable="fa
 CAT = re.sub(r'fill="#[0-9a-fA-F]{6}"', 'fill="currentColor"', CAT)
 ORDER = list(DATA['en']['scopes'])
 CASES = ['regression', 'team', 'tooling']
+PAGES = ['work', 'about', 'faq', 'contact']
 LAYOUT = 'side'
 
 
@@ -105,6 +106,7 @@ def head(c, prefix, palette, title, page="index.html"):
 def header(c, lang, page, home):
     enhanced = ' data-sheet="work"' if home else ''
     about_enhanced = ' data-sheet="about"' if home else ''
+    faq_enhanced = ' data-sheet="faq"' if home else ''
     contact_enhanced = ' data-sheet="contact"' if home else ''
     return f'''<header class="site-header">
   {languages(c, lang, page)}
@@ -112,6 +114,7 @@ def header(c, lang, page, home):
   <nav class="site-navigation" aria-label="{'Main navigation' if lang == 'en' else 'Glavna navigacija'}">
     <a href="work.html"{enhanced}>{c['workNav']}</a>
     <a href="about.html"{about_enhanced}>{c['aboutNav']}</a>
+    <a href="faq.html"{faq_enhanced}>{c['faqNav']}</a>
     <a class="nav-contact" href="contact.html"{contact_enhanced}>{c['contactNav']}</a>
   </nav>
 </header>'''
@@ -158,6 +161,8 @@ def case_list(c, modal):
 def page_content(c, kind, prefix, modal=False):
     if kind == 'work':
         return case_list(c, modal)
+    if kind == 'faq':
+        return faq(c)
     if kind == 'about':
         return f'''<div class="about-content">
   {photo(prefix)}
@@ -183,7 +188,7 @@ def page_content(c, kind, prefix, modal=False):
 
 def sheets(c, prefix):
     pieces = []
-    for kind in ['work', 'about', 'contact']:
+    for kind in PAGES:
         title = c[kind + 'Title']
         pieces.append(f'''<dialog class="sheet" id="{kind}-dialog" aria-labelledby="{kind}-dialog-heading">
   <div class="sheet-header">
@@ -247,10 +252,7 @@ def faq(c):
       <dt>{e(item['question'])}</dt>
       <dd>{e(item['answer'])}</dd>
     </div>''' for item in c['faq'])
-    return f'''<section class="faq" aria-labelledby="faq-heading">
-  <h2 id="faq-heading">{e(c['faqTitle'])}</h2>
-  <dl class="faq-list">{entries}</dl>
-</section>'''
+    return f'<dl class="faq-list">{entries}</dl>'
 
 
 def render_home(c, lang, prefix, palette):
@@ -291,7 +293,6 @@ def render_home(c, lang, prefix, palette):
   </div>
   {collaboration(c)}
   {recommendations(c)}
-  {faq(c)}
 </main>
 {footer(c)}
 </div>
@@ -327,7 +328,7 @@ def build():
         prefix = '../' if language == 'sr' else ''
         write_utf8(destination/'index.html', render_home(content, language, prefix, 'petrol'))
         urls.append(page_url(language, 'index.html'))
-        for kind in ['work', 'about', 'contact']:
+        for kind in PAGES:
             page = kind+'.html'
             write_utf8(destination/page, render_page(content, language, prefix, 'petrol', kind))
             urls.append(page_url(language, page))
@@ -335,7 +336,7 @@ def build():
     sitemap += ''.join(f'  <url><loc>{e(url)}</loc></url>\n' for url in urls)
     write_utf8(ROOT/'sitemap.xml', sitemap+'</urlset>\n')
     write_utf8(ROOT/'robots.txt', 'User-agent: *\nAllow: /\nSitemap: '+SITE_URL+'sitemap.xml\n')
-    print('Built eight production pages in English and Serbian.')
+    print('Built ten production pages in English and Serbian.')
 
 
 if __name__ == '__main__':

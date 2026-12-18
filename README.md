@@ -6,7 +6,7 @@ The homepage also lists the tools used for API, data and QA work, and outlines f
 
 Two short recommendation excerpts credit former colleagues Olga Shadura (QA Lead) and Konstantin Oborotov (Senior Frontend Engineer / Tech Lead). The original English wording is preserved on both language versions and links to the received recommendations on Tatiana's LinkedIn profile. Shared excerpts and attribution live in `source/content.json`.
 
-The homepage FAQ covers Belgrade working time (CET/CEST), 2–3 hours of overlap with other time zones, remote work and agreed office visits, and an hourly rate of EUR 20–30 depending on the task. All three answers are visible without additional interaction.
+The header's FAQ link opens a dialog on the homepage, with `faq.html` as a standalone fallback. It covers Belgrade working time (CET/CEST), 2–3 hours of overlap with other time zones, remote work and agreed office visits, and consulting rates of EUR 20–30 based on scope and complexity. All three answers are visible when the FAQ opens.
 
 ## Build
 
@@ -16,7 +16,7 @@ Python 3.9 or later is required. No third-party Python packages are needed.
 python source/build.py
 ```
 
-The builder generates eight HTML pages, the palette stylesheet, `robots.txt`, and `sitemap.xml`. Generated files are committed because GitHub Pages publishes the repository root.
+The builder generates ten HTML pages, the palette stylesheet, `robots.txt`, and `sitemap.xml`. Generated files are committed because GitHub Pages publishes the repository root.
 
 ## Local preview
 

@@ -293,7 +293,7 @@ async function switchLanguage(url, pushHistory = true) {
       throw new Error('Language pages have different service areas.');
     }
     const changes = [];
-    for (const selector of ['.site-shell', '#work-dialog', '#about-dialog', '#contact-dialog']) {
+    for (const selector of ['.site-shell', '#work-dialog', '#about-dialog', '#faq-dialog', '#contact-dialog']) {
       const current = document.querySelector(selector);
       const translated = next.querySelector(selector);
       if (!!current !== !!translated) throw new Error('Language page sections do not match.');

@@ -77,6 +77,7 @@
     "audience": "For founders and CTOs preparing a release.",
     "workNav": "Work",
     "aboutNav": "About",
+    "faqNav": "FAQ",
     "contactNav": "Discuss your release",
     "choose": "Choose an area to explore.",
     "scopeLabel": "Areas of review",
@@ -153,7 +154,7 @@
       },
       {
         "question": "What is your hourly rate?",
-        "answer": "€20–30 per hour, depending on the task."
+        "answer": "My consulting rate is €20–30 per hour, depending on the scope and complexity of the engagement. We agree on the rate before work begins."
       }
     ],
     "recommendationsTitle": "People I’ve worked with",
@@ -228,6 +229,7 @@
     "audience": "Za osnivače i CTO-ove koji pripremaju izdanje.",
     "workNav": "Projekti",
     "aboutNav": "O meni",
+    "faqNav": "FAQ",
     "contactNav": "Razgovarajmo o izdanju",
     "choose": "Izaberite oblast koju treba proveriti.",
     "scopeLabel": "Oblasti provere",
@@ -304,7 +306,7 @@
       },
       {
         "question": "Kolika je vaša satnica?",
-        "answer": "20–30 € po satu, u zavisnosti od zadatka."
+        "answer": "Satnica za konsultantski rad iznosi 20–30 €, u zavisnosti od obima i složenosti angažmana. Cenu dogovaramo pre početka rada."
       }
     ],
     "recommendationsTitle": "Ljudi sa kojima sam radila",
