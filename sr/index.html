@@ -25,8 +25,8 @@
   <link rel="icon" href="/assets/favicon.svg?v=f88f8a6433" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/field.css?v=1e8c39ccaf">
   <link rel="stylesheet" href="/assets/palettes.css?v=8b2bea0011">
-  <link rel="stylesheet" href="/assets/layout.css?v=51c5acdb05">
-  <script src="/assets/field.js?v=709e0d9643" defer></script>
+  <link rel="stylesheet" href="/assets/layout.css?v=247bb4465d">
+  <script src="/assets/field.js?v=53edc52c87" defer></script>
 </head>
 <body data-palette="petrol" data-layout="side">
 <a class="skip-link" href="#main">Pređi na sadržaj</a>
@@ -54,10 +54,12 @@
     <h1>Provera proizvoda pre objavljivanja.</h1>
     <p class="intro-copy">Pregledam zahteve i testiram veb aplikacije, mobilne aplikacije i API-je. Dobijate nalaze sa koracima za reprodukciju i pregled onoga što je provereno.</p>
     <p class="audience">Za osnivače i CTO-ove koji pripremaju izdanje.</p>
+    <div class="intro-actions"><a class="primary-action" href="contact.html" data-sheet="contact">Razgovarajmo o izdanju</a><a href="#packages">Pogledajte pakete</a></div>
     <div class="identity">
       <span class="portrait-crop"><img src="/assets/portrait.jpg" alt="Tatiana Kashitsyna" width="1200" height="1800" decoding="async" class="portrait" fetchpriority="high"></span>
       <div class="identity-copy"><p class="person-name">Tatiana Kashitsyna</p><p>Nezavisna senior QA inženjerka<br>U testiranju softvera od 2016.</p><a class="booking-link" href="https://calendar.app.google/f7uph6YYaPsBwF5s7" target="_blank" rel="noopener noreferrer" aria-label="Zakažite besplatan uvodni razgovor od 30 minuta">Zakažite razgovor</a><a href="work.html" data-sheet="work">Pročitajte o mom radu</a></div>
     </div>
+    <p class="intro-nda">NDA od prvog dana. Potpisujemo ga pre razmene poverljivih materijala ili pristupa.</p>
   </div>
   <div class="review-workspace">
     <p class="choose-label" id="choose-area">Izaberite oblast koju treba proveriti.</p>
@@ -68,28 +70,33 @@
       <div class="scope-reading"><section class="scope-pane" id="panel-requirements" data-pane="requirements" data-active><h2>Razjasnimo šta proizvod treba da radi.</h2>
   <p class="scope-description">Sa vašim timom pregledam kriterijume prihvatanja, protivrečna pravila i nedostajuće odluke, a dogovoreno ponašanje pretvaram u test scenarije.</p>
   <p class="scope-outcome"><strong>Šta dobijate</strong>Otvorena pitanja, definisan obim testiranja i pregled pokrivenosti.</p>
+  <details class="scope-detail"><summary>Provere mogu da obuhvate</summary><ul><li>Kriterijume prihvatanja, dozvole uloga i protivrečna poslovna pravila.</li><li>Nedostajuće odluke o greškama, promenama podataka i oporavku.</li><li>Vezu između dogovorenog zahteva i provera koje ga pokrivaju.</li></ul></details>
   <div class="scope-actions">
-    <a class="scope-contact" href="contact.html" data-sheet="contact" data-contact-service="requirements">Razgovarajmo o ovoj proveri</a>
+    <a class="scope-contact" href="contact.html?scope=requirements" data-sheet="contact" data-contact-service="requirements">Razgovarajmo o ovoj proveri</a>
   </div></section><section class="scope-pane" id="panel-journeys" data-pane="journeys"><h2>Provera van očekivanog toka.</h2>
   <p class="scope-description">Proveravam dogovorene tokove na vebu, telefonu i kroz API-je, uključujući prekide, ponovljene radnje, neispravne podatke i oporavak.</p>
   <p class="scope-outcome"><strong>Šta dobijate</strong>Greške sa koracima za reprodukciju i dokazima, uz pregled proverenih scenarija.</p>
+  <details class="scope-detail"><summary>Provere mogu da obuhvate</summary><ul><li>Prekide sesije, ponovljene radnje i oporavak nakon greške.</li><li>Neispravne podatke, granične vrednosti i različite uloge.</li><li>Ponašanje pregledača, uređaja i API-ja u dogovorenom obimu.</li></ul></details>
   <div class="scope-actions">
-    <a class="scope-contact" href="contact.html" data-sheet="contact" data-contact-service="journeys">Razgovarajmo o ovoj proveri</a>
+    <a class="scope-contact" href="contact.html?scope=journeys" data-sheet="contact" data-contact-service="journeys">Razgovarajmo o ovoj proveri</a>
   </div></section><section class="scope-pane" id="panel-regression" data-pane="regression"><h2>Šta ova izmena može da pokvari?</h2>
   <p class="scope-description">Pregledam uticaj izmene i postojeće provere, a zatim definišem regresionu pokrivenost za izdanje. Beležim i ono što ostaje van obima provere.</p>
   <p class="scope-outcome"><strong>Šta dobijate</strong>Obim regresije po prioritetu, nedostaci u pokrivenosti i preostali rizici.</p>
+  <details class="scope-detail"><summary>Provere mogu da obuhvate</summary><ul><li>Uticaj izmena, ključne zavisnosti i prioritete izdanja.</li><li>Smoke provere za ponovnu upotrebu i održavanje regresionog modela.</li><li>Kandidate za automatizaciju i nedostatke postojećih provera.</li></ul></details>
   <div class="scope-actions">
-    <a class="scope-contact" href="contact.html" data-sheet="contact" data-contact-service="regression">Razgovarajmo o ovoj proveri</a>
+    <a class="scope-contact" href="contact.html?scope=regression" data-sheet="contact" data-contact-service="regression">Razgovarajmo o ovoj proveri</a>
   </div></section><section class="scope-pane" id="panel-integrations" data-pane="integrations"><h2>Pratimo radnju kroz povezane sisteme.</h2>
   <p class="scope-description">Pratim korisničku radnju kroz API-je, događaje i dostupne logove. Proveravam greške, ponovne pokušaje i neusaglašena stanja između servisa.</p>
   <p class="scope-outcome"><strong>Šta dobijate</strong>Mapa toka, nalazi sa koracima za reprodukciju i jasne granice pokrivenosti.</p>
+  <details class="scope-detail"><summary>Provere mogu da obuhvate</summary><ul><li>API ugovore, autentifikaciju i promene stanja između servisa.</li><li>Ponovne pokušaje plaćanja, duple događaje i prekinute callback pozive.</li><li>Dokaze iz dozvoljenih logova i provera podataka, bez osetljivih vrednosti.</li></ul></details>
   <div class="scope-actions">
-    <a class="scope-contact" href="contact.html" data-sheet="contact" data-contact-service="integrations">Razgovarajmo o ovoj proveri</a>
+    <a class="scope-contact" href="contact.html?scope=integrations" data-sheet="contact" data-contact-service="integrations">Razgovarajmo o ovoj proveri</a>
   </div></section><section class="scope-pane" id="panel-tooling" data-pane="tooling"><h2>AI alati prilagođeni vašem QA procesu.</h2>
   <p class="scope-description">Prilagođavam alate poput Claude Code-a vašem radu sa zahtevima, testovima, prijavama grešaka i izdanjima. Podešavam promptove i radna uputstva, kao i proveru rezultata prema zahtevima proizvoda.</p>
   <p class="scope-outcome"><strong>Šta dobijate</strong>Podešeni tokovi rada, uputstva za ponovnu upotrebu i dokumentovan postupak provere rezultata.</p>
+  <details class="scope-detail"><summary>Provere mogu da obuhvate</summary><ul><li>Praćenje zahteva, pripremu testova i prijave grešaka.</li><li>Promptove i uputstva za ponovnu upotrebu uz obavezan ljudski pregled.</li><li>Odobrene alate i granice podataka; bez materijala klijenta u spoljnim AI alatima bez pisane dozvole.</li></ul></details>
   <div class="scope-actions">
-    <a class="scope-contact" href="contact.html" data-sheet="contact" data-contact-service="tooling">Razgovarajmo o ovoj proveri</a>
+    <a class="scope-contact" href="contact.html?scope=tooling" data-sheet="contact" data-contact-service="tooling">Razgovarajmo o ovoj proveri</a>
   </div></section></div>
     </div>
     <div class="mobile-workspace"><details class="mobile-area" name="review-area" data-mobile-area="requirements">
@@ -97,43 +104,85 @@
   <div class="mobile-scope"><h2>Razjasnimo šta proizvod treba da radi.</h2>
   <p class="scope-description">Sa vašim timom pregledam kriterijume prihvatanja, protivrečna pravila i nedostajuće odluke, a dogovoreno ponašanje pretvaram u test scenarije.</p>
   <p class="scope-outcome"><strong>Šta dobijate</strong>Otvorena pitanja, definisan obim testiranja i pregled pokrivenosti.</p>
+  <details class="scope-detail"><summary>Provere mogu da obuhvate</summary><ul><li>Kriterijume prihvatanja, dozvole uloga i protivrečna poslovna pravila.</li><li>Nedostajuće odluke o greškama, promenama podataka i oporavku.</li><li>Vezu između dogovorenog zahteva i provera koje ga pokrivaju.</li></ul></details>
   <div class="scope-actions">
-    <a class="scope-contact" href="contact.html" data-sheet="contact" data-contact-service="requirements">Razgovarajmo o ovoj proveri</a>
+    <a class="scope-contact" href="contact.html?scope=requirements" data-sheet="contact" data-contact-service="requirements">Razgovarajmo o ovoj proveri</a>
   </div></div>
 </details><details class="mobile-area" name="review-area" data-mobile-area="journeys">
   <summary><span class="area-title">Korisnički tokovi</span><span class="disclosure-mark" aria-hidden="true"></span></summary>
   <div class="mobile-scope"><h2>Provera van očekivanog toka.</h2>
   <p class="scope-description">Proveravam dogovorene tokove na vebu, telefonu i kroz API-je, uključujući prekide, ponovljene radnje, neispravne podatke i oporavak.</p>
   <p class="scope-outcome"><strong>Šta dobijate</strong>Greške sa koracima za reprodukciju i dokazima, uz pregled proverenih scenarija.</p>
+  <details class="scope-detail"><summary>Provere mogu da obuhvate</summary><ul><li>Prekide sesije, ponovljene radnje i oporavak nakon greške.</li><li>Neispravne podatke, granične vrednosti i različite uloge.</li><li>Ponašanje pregledača, uređaja i API-ja u dogovorenom obimu.</li></ul></details>
   <div class="scope-actions">
-    <a class="scope-contact" href="contact.html" data-sheet="contact" data-contact-service="journeys">Razgovarajmo o ovoj proveri</a>
+    <a class="scope-contact" href="contact.html?scope=journeys" data-sheet="contact" data-contact-service="journeys">Razgovarajmo o ovoj proveri</a>
   </div></div>
 </details><details class="mobile-area" name="review-area" data-mobile-area="regression">
   <summary><span class="area-title">Regresija</span><span class="disclosure-mark" aria-hidden="true"></span></summary>
   <div class="mobile-scope"><h2>Šta ova izmena može da pokvari?</h2>
   <p class="scope-description">Pregledam uticaj izmene i postojeće provere, a zatim definišem regresionu pokrivenost za izdanje. Beležim i ono što ostaje van obima provere.</p>
   <p class="scope-outcome"><strong>Šta dobijate</strong>Obim regresije po prioritetu, nedostaci u pokrivenosti i preostali rizici.</p>
+  <details class="scope-detail"><summary>Provere mogu da obuhvate</summary><ul><li>Uticaj izmena, ključne zavisnosti i prioritete izdanja.</li><li>Smoke provere za ponovnu upotrebu i održavanje regresionog modela.</li><li>Kandidate za automatizaciju i nedostatke postojećih provera.</li></ul></details>
   <div class="scope-actions">
-    <a class="scope-contact" href="contact.html" data-sheet="contact" data-contact-service="regression">Razgovarajmo o ovoj proveri</a>
+    <a class="scope-contact" href="contact.html?scope=regression" data-sheet="contact" data-contact-service="regression">Razgovarajmo o ovoj proveri</a>
   </div></div>
 </details><details class="mobile-area" name="review-area" data-mobile-area="integrations">
   <summary><span class="area-title">Integracije</span><span class="disclosure-mark" aria-hidden="true"></span></summary>
   <div class="mobile-scope"><h2>Pratimo radnju kroz povezane sisteme.</h2>
   <p class="scope-description">Pratim korisničku radnju kroz API-je, događaje i dostupne logove. Proveravam greške, ponovne pokušaje i neusaglašena stanja između servisa.</p>
   <p class="scope-outcome"><strong>Šta dobijate</strong>Mapa toka, nalazi sa koracima za reprodukciju i jasne granice pokrivenosti.</p>
+  <details class="scope-detail"><summary>Provere mogu da obuhvate</summary><ul><li>API ugovore, autentifikaciju i promene stanja između servisa.</li><li>Ponovne pokušaje plaćanja, duple događaje i prekinute callback pozive.</li><li>Dokaze iz dozvoljenih logova i provera podataka, bez osetljivih vrednosti.</li></ul></details>
   <div class="scope-actions">
-    <a class="scope-contact" href="contact.html" data-sheet="contact" data-contact-service="integrations">Razgovarajmo o ovoj proveri</a>
+    <a class="scope-contact" href="contact.html?scope=integrations" data-sheet="contact" data-contact-service="integrations">Razgovarajmo o ovoj proveri</a>
   </div></div>
 </details><details class="mobile-area" name="review-area" data-mobile-area="tooling">
   <summary><span class="area-title">AI alati</span><span class="disclosure-mark" aria-hidden="true"></span></summary>
   <div class="mobile-scope"><h2>AI alati prilagođeni vašem QA procesu.</h2>
   <p class="scope-description">Prilagođavam alate poput Claude Code-a vašem radu sa zahtevima, testovima, prijavama grešaka i izdanjima. Podešavam promptove i radna uputstva, kao i proveru rezultata prema zahtevima proizvoda.</p>
   <p class="scope-outcome"><strong>Šta dobijate</strong>Podešeni tokovi rada, uputstva za ponovnu upotrebu i dokumentovan postupak provere rezultata.</p>
+  <details class="scope-detail"><summary>Provere mogu da obuhvate</summary><ul><li>Praćenje zahteva, pripremu testova i prijave grešaka.</li><li>Promptove i uputstva za ponovnu upotrebu uz obavezan ljudski pregled.</li><li>Odobrene alate i granice podataka; bez materijala klijenta u spoljnim AI alatima bez pisane dozvole.</li></ul></details>
   <div class="scope-actions">
-    <a class="scope-contact" href="contact.html" data-sheet="contact" data-contact-service="tooling">Razgovarajmo o ovoj proveri</a>
+    <a class="scope-contact" href="contact.html?scope=tooling" data-sheet="contact" data-contact-service="tooling">Razgovarajmo o ovoj proveri</a>
   </div></div>
 </details></div>
+    <a class="examples-link" href="examples.html">Pogledajte primere QA materijala</a>
   </div>
+  <section class="engagements" id="packages" aria-labelledby="packages-heading">
+  <div class="section-intro"><h2 id="packages-heading">Kako možemo da sarađujemo</h2><p>Počnite od jasno definisane provere, podelite QA odgovornosti ili me uključite u svoj tim. U svakom formatu sarađujete direktno sa mnom.</p></div>
+  <article class="engagement" id="package-audit" aria-labelledby="package-audit-heading">
+    <div class="engagement-terms"><h3 id="package-audit-heading">QA provera i plan unapređenja</h3>
+      <p class="package-price">€750<span>jednokratno</span></p>
+      <p class="package-capacity">25 uključenih sati<br>1–2 nedelje nakon obezbeđenog pristupa</p>
+    </div>
+    <div class="engagement-copy"><p>Za proizvod pred objavljivanje ili tim koji želi da razume šta postojeće provere ne pokrivaju. Pregledam zahteve i QA materijale, testiram dogovorene ključne tokove i određujem redosled narednih koraka.</p>
+      <p class="package-output-label">Šta dobijate</p><ul><li>Izveštaj sa koracima za reprodukciju, dokazima i uticajem na poslovanje.</li><li>Pregled pokrivenosti, otvorena pitanja i preostali rizici izdanja.</li><li>Plan QA unapređenja za 30 / 60 / 90 dana i sastanak za predaju rezultata.</li></ul>
+      <details class="package-detail"><summary>Obim i način rada</summary><ul><li>Jedan proizvod i jedno test okruženje; do tri ključna toka koja dogovaramo pre početka.</li><li>Do dva desktop pregledača. Mobilni uređaji i API provere mogu zameniti deo obima u okviru istog vremena.</li><li>U 25 sati ulaze pregled, testiranje, izveštaj, jednosatna predaja rezultata i jedan krug provere ispravki do dva sata, zatražen u roku od 10 radnih dana od izveštaja.</li><li>Bezbednosni audit, testiranje opterećenja i izgradnja okvira za automatizaciju zahtevaju poseban obim. Izveštaj podržava odluku o izdanju; odluku donosi vlasnik proizvoda.</li></ul></details>
+      <a class="scope-contact" href="contact.html?package=audit" data-sheet="contact" data-contact-package="audit">Razgovarajmo o ovom paketu</a>
+    </div>
+  </article><article class="engagement" id="package-lead" aria-labelledby="package-lead-heading">
+    <div class="engagement-terms"><h3 id="package-lead-heading">QA vođenje sa delom radnog vremena</h3>
+      <p class="package-price">€1 200<span>mesečno</span></p>
+      <p class="package-capacity">40 uključenih sati<br>Mesečno, uz dogovoreno nedeljno preklapanje</p>
+    </div>
+    <div class="engagement-copy"><p>Za tim kome treba osoba odgovorna za QA pristup, bez vođe sa punim radnim vremenom. Pregledam planirani rad, pomažem u definisanju kriterijuma za izdanje i usklađujem prioritete testiranja sa rizicima proizvoda.</p>
+      <p class="package-output-label">Šta dobijate</p><ul><li>Ažuran QA plan, prioriteti i kriterijumi za izdanje.</li><li>Pregled pokrivenosti, rada sa greškama i predloga automatizacije.</li><li>Nedeljni QA sastanak, mentorstvo i mesečni pregled odluka i narednih koraka.</li></ul>
+      <details class="package-detail"><summary>Obim i način rada</summary><ul><li>Do 40 sati po kalendarskom mesecu, raspoređenih sa timom. Sastanci i asinhroni pregledi koriste isti fond sati.</li><li>Jedan produktni tim. Dogovaramo kojim razgovorima o planiranju, zahtevima i izdanjima treba QA vođenje.</li><li>Mogu da pomognem pri zapošljavanju, uvođenju u posao i QA tokovima uz AI u okviru dogovorenih prioriteta. Redovno izvršavanje testova dogovaramo zasebno ili u okviru istog kapaciteta.</li><li>Saradnja iz meseca u mesec. Neiskorišćeni sati se ne prenose; promene ili otkazivanje zahtevaju najavu 14 kalendarskih dana pre obnove.</li></ul></details>
+      <a class="scope-contact" href="contact.html?package=lead" data-sheet="contact" data-contact-package="lead">Razgovarajmo o ovom paketu</a>
+    </div>
+  </article><article class="engagement" id="package-embedded" aria-labelledby="package-embedded-heading">
+    <div class="engagement-terms"><h3 id="package-embedded-heading">QA u vašem timu</h3>
+      <p class="package-price">€3 200<span>mesečno</span></p>
+      <p class="package-capacity">128 uključenih sati<br>Mesečno, u vašim alatima i ritmu rada</p>
+    </div>
+    <div class="engagement-copy"><p>Za produktni tim kome treba praktičan QA rad tokom razvoja. Uključujem se u vaš proces, pregledam zahteve tokom planiranja, testiram izmene i održavam obim regresije i nalaze.</p>
+      <p class="package-output-label">Šta dobijate</p><ul><li>Testiranje dogovorenih veb, mobilnih i API izmena, uz prijave grešaka u vašem alatu.</li><li>Održavanje testova, regresionih provera i provera ispravki.</li><li>Učešće na svim redovnim timskim sastancima: dnevnim sastancima, razradi zahteva, planiranju, pregledima, retrospektivama i pripremi izdanja.</li></ul>
+      <details class="package-detail"><summary>Obim i način rada</summary><ul><li>Do 128 sati po kalendarskom mesecu za jedan produktni tim. Svi sastanci, priprema, testiranje i dokumentacija ulaze u taj kapacitet.</li><li>Pre početka meseca dogovaramo radne dane, preklapanje po CET/CEST i kalendar sastanaka. Dodatni sastanci koriste isti kapacitet; ukazujem na sukob sa planiranim testiranjem.</li><li>Održavanje automatizacije, provere podataka i istraživanje integracija prioritizujemo uz ostali rad. Veća izgradnja okvira za automatizaciju zahteva zaseban obim.</li><li>Saradnja iz meseca u mesec, uz najavu 14 kalendarskih dana pre obnove. Sati se ne prenose. Dodatni kapacitet i rad van dogovorenog vremena posebno se ugovaraju.</li></ul></details>
+      <a class="scope-contact" href="contact.html?package=embedded" data-sheet="contact" data-contact-package="embedded">Razgovarajmo o ovom paketu</a>
+    </div>
+  </article>
+  <p class="packages-note">Fiksne cene važe za navedeni obim i kapacitet. Sastanci, priprema i dokumentacija ulaze u uključeno vreme. Svaku promenu dogovaramo pisanim putem pre dodatnog rada. Cene su u EUR; eventualni porezi navedeni su u ponudi.</p>
+  <p class="nda-note">NDA od prvog dana. Potpisujemo ga pre razmene poverljivih materijala ili pristupa.</p>
+</section>
   <div class="collaboration">
   <section class="working-tools" aria-labelledby="tools-heading">
     <h2 id="tools-heading">Alati koje koristim</h2>
@@ -170,7 +219,7 @@
     </li>
 <li>
       <h3>Dogovaramo prioritete i obim</h3>
-      <p>Dobijate predlog sa prioritetima testiranja, rezultatima rada, rokom i cenom. Pre početka dogovaramo pregledače, uređaje i potreban pristup.</p>
+      <p>Dobijate ponudu sa prioritetima, rezultatima rada, rokom i fiksnom cenom ili mesečnim kapacitetom. NDA potpisujemo pre razmene poverljivih materijala ili pristupa, a zatim dogovaramo pregledače, uređaje i odobrene alate.</p>
     </li>
 <li>
       <h3>Testiram i delim nalaze</h3>
@@ -178,7 +227,7 @@
     </li>
 <li>
       <h3>Pregledamo rezultate</h3>
-      <p>Prolazimo kroz nalaze, pokrivenost i preostale rizike. Vašem timu ostaju testovi, dokumentacija i preporuke; ponovnu proveru ili dalju podršku dogovaramo zasebno.</p>
+      <p>Prolazimo kroz nalaze, pokrivenost i preostale rizike. Vašem timu ostaju testovi, dokumentacija i preporuke. Paket provere uključuje krug provere ispravki naveden u obimu; dalji rad posebno dogovaramo.</p>
     </li></ol>
   </section>
 </div>
@@ -200,6 +249,10 @@
         <a href="https://www.linkedin.com/in/panipanda/" target="_blank" rel="noopener noreferrer">Pročitajte na LinkedIn-u</a>
       </figcaption>
     </figure></div>
+</section>
+  <section class="closing" aria-labelledby="closing-heading"><div>
+  <h2 id="closing-heading">Pripremate izdanje ili imate QA pitanje?</h2><p>Pošaljite proizvod, planirane izmene i datum. Možemo da dogovorimo koristan početni obim.</p></div>
+  <a class="primary-action" href="contact.html" data-sheet="contact">Razgovarajmo o izdanju</a>
 </section>
 </main>
 <footer class="site-footer">
@@ -274,8 +327,28 @@
       <dd>Uglavnom radim na daljinu iz Beograda. Dolazak u kancelariju moguć je po prethodnom dogovoru.</dd>
     </div>
 <div class="faq-item">
-      <dt>Kolika je vaša satnica?</dt>
-      <dd>Satnica za konsultantski rad iznosi 20–30 €, u zavisnosti od obima i složenosti angažmana. Cenu dogovaramo pre početka rada.</dd>
+      <dt>Kako dogovaramo cenu?</dt>
+      <dd>QA provera je EUR 750 za do 25 sati. QA vođenje je EUR 1.200 za do 40 sati po kalendarskom mesecu; QA u vašem timu je EUR 3.200 za do 128 sati. Posebno dogovoren rad po satu je EUR 20–30, u zavisnosti od složenosti i trajanja. Cenu, obim i eventualne poreze dogovaramo pisanim putem pre početka.</dd>
+    </div>
+<div class="faq-item">
+      <dt>Možemo li potpisati NDA pre razmene pristupa?</dt>
+      <dd>Da. NDA potpisujemo pre razmene poverljivih zahteva, koda, podataka ili kredencijala. Pristup i odobrene alate dogovaramo unapred. Materijale klijenta ne šaljem spoljnim AI alatima bez pisane dozvole.</dd>
+    </div>
+<div class="faq-item">
+      <dt>Kada provera počinje i šta vam je potrebno?</dt>
+      <dd>Datum početka dogovaramo nakon potvrde obima, NDA i pristupa. Provera obično traje 1–2 nedelje kada su test okruženje, nalozi i relevantni zahtevi dostupni. Kašnjenje pristupa ili promena obima mogu pomeriti rok.</dd>
+    </div>
+<div class="faq-item">
+      <dt>Da li su ispravke, ponovne provere i sprovođenje plana uključeni?</dt>
+      <dd>Provera uključuje jedan krug provere ispravki do dva sata, zatražen u roku od 10 radnih dana od izveštaja, u okviru ukupnih 25 sati. Ispravke proizvoda i sprovođenje plana su zaseban rad. U mesečnim paketima ponovne provere koriste uključeni kapacitet.</dd>
+    </div>
+<div class="faq-item">
+      <dt>Da li učestvujete na timskim sastancima?</dt>
+      <dd>U paketu QA u vašem timu učestvujem na svim redovnim timskim sastancima u dogovorenom radnom vremenu. Sastanci, priprema i dokumentacija ulaze u 128 sati mesečno. QA vođenje uključuje nedeljni QA pregled i dogovorene sastanke planiranja ili izdanja.</dd>
+    </div>
+<div class="faq-item">
+      <dt>Šta ostaje našem timu?</dt>
+      <dd>Zadržavate dogovorene izveštaje, test materijale i plan unapređenja. Beležim provereni obim, ograničenja i preostale rizike. Vlasnik proizvoda donosi odluku o izdanju. Testiranje ne garantuje da proizvod nema grešaka.</dd>
     </div></dl></div>
 </dialog>
 <dialog class="sheet" id="contact-dialog" aria-labelledby="contact-dialog-heading">
@@ -291,9 +364,10 @@
     <button type="button" class="copy-email" data-copy>Kopiraj email</button>
     <span role="status" aria-live="polite"></span>
   </div>
-  <p class="agreement">Pregledaću detalje i predložiti obim provere, rok i cenu.</p>
+  <p class="agreement">NDA potpisujemo pre razmene poverljivih materijala ili pristupa. Obim, rok, cenu i način rada potvrđujem pisanim putem.</p>
+  <a class="contact-packages" href="index.html#packages">Pogledajte pakete</a>
 </div></div>
 </dialog>
-<script type="application/json" id="page-config">{"copied": "Email je kopiran.", "copyFailed": "Kopirajte prikazanu adresu.", "email": "purrfectqa.consulting@gmail.com", "scopes": {"requirements": {"title": "Zahtevi"}, "journeys": {"title": "Korisnički tokovi"}, "regression": {"title": "Regresija"}, "integrations": {"title": "Integracije"}, "tooling": {"title": "AI alati"}}, "home": true, "contact": {"title": "Razgovarajmo o vašem izdanju.", "intro": "Pošaljite mi link do proizvoda, kratak opis izmena i planirani datum objavljivanja. Ako vas nešto posebno brine, navedite i to."}, "toolingContact": {"title": "Razgovarajmo o vašem QA procesu.", "intro": "Opišite kako vaš tim radi, koje alate koristite i šta želite da poboljšate. Navedite i eventualne rokove ili ograničenja."}}</script>
+<script type="application/json" id="page-config">{"copied": "Email je kopiran.", "copyFailed": "Kopirajte prikazanu adresu.", "email": "purrfectqa.consulting@gmail.com", "scopes": {"requirements": {"title": "Zahtevi"}, "journeys": {"title": "Korisnički tokovi"}, "regression": {"title": "Regresija"}, "integrations": {"title": "Integracije"}, "tooling": {"title": "AI alati"}}, "home": true, "contact": {"title": "Razgovarajmo o vašem izdanju.", "intro": "Pošaljite mi link do proizvoda, kratak opis izmena i planirani datum objavljivanja. Ako vas nešto posebno brine, navedite i to."}, "toolingContact": {"title": "Razgovarajmo o vašem QA procesu.", "intro": "Opišite kako vaš tim radi, koje alate koristite i šta želite da poboljšate. Navedite i eventualne rokove ili ograničenja."}, "packages": {"audit": {"title": "QA provera i plan unapređenja", "intro": "Opišite proizvod, datum izdanja i tokove koje treba proveriti. Proveriću da li paket odgovara i potvrditi obim pre početka."}, "lead": {"title": "QA vođenje sa delom radnog vremena", "intro": "Opišite tim, ritam objavljivanja i QA odluke za koje je potrebna odgovorna osoba. Navedite potrebno preklapanje i sastanke."}, "embedded": {"title": "QA u vašem timu", "intro": "Opišite proizvod, raspored isporuke i timske sastanke. Navedite alate, potrebno preklapanje i testiranje koje treba pokriti."}}}</script>
 </body>
 </html>

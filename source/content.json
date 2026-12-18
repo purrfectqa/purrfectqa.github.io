@@ -94,7 +94,7 @@
     "scopeAction": "Discuss this scope",
     "close": "Close",
     "closeLabel": "Close this window",
-    "back": "Back to the review",
+    "back": "Back to the homepage",
     "identityLink": "Read about my work",
     "workTitle": "Selected QA work",
     "roleLabel": "My contribution",
@@ -104,37 +104,62 @@
     "aboutScope": "I work independently on release reviews, product testing and defect investigation. You discuss the scope and findings directly with me.",
     "contactTitle": "Discuss your release.",
     "contactIntro": "Send me a product link, a short description of the changes and your release date. If you have a specific concern, include it.",
-    "agreement": "I’ll review the details and propose a scope, timeframe and fee.",
+    "agreement": "We sign the NDA before confidential materials or access are shared. I’ll confirm the scope, timeframe, fee and working arrangements in writing.",
     "scopes": {
       "requirements": {
         "title": "Requirements",
         "heading": "Clarify what the product should do.",
         "body": "I review acceptance criteria, conflicting rules and missing decisions with your team, then turn the agreed behaviour into test scenarios.",
-        "output": "Open questions, a defined test scope and coverage notes."
+        "output": "Open questions, a defined test scope and coverage notes.",
+        "checks": [
+          "Acceptance criteria, role permissions and conflicting business rules.",
+          "Missing decisions around error states, data changes and recovery.",
+          "Traceability from an agreed requirement to the checks that cover it."
+        ]
       },
       "journeys": {
         "title": "User journeys",
         "heading": "Test beyond the expected path.",
         "body": "I check agreed journeys across web, mobile and APIs, including interruptions, repeated actions, invalid input and recovery.",
-        "output": "Defects with reproduction steps and evidence, plus a record of the scenarios checked."
+        "output": "Defects with reproduction steps and evidence, plus a record of the scenarios checked.",
+        "checks": [
+          "Interrupted sessions, repeated actions and recovery after failure.",
+          "Invalid input, boundary values and different user roles.",
+          "Browser, device and API behaviour within the agreed coverage."
+        ]
       },
       "regression": {
         "title": "Regression",
         "heading": "Check what this change could break.",
         "body": "I review the impact of a change and the existing checks, then define regression coverage for the release. The review also records what remains outside its scope.",
-        "output": "A prioritised regression scope, coverage gaps and remaining risks."
+        "output": "A prioritised regression scope, coverage gaps and remaining risks.",
+        "checks": [
+          "Change impact, critical dependencies and release priorities.",
+          "Reusable smoke checks and a maintained regression model.",
+          "Candidates for automation and gaps in existing checks."
+        ]
       },
       "integrations": {
         "title": "Integrations",
         "heading": "Follow the action across systems.",
         "body": "I trace a user action through APIs, events and available logs, checking failures, retries and inconsistent state across connected services.",
-        "output": "A flow map, reproducible findings and clear coverage limits."
+        "output": "A flow map, reproducible findings and clear coverage limits.",
+        "checks": [
+          "API contracts, authentication and state changes between services.",
+          "Payment retries, duplicate events and interrupted callbacks.",
+          "Evidence from permitted logs and data checks, with sensitive values removed."
+        ]
       },
       "tooling": {
         "title": "AI tooling",
         "heading": "AI tools that follow your QA process.",
         "body": "I adapt tools such as Claude Code to requirements tracking, test cases, bug reports and release preparation. I refine prompts and skills, and define checks against your product’s requirements.",
-        "output": "Configured workflows, reusable skills and a documented review process."
+        "output": "Configured workflows, reusable skills and a documented review process.",
+        "checks": [
+          "Requirements tracking, test drafting and defect-report workflows.",
+          "Reusable prompts and skills with explicit human review.",
+          "Approved tools and data boundaries; no client materials in external AI tools without written permission."
+        ]
       }
     },
     "toolingContact": {
@@ -144,12 +169,30 @@
     "aboutEngagement": "Alongside consulting, I’m open to joining a product team full-time as a QA engineer or lead.",
     "toolsTitle": "Tools I use",
     "tools": [
-      {"label": "Web and traffic debugging", "items": "Chrome DevTools, Charles"},
-      {"label": "API and data checks", "items": "Postman, Swagger, OpenAPI, DBeaver"},
-      {"label": "Test automation", "items": "Kotlin, Python, Playwright, JUnit, pytest"},
-      {"label": "Build and CI", "items": "Gradle, Git, GitHub Actions"},
-      {"label": "Test management, documentation and design", "items": "TestRail, Allure TestOps, Jira, Confluence, Notion, Figma"},
-      {"label": "QA workflows", "items": "Claude Code, Codex"}
+      {
+        "label": "Web and traffic debugging",
+        "items": "Chrome DevTools, Charles"
+      },
+      {
+        "label": "API and data checks",
+        "items": "Postman, Swagger, OpenAPI, DBeaver"
+      },
+      {
+        "label": "Test automation",
+        "items": "Kotlin, Python, Playwright, JUnit, pytest"
+      },
+      {
+        "label": "Build and CI",
+        "items": "Gradle, Git, GitHub Actions"
+      },
+      {
+        "label": "Test management, documentation and design",
+        "items": "TestRail, Allure TestOps, Jira, Confluence, Notion, Figma"
+      },
+      {
+        "label": "QA workflows",
+        "items": "Claude Code, Codex"
+      }
     ],
     "faqTitle": "Frequently asked questions",
     "faq": [
@@ -162,8 +205,28 @@
         "answer": "Mostly remotely from Belgrade. Office visits can be arranged in advance."
       },
       {
-        "question": "What is your hourly rate?",
-        "answer": "My consulting rate is €20–30 per hour, depending on the scope and complexity of the engagement. We agree on the rate before work begins."
+        "question": "How are fees agreed?",
+        "answer": "The audit is EUR 750 for up to 25 hours. Fractional QA lead is EUR 1,200 for up to 40 hours per calendar month; QA in your team is EUR 3,200 for up to 128 hours. Separately scoped hourly work is EUR 20–30 depending on complexity and duration. We agree the fee, scope and any applicable taxes in writing before work begins."
+      },
+      {
+        "question": "Can we sign an NDA before sharing access?",
+        "answer": "Yes. We sign an NDA before you share confidential requirements, code, data or credentials. We agree access and approved tools in advance. I do not send client materials to external AI tools without written permission."
+      },
+      {
+        "question": "When does the audit start and what do you need?",
+        "answer": "We agree a start date after confirming the scope, NDA and access. The audit normally takes 1–2 weeks once the test environment, accounts and relevant requirements are available. Access delays or scope changes can move the delivery date."
+      },
+      {
+        "question": "Are fixes, retesting and roadmap implementation included?",
+        "answer": "The audit includes one fix-verification round of up to two hours, requested within 10 business days of the report, within the total 25-hour allowance. Product fixes and implementation of the roadmap are separate. In monthly packages, retesting uses the included capacity."
+      },
+      {
+        "question": "Will you join our team calls?",
+        "answer": "In QA in your team, I join all regular team ceremonies within our agreed working window. Meetings, preparation and documentation count towards the 128 monthly hours. Fractional QA lead includes a weekly QA review and the planning or release meetings we agree."
+      },
+      {
+        "question": "What remains with our team?",
+        "answer": "You keep the agreed reports, test materials and roadmap. I record the tested scope, limitations and remaining risks. Your product owner makes the release decision. Testing does not guarantee that a product has no defects."
       }
     ],
     "recommendationsTitle": "People I’ve worked with",
@@ -176,7 +239,7 @@
       },
       {
         "title": "Agree the priorities and scope",
-        "body": "You receive a proposal with the testing priorities, deliverables, timeframe and fee. We agree on browsers, devices and access before work starts."
+        "body": "You receive a proposal with the testing priorities, deliverables, timeframe and fixed fee or monthly capacity. We sign the NDA before confidential materials or access are shared, then agree browsers, devices and approved tools."
       },
       {
         "title": "Test and share findings",
@@ -184,9 +247,200 @@
       },
       {
         "title": "Review the results",
-        "body": "We go through the findings, coverage and remaining risks. Your team keeps the test materials and recommendations; we agree separately on retesting or ongoing support."
+        "body": "We go through the findings, coverage and remaining risks. Your team keeps the test materials and recommendations. The audit includes the fix-verification round described in its scope; further work is agreed separately."
       }
-    ]
+    ],
+    "packagesLink": "See the packages",
+    "examplesLink": "See sample QA materials",
+    "nda": "NDA from day one. We sign before you share confidential materials or access.",
+    "packagesTitle": "Ways to work together",
+    "packagesIntro": "Start with a defined review, share QA leadership, or bring me into your team. You work directly with me in each format.",
+    "packagesNote": "Fixed fees for the scope and capacity described here. Calls, preparation and documentation count towards the included time. We agree any change in writing before extra work starts. Fees are in EUR; any applicable taxes are stated in the proposal.",
+    "packageOutput": "What you get",
+    "packageDetails": "Scope and working arrangements",
+    "packageAction": "Discuss this package",
+    "packageHour": "hours included",
+    "packageMonth": "per month",
+    "packageProject": "one-off",
+    "packages": {
+      "audit": {
+        "title": "QA audit and roadmap",
+        "timing": "1–2 weeks after access is ready",
+        "body": "For a product approaching a release, or a team that needs to understand where its current checks leave gaps. I review the requirements and existing QA materials, test the agreed critical journeys and put the next steps in order.",
+        "outputs": [
+          "A findings report with reproduction steps, evidence and business impact.",
+          "Coverage notes, open questions and remaining release risks.",
+          "A prioritised 30 / 60 / 90-day QA roadmap and a handover call."
+        ],
+        "details": [
+          "One product and one test environment; up to three critical journeys agreed before work starts.",
+          "Up to two desktop browsers. Mobile devices and API checks can replace part of this scope within the same time allowance.",
+          "The 25 hours include review, testing, reporting, a one-hour handover and one fix-verification round of up to two hours, requested within 10 business days of the report.",
+          "Security audits, load testing and building an automation framework need a separate scope. The report supports your release decision; the product owner makes it."
+        ],
+        "contact": "Tell me about your product, release date and the journeys you want reviewed. I’ll check whether the audit fits and confirm the scope before we start."
+      },
+      "lead": {
+        "title": "Fractional QA lead",
+        "timing": "Monthly, with agreed weekly overlap",
+        "body": "For a team that needs someone to own the QA approach without a full-time lead. I review upcoming work, help the team agree release criteria and keep testing priorities aligned with product risks.",
+        "outputs": [
+          "A maintained QA plan, priorities and release criteria.",
+          "Reviews of test coverage, defect workflows and automation proposals.",
+          "A weekly QA review, mentoring and a monthly record of decisions and next steps."
+        ],
+        "details": [
+          "Up to 40 hours per calendar month, scheduled with your team. Meetings and asynchronous reviews use the same allowance.",
+          "One product team. We agree which planning, refinement and release discussions need QA leadership.",
+          "I can help with hiring, onboarding and AI-assisted QA workflows within the agreed priorities. Routine test execution is scoped separately or uses the same capacity by agreement.",
+          "Month-to-month collaboration. Unused time does not roll over; changes or cancellation need 14 calendar days’ notice before renewal."
+        ],
+        "contact": "Tell me about your team, release cadence and the QA decisions that need an owner. Include the weekly overlap and meetings you need."
+      },
+      "embedded": {
+        "title": "QA in your team",
+        "timing": "Monthly, in your tools and delivery rhythm",
+        "body": "For a product team that needs hands-on QA throughout delivery. I join your workflow, review requirements as work is planned, test changes and keep the regression scope and findings up to date.",
+        "outputs": [
+          "Testing of agreed web, mobile and API changes, with defects in your tracker.",
+          "Maintained test cases, regression checks and fix verification.",
+          "Participation in all regular team ceremonies: stand-ups, refinement, planning, reviews, retrospectives and release calls."
+        ],
+        "details": [
+          "Up to 128 hours per calendar month for one product team. All meetings, preparation, testing and documentation count towards that capacity.",
+          "We agree working days, CET/CEST overlap and the ceremony calendar before the month starts. Additional meetings use the same capacity; I flag any conflict with planned testing.",
+          "Automation maintenance, data checks and integration investigation are prioritised with the rest of the work. Large framework builds need their own scope.",
+          "Month-to-month collaboration, with 14 calendar days’ notice before renewal. Unused time does not roll over. Extra capacity and out-of-hours support require a separate agreement."
+        ],
+        "contact": "Tell me about your product, delivery schedule and team ceremonies. Include your tools, required overlap and the testing work you need covered."
+      }
+    },
+    "checksLabel": "Checks may include",
+    "closingTitle": "Have a release or a QA question in mind?",
+    "closingBody": "Send me the product, the changes and the date you are working towards. We can agree a useful starting scope.",
+    "examplesTitle": "Sample QA materials",
+    "examplesIntro": "A constructed example for a fictional subscription product. The findings, test results and evidence below are illustrative. They contain no client data and do not describe a real audit.",
+    "downloadLabel": "Download",
+    "sampleAudit": "Release review",
+    "sampleBug": "Bug report",
+    "sampleCoverage": "Coverage record",
+    "sampleRoadmap": "QA roadmap",
+    "sampleContext": "Harbour, a fictional subscription web app. Build demo-2026.12, staging environment, desktop Chromium. Agreed scope: account access, subscription billing and team roles.",
+    "sampleSummary": "Nine illustrative checks: six passed, two failed and one was blocked. Resolve the duplicate billing finding and verify the fix before releasing the billing change. The refund flow remains unverified. The product owner decides whether to release with these remaining risks.",
+    "sampleLimits": "This example covers selected functional behaviour only. Other browsers, native mobile apps, accessibility, performance and security testing are outside the scope. It is not a security assessment.",
+    "bugTitle": "A retried payment creates a second invoice",
+    "bugMeta": "BUG-001. Severity: high. Suggested priority: P1, to be agreed with the product owner. Linked check: BILL-03.",
+    "bugPreconditions": "A sandbox account on the monthly plan, an approved test card and a proxy that can delay the first payment response. Use the same request key for the retry.",
+    "bugSteps": [
+      "Submit one subscription payment with request key demo-pay-104.",
+      "Delay the response so the client offers a retry.",
+      "Retry with the same request key, then let both responses complete.",
+      "Review the invoice list and the synthetic sandbox event record."
+    ],
+    "bugExpected": "One payment and one invoice. The retry returns the outcome of the original request.",
+    "bugActual": "Two invoices, INV-DEMO-104-A and INV-DEMO-104-B, each for EUR 29, are created for the same request key. This could lead to duplicate billing.",
+    "bugEvidence": "Illustrative event record: request demo-pay-104 → invoice INV-DEMO-104-A; retry demo-pay-104 → invoice INV-DEMO-104-B. These identifiers are invented for this example.",
+    "preconditionsLabel": "Preconditions",
+    "stepsLabel": "Steps to reproduce",
+    "expectedLabel": "Expected",
+    "actualLabel": "Observed in this example",
+    "evidenceLabel": "Evidence",
+    "coverageHeaders": [
+      "ID",
+      "Scenario",
+      "Result",
+      "Finding or limitation"
+    ],
+    "coverageRows": [
+      [
+        "ACC-01",
+        "Sign up with valid details",
+        "Passed",
+        "Account created."
+      ],
+      [
+        "ACC-02",
+        "Use an expired verification link",
+        "Passed",
+        "A replacement link is offered."
+      ],
+      [
+        "ACC-03",
+        "Open a protected page while signed out",
+        "Passed",
+        "Sign-in required."
+      ],
+      [
+        "BILL-01",
+        "Pay with an approved test card",
+        "Passed",
+        "One invoice created."
+      ],
+      [
+        "BILL-02",
+        "Pay with a declined test card",
+        "Passed",
+        "No active subscription created."
+      ],
+      [
+        "BILL-03",
+        "Retry the same payment request",
+        "Failed",
+        "BUG-001: duplicate invoice."
+      ],
+      [
+        "BILL-04",
+        "Issue a partial refund",
+        "Blocked",
+        "Refund sandbox access unavailable."
+      ],
+      [
+        "ROLE-01",
+        "Member opens owner-only billing API",
+        "Passed",
+        "API returns 403."
+      ],
+      [
+        "ROLE-02",
+        "Remove owner role in an open session",
+        "Failed",
+        "BUG-002: stale owner badge; API access is denied. Medium severity."
+      ]
+    ],
+    "roadmapHeaders": [
+      "Horizon",
+      "Work",
+      "Owner",
+      "Evidence of completion"
+    ],
+    "roadmapRows": [
+      [
+        "Before release",
+        "Fix duplicate billing and verify BILL-03; resolve the refund access blocker or record acceptance of the untested risk.",
+        "Engineering and product owner",
+        "One invoice for repeated requests; refund result or a recorded risk decision."
+      ],
+      [
+        "First 30 days",
+        "Fix the stale role badge and adopt the critical-journey smoke checklist.",
+        "Engineering and QA",
+        "Badge reflects the current role; checks have owners and recorded runs."
+      ],
+      [
+        "Days 31–60",
+        "Add API regression checks for payment retries and role changes.",
+        "Engineering and QA",
+        "Checks run in CI using synthetic data."
+      ],
+      [
+        "Days 61–90",
+        "Review escaped defects and coverage gaps; choose the next stable flows to automate.",
+        "QA lead and product owner",
+        "A prioritised backlog with reasons, owners and a review date."
+      ]
+    ],
+    "roadmapNote": "This is a sequence of proposed work, not a delivery commitment. The client team agrees owners, effort and dates. The audit fee covers writing the roadmap, not implementing it.",
+    "sampleDataset": "Constructed example; no client data or real audit results."
   },
   "sr": {
     "skip": "Pređi na sadržaj",
@@ -249,7 +503,7 @@
     "scopeAction": "Razgovarajmo o ovoj proveri",
     "close": "Zatvori",
     "closeLabel": "Zatvori ovaj prozor",
-    "back": "Nazad na proveru",
+    "back": "Nazad na početnu stranu",
     "identityLink": "Pročitajte o mom radu",
     "workTitle": "Odabrani QA projekti",
     "roleLabel": "Moj doprinos",
@@ -259,37 +513,62 @@
     "aboutScope": "Samostalno radim na proverama izdanja, testiranju proizvoda i istraživanju grešaka. Sa mnom direktno razgovarate o obimu i nalazima.",
     "contactTitle": "Razgovarajmo o vašem izdanju.",
     "contactIntro": "Pošaljite mi link do proizvoda, kratak opis izmena i planirani datum objavljivanja. Ako vas nešto posebno brine, navedite i to.",
-    "agreement": "Pregledaću detalje i predložiti obim provere, rok i cenu.",
+    "agreement": "NDA potpisujemo pre razmene poverljivih materijala ili pristupa. Obim, rok, cenu i način rada potvrđujem pisanim putem.",
     "scopes": {
       "requirements": {
         "title": "Zahtevi",
         "heading": "Razjasnimo šta proizvod treba da radi.",
         "body": "Sa vašim timom pregledam kriterijume prihvatanja, protivrečna pravila i nedostajuće odluke, a dogovoreno ponašanje pretvaram u test scenarije.",
-        "output": "Otvorena pitanja, definisan obim testiranja i pregled pokrivenosti."
+        "output": "Otvorena pitanja, definisan obim testiranja i pregled pokrivenosti.",
+        "checks": [
+          "Kriterijume prihvatanja, dozvole uloga i protivrečna poslovna pravila.",
+          "Nedostajuće odluke o greškama, promenama podataka i oporavku.",
+          "Vezu između dogovorenog zahteva i provera koje ga pokrivaju."
+        ]
       },
       "journeys": {
         "title": "Korisnički tokovi",
         "heading": "Provera van očekivanog toka.",
         "body": "Proveravam dogovorene tokove na vebu, telefonu i kroz API-je, uključujući prekide, ponovljene radnje, neispravne podatke i oporavak.",
-        "output": "Greške sa koracima za reprodukciju i dokazima, uz pregled proverenih scenarija."
+        "output": "Greške sa koracima za reprodukciju i dokazima, uz pregled proverenih scenarija.",
+        "checks": [
+          "Prekide sesije, ponovljene radnje i oporavak nakon greške.",
+          "Neispravne podatke, granične vrednosti i različite uloge.",
+          "Ponašanje pregledača, uređaja i API-ja u dogovorenom obimu."
+        ]
       },
       "regression": {
         "title": "Regresija",
         "heading": "Šta ova izmena može da pokvari?",
         "body": "Pregledam uticaj izmene i postojeće provere, a zatim definišem regresionu pokrivenost za izdanje. Beležim i ono što ostaje van obima provere.",
-        "output": "Obim regresije po prioritetu, nedostaci u pokrivenosti i preostali rizici."
+        "output": "Obim regresije po prioritetu, nedostaci u pokrivenosti i preostali rizici.",
+        "checks": [
+          "Uticaj izmena, ključne zavisnosti i prioritete izdanja.",
+          "Smoke provere za ponovnu upotrebu i održavanje regresionog modela.",
+          "Kandidate za automatizaciju i nedostatke postojećih provera."
+        ]
       },
       "integrations": {
         "title": "Integracije",
         "heading": "Pratimo radnju kroz povezane sisteme.",
         "body": "Pratim korisničku radnju kroz API-je, događaje i dostupne logove. Proveravam greške, ponovne pokušaje i neusaglašena stanja između servisa.",
-        "output": "Mapa toka, nalazi sa koracima za reprodukciju i jasne granice pokrivenosti."
+        "output": "Mapa toka, nalazi sa koracima za reprodukciju i jasne granice pokrivenosti.",
+        "checks": [
+          "API ugovore, autentifikaciju i promene stanja između servisa.",
+          "Ponovne pokušaje plaćanja, duple događaje i prekinute callback pozive.",
+          "Dokaze iz dozvoljenih logova i provera podataka, bez osetljivih vrednosti."
+        ]
       },
       "tooling": {
         "title": "AI alati",
         "heading": "AI alati prilagođeni vašem QA procesu.",
         "body": "Prilagođavam alate poput Claude Code-a vašem radu sa zahtevima, testovima, prijavama grešaka i izdanjima. Podešavam promptove i radna uputstva, kao i proveru rezultata prema zahtevima proizvoda.",
-        "output": "Podešeni tokovi rada, uputstva za ponovnu upotrebu i dokumentovan postupak provere rezultata."
+        "output": "Podešeni tokovi rada, uputstva za ponovnu upotrebu i dokumentovan postupak provere rezultata.",
+        "checks": [
+          "Praćenje zahteva, pripremu testova i prijave grešaka.",
+          "Promptove i uputstva za ponovnu upotrebu uz obavezan ljudski pregled.",
+          "Odobrene alate i granice podataka; bez materijala klijenta u spoljnim AI alatima bez pisane dozvole."
+        ]
       }
     },
     "toolingContact": {
@@ -299,12 +578,30 @@
     "aboutEngagement": "Pored konsultantskog rada, otvorena sam i za rad u produktnom timu sa punim radnim vremenom, kao QA inženjerka ili vođa QA tima.",
     "toolsTitle": "Alati koje koristim",
     "tools": [
-      {"label": "Provera veba i mrežnog saobraćaja", "items": "Chrome DevTools, Charles"},
-      {"label": "Provera API-ja i podataka", "items": "Postman, Swagger, OpenAPI, DBeaver"},
-      {"label": "Automatizacija testova", "items": "Kotlin, Python, Playwright, JUnit, pytest"},
-      {"label": "Build i CI", "items": "Gradle, Git, GitHub Actions"},
-      {"label": "Upravljanje testiranjem, dokumentacija i dizajn", "items": "TestRail, Allure TestOps, Jira, Confluence, Notion, Figma"},
-      {"label": "QA tokovi rada", "items": "Claude Code, Codex"}
+      {
+        "label": "Provera veba i mrežnog saobraćaja",
+        "items": "Chrome DevTools, Charles"
+      },
+      {
+        "label": "Provera API-ja i podataka",
+        "items": "Postman, Swagger, OpenAPI, DBeaver"
+      },
+      {
+        "label": "Automatizacija testova",
+        "items": "Kotlin, Python, Playwright, JUnit, pytest"
+      },
+      {
+        "label": "Build i CI",
+        "items": "Gradle, Git, GitHub Actions"
+      },
+      {
+        "label": "Upravljanje testiranjem, dokumentacija i dizajn",
+        "items": "TestRail, Allure TestOps, Jira, Confluence, Notion, Figma"
+      },
+      {
+        "label": "QA tokovi rada",
+        "items": "Claude Code, Codex"
+      }
     ],
     "faqTitle": "Česta pitanja",
     "faq": [
@@ -317,8 +614,28 @@
         "answer": "Uglavnom radim na daljinu iz Beograda. Dolazak u kancelariju moguć je po prethodnom dogovoru."
       },
       {
-        "question": "Kolika je vaša satnica?",
-        "answer": "Satnica za konsultantski rad iznosi 20–30 €, u zavisnosti od obima i složenosti angažmana. Cenu dogovaramo pre početka rada."
+        "question": "Kako dogovaramo cenu?",
+        "answer": "QA provera je EUR 750 za do 25 sati. QA vođenje je EUR 1.200 za do 40 sati po kalendarskom mesecu; QA u vašem timu je EUR 3.200 za do 128 sati. Posebno dogovoren rad po satu je EUR 20–30, u zavisnosti od složenosti i trajanja. Cenu, obim i eventualne poreze dogovaramo pisanim putem pre početka."
+      },
+      {
+        "question": "Možemo li potpisati NDA pre razmene pristupa?",
+        "answer": "Da. NDA potpisujemo pre razmene poverljivih zahteva, koda, podataka ili kredencijala. Pristup i odobrene alate dogovaramo unapred. Materijale klijenta ne šaljem spoljnim AI alatima bez pisane dozvole."
+      },
+      {
+        "question": "Kada provera počinje i šta vam je potrebno?",
+        "answer": "Datum početka dogovaramo nakon potvrde obima, NDA i pristupa. Provera obično traje 1–2 nedelje kada su test okruženje, nalozi i relevantni zahtevi dostupni. Kašnjenje pristupa ili promena obima mogu pomeriti rok."
+      },
+      {
+        "question": "Da li su ispravke, ponovne provere i sprovođenje plana uključeni?",
+        "answer": "Provera uključuje jedan krug provere ispravki do dva sata, zatražen u roku od 10 radnih dana od izveštaja, u okviru ukupnih 25 sati. Ispravke proizvoda i sprovođenje plana su zaseban rad. U mesečnim paketima ponovne provere koriste uključeni kapacitet."
+      },
+      {
+        "question": "Da li učestvujete na timskim sastancima?",
+        "answer": "U paketu QA u vašem timu učestvujem na svim redovnim timskim sastancima u dogovorenom radnom vremenu. Sastanci, priprema i dokumentacija ulaze u 128 sati mesečno. QA vođenje uključuje nedeljni QA pregled i dogovorene sastanke planiranja ili izdanja."
+      },
+      {
+        "question": "Šta ostaje našem timu?",
+        "answer": "Zadržavate dogovorene izveštaje, test materijale i plan unapređenja. Beležim provereni obim, ograničenja i preostale rizike. Vlasnik proizvoda donosi odluku o izdanju. Testiranje ne garantuje da proizvod nema grešaka."
       }
     ],
     "recommendationsTitle": "Ljudi sa kojima sam radila",
@@ -331,7 +648,7 @@
       },
       {
         "title": "Dogovaramo prioritete i obim",
-        "body": "Dobijate predlog sa prioritetima testiranja, rezultatima rada, rokom i cenom. Pre početka dogovaramo pregledače, uređaje i potreban pristup."
+        "body": "Dobijate ponudu sa prioritetima, rezultatima rada, rokom i fiksnom cenom ili mesečnim kapacitetom. NDA potpisujemo pre razmene poverljivih materijala ili pristupa, a zatim dogovaramo pregledače, uređaje i odobrene alate."
       },
       {
         "title": "Testiram i delim nalaze",
@@ -339,8 +656,219 @@
       },
       {
         "title": "Pregledamo rezultate",
-        "body": "Prolazimo kroz nalaze, pokrivenost i preostale rizike. Vašem timu ostaju testovi, dokumentacija i preporuke; ponovnu proveru ili dalju podršku dogovaramo zasebno."
+        "body": "Prolazimo kroz nalaze, pokrivenost i preostale rizike. Vašem timu ostaju testovi, dokumentacija i preporuke. Paket provere uključuje krug provere ispravki naveden u obimu; dalji rad posebno dogovaramo."
       }
-    ]
+    ],
+    "packagesLink": "Pogledajte pakete",
+    "examplesLink": "Pogledajte primere QA materijala",
+    "nda": "NDA od prvog dana. Potpisujemo ga pre razmene poverljivih materijala ili pristupa.",
+    "packagesTitle": "Kako možemo da sarađujemo",
+    "packagesIntro": "Počnite od jasno definisane provere, podelite QA odgovornosti ili me uključite u svoj tim. U svakom formatu sarađujete direktno sa mnom.",
+    "packagesNote": "Fiksne cene važe za navedeni obim i kapacitet. Sastanci, priprema i dokumentacija ulaze u uključeno vreme. Svaku promenu dogovaramo pisanim putem pre dodatnog rada. Cene su u EUR; eventualni porezi navedeni su u ponudi.",
+    "packageOutput": "Šta dobijate",
+    "packageDetails": "Obim i način rada",
+    "packageAction": "Razgovarajmo o ovom paketu",
+    "packageHour": "uključenih sati",
+    "packageMonth": "mesečno",
+    "packageProject": "jednokratno",
+    "packages": {
+      "audit": {
+        "title": "QA provera i plan unapređenja",
+        "timing": "1–2 nedelje nakon obezbeđenog pristupa",
+        "body": "Za proizvod pred objavljivanje ili tim koji želi da razume šta postojeće provere ne pokrivaju. Pregledam zahteve i QA materijale, testiram dogovorene ključne tokove i određujem redosled narednih koraka.",
+        "outputs": [
+          "Izveštaj sa koracima za reprodukciju, dokazima i uticajem na poslovanje.",
+          "Pregled pokrivenosti, otvorena pitanja i preostali rizici izdanja.",
+          "Plan QA unapređenja za 30 / 60 / 90 dana i sastanak za predaju rezultata."
+        ],
+        "details": [
+          "Jedan proizvod i jedno test okruženje; do tri ključna toka koja dogovaramo pre početka.",
+          "Do dva desktop pregledača. Mobilni uređaji i API provere mogu zameniti deo obima u okviru istog vremena.",
+          "U 25 sati ulaze pregled, testiranje, izveštaj, jednosatna predaja rezultata i jedan krug provere ispravki do dva sata, zatražen u roku od 10 radnih dana od izveštaja.",
+          "Bezbednosni audit, testiranje opterećenja i izgradnja okvira za automatizaciju zahtevaju poseban obim. Izveštaj podržava odluku o izdanju; odluku donosi vlasnik proizvoda."
+        ],
+        "contact": "Opišite proizvod, datum izdanja i tokove koje treba proveriti. Proveriću da li paket odgovara i potvrditi obim pre početka."
+      },
+      "lead": {
+        "title": "QA vođenje sa delom radnog vremena",
+        "timing": "Mesečno, uz dogovoreno nedeljno preklapanje",
+        "body": "Za tim kome treba osoba odgovorna za QA pristup, bez vođe sa punim radnim vremenom. Pregledam planirani rad, pomažem u definisanju kriterijuma za izdanje i usklađujem prioritete testiranja sa rizicima proizvoda.",
+        "outputs": [
+          "Ažuran QA plan, prioriteti i kriterijumi za izdanje.",
+          "Pregled pokrivenosti, rada sa greškama i predloga automatizacije.",
+          "Nedeljni QA sastanak, mentorstvo i mesečni pregled odluka i narednih koraka."
+        ],
+        "details": [
+          "Do 40 sati po kalendarskom mesecu, raspoređenih sa timom. Sastanci i asinhroni pregledi koriste isti fond sati.",
+          "Jedan produktni tim. Dogovaramo kojim razgovorima o planiranju, zahtevima i izdanjima treba QA vođenje.",
+          "Mogu da pomognem pri zapošljavanju, uvođenju u posao i QA tokovima uz AI u okviru dogovorenih prioriteta. Redovno izvršavanje testova dogovaramo zasebno ili u okviru istog kapaciteta.",
+          "Saradnja iz meseca u mesec. Neiskorišćeni sati se ne prenose; promene ili otkazivanje zahtevaju najavu 14 kalendarskih dana pre obnove."
+        ],
+        "contact": "Opišite tim, ritam objavljivanja i QA odluke za koje je potrebna odgovorna osoba. Navedite potrebno preklapanje i sastanke."
+      },
+      "embedded": {
+        "title": "QA u vašem timu",
+        "timing": "Mesečno, u vašim alatima i ritmu rada",
+        "body": "Za produktni tim kome treba praktičan QA rad tokom razvoja. Uključujem se u vaš proces, pregledam zahteve tokom planiranja, testiram izmene i održavam obim regresije i nalaze.",
+        "outputs": [
+          "Testiranje dogovorenih veb, mobilnih i API izmena, uz prijave grešaka u vašem alatu.",
+          "Održavanje testova, regresionih provera i provera ispravki.",
+          "Učešće na svim redovnim timskim sastancima: dnevnim sastancima, razradi zahteva, planiranju, pregledima, retrospektivama i pripremi izdanja."
+        ],
+        "details": [
+          "Do 128 sati po kalendarskom mesecu za jedan produktni tim. Svi sastanci, priprema, testiranje i dokumentacija ulaze u taj kapacitet.",
+          "Pre početka meseca dogovaramo radne dane, preklapanje po CET/CEST i kalendar sastanaka. Dodatni sastanci koriste isti kapacitet; ukazujem na sukob sa planiranim testiranjem.",
+          "Održavanje automatizacije, provere podataka i istraživanje integracija prioritizujemo uz ostali rad. Veća izgradnja okvira za automatizaciju zahteva zaseban obim.",
+          "Saradnja iz meseca u mesec, uz najavu 14 kalendarskih dana pre obnove. Sati se ne prenose. Dodatni kapacitet i rad van dogovorenog vremena posebno se ugovaraju."
+        ],
+        "contact": "Opišite proizvod, raspored isporuke i timske sastanke. Navedite alate, potrebno preklapanje i testiranje koje treba pokriti."
+      }
+    },
+    "checksLabel": "Provere mogu da obuhvate",
+    "closingTitle": "Pripremate izdanje ili imate QA pitanje?",
+    "closingBody": "Pošaljite proizvod, planirane izmene i datum. Možemo da dogovorimo koristan početni obim.",
+    "examplesTitle": "Primeri QA materijala",
+    "examplesIntro": "Konstruisan primer za izmišljeni pretplatnički proizvod. Nalazi, rezultati i dokazi su ilustrativni. Ne sadrže podatke klijenata i ne predstavljaju stvarnu proveru.",
+    "downloadLabel": "Preuzmite",
+    "sampleAudit": "Pregled izdanja",
+    "sampleBug": "Prijava greške",
+    "sampleCoverage": "Pregled pokrivenosti",
+    "sampleRoadmap": "Plan QA unapređenja",
+    "sampleContext": "Harbour, izmišljena veb aplikacija sa pretplatom. Verzija demo-2026.12, staging okruženje, desktop Chromium. Dogovoreni obim: pristup nalogu, naplata pretplate i timske uloge.",
+    "sampleSummary": "Devet ilustrativnih provera: šest uspešnih, dve neuspešne i jedna blokirana. Pre objavljivanja izmene naplate treba ispraviti duplu naplatu i proveriti ispravku. Povraćaj novca ostaje neproveren. Vlasnik proizvoda odlučuje o izdanju uz preostale rizike.",
+    "sampleLimits": "Primer obuhvata odabrano funkcionalno ponašanje. Drugi pregledači, nativne mobilne aplikacije, pristupačnost, performanse i bezbednosno testiranje nisu u obimu. Ovo nije bezbednosna procena.",
+    "bugTitle": "Ponovljen zahtev za plaćanje kreira drugu fakturu",
+    "bugMeta": "BUG-001. Ozbiljnost: visoka. Predlog prioriteta: P1, uz dogovor sa vlasnikom proizvoda. Povezana provera: BILL-03.",
+    "bugPreconditions": "Sandbox nalog sa mesečnim planom, odobrena test kartica i proxy koji može da odloži prvi odgovor plaćanja. Za ponovni pokušaj koristi se isti ključ zahteva.",
+    "bugSteps": [
+      "Pošaljite jedno plaćanje pretplate sa ključem demo-pay-104.",
+      "Odložite odgovor dok klijent ne ponudi ponovni pokušaj.",
+      "Ponovite zahtev sa istim ključem, pa dozvolite završetak oba odgovora.",
+      "Pregledajte fakture i sintetički zapis sandbox događaja."
+    ],
+    "bugExpected": "Jedno plaćanje i jedna faktura. Ponovljeni zahtev vraća rezultat prvobitnog zahteva.",
+    "bugActual": "Kreirane su dve fakture, INV-DEMO-104-A i INV-DEMO-104-B, svaka na EUR 29, za isti ključ zahteva. To može dovesti do duple naplate.",
+    "bugEvidence": "Ilustrativni zapis: zahtev demo-pay-104 → faktura INV-DEMO-104-A; ponovni pokušaj demo-pay-104 → faktura INV-DEMO-104-B. Identifikatori su izmišljeni za ovaj primer.",
+    "preconditionsLabel": "Preduslovi",
+    "stepsLabel": "Koraci za reprodukciju",
+    "expectedLabel": "Očekivano",
+    "actualLabel": "Zabeleženo u ovom primeru",
+    "evidenceLabel": "Dokazi",
+    "coverageHeaders": [
+      "ID",
+      "Scenario",
+      "Rezultat",
+      "Nalaz ili ograničenje"
+    ],
+    "coverageRows": [
+      [
+        "ACC-01",
+        "Registracija sa ispravnim podacima",
+        "Uspešno",
+        "Nalog kreiran."
+      ],
+      [
+        "ACC-02",
+        "Istekao link za potvrdu",
+        "Uspešno",
+        "Ponuđen zamenski link."
+      ],
+      [
+        "ACC-03",
+        "Zaštićena stranica bez prijave",
+        "Uspešno",
+        "Potrebna je prijava."
+      ],
+      [
+        "BILL-01",
+        "Plaćanje odobrenom test karticom",
+        "Uspešno",
+        "Jedna faktura kreirana."
+      ],
+      [
+        "BILL-02",
+        "Plaćanje odbijenom test karticom",
+        "Uspešno",
+        "Aktivna pretplata nije kreirana."
+      ],
+      [
+        "BILL-03",
+        "Ponovljen isti zahtev za plaćanje",
+        "Neuspešno",
+        "BUG-001: dupla faktura."
+      ],
+      [
+        "BILL-04",
+        "Delimičan povraćaj novca",
+        "Blokirano",
+        "Sandbox pristup povraćaju nije dostupan."
+      ],
+      [
+        "ROLE-01",
+        "Član otvara billing API za vlasnika",
+        "Uspešno",
+        "API vraća 403."
+      ],
+      [
+        "ROLE-02",
+        "Uklonjena uloga vlasnika u otvorenoj sesiji",
+        "Neuspešno",
+        "BUG-002: zastarela oznaka vlasnika; API odbija pristup. Srednja ozbiljnost."
+      ]
+    ],
+    "roadmapHeaders": [
+      "Period",
+      "Rad",
+      "Odgovorna uloga",
+      "Dokaz završetka"
+    ],
+    "roadmapRows": [
+      [
+        "Pre izdanja",
+        "Ispraviti duplu naplatu i proveriti BILL-03; obezbediti pristup povraćaju ili zabeležiti prihvatanje neproverenog rizika.",
+        "Razvoj i vlasnik proizvoda",
+        "Jedna faktura za ponovljene zahteve; rezultat povraćaja ili zabeležena odluka o riziku."
+      ],
+      [
+        "Prvih 30 dana",
+        "Ispraviti oznaku uloge i usvojiti smoke listu ključnih tokova.",
+        "Razvoj i QA",
+        "Oznaka odgovara ulozi; provere imaju odgovorne osobe i zapise izvršavanja."
+      ],
+      [
+        "Dani 31–60",
+        "Dodati API regresione provere ponavljanja plaćanja i promena uloga.",
+        "Razvoj i QA",
+        "Provere se izvršavaju u CI sa sintetičkim podacima."
+      ],
+      [
+        "Dani 61–90",
+        "Pregledati produkcione greške i nedostatke pokrivenosti; izabrati naredne stabilne tokove za automatizaciju.",
+        "QA vođa i vlasnik proizvoda",
+        "Prioritizovan backlog sa razlozima, odgovornim osobama i datumom pregleda."
+      ]
+    ],
+    "roadmapNote": "Ovo je predlog redosleda rada, ne obaveza isporuke. Tim klijenta dogovara odgovorne osobe, napor i datume. Cena provere uključuje izradu plana, ne njegovo sprovođenje.",
+    "sampleDataset": "Konstruisan primer; bez podataka klijenata ili stvarnih rezultata."
+  },
+  "packages": {
+    "audit": {
+      "fee": 750,
+      "hours": 25,
+      "currency": "EUR",
+      "billing": "project"
+    },
+    "lead": {
+      "fee": 1200,
+      "hours": 40,
+      "currency": "EUR",
+      "billing": "month"
+    },
+    "embedded": {
+      "fee": 3200,
+      "hours": 128,
+      "currency": "EUR",
+      "billing": "month"
+    }
   }
 }

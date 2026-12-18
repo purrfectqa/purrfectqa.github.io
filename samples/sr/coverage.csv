@@ -1,0 +1,10 @@
+ID,Scenario,Rezultat,Nalaz ili ograničenje,Data
+ACC-01,Registracija sa ispravnim podacima,Uspešno,Nalog kreiran.,Konstruisan primer; bez podataka klijenata ili stvarnih rezultata.
+ACC-02,Istekao link za potvrdu,Uspešno,Ponuđen zamenski link.,Konstruisan primer; bez podataka klijenata ili stvarnih rezultata.
+ACC-03,Zaštićena stranica bez prijave,Uspešno,Potrebna je prijava.,Konstruisan primer; bez podataka klijenata ili stvarnih rezultata.
+BILL-01,Plaćanje odobrenom test karticom,Uspešno,Jedna faktura kreirana.,Konstruisan primer; bez podataka klijenata ili stvarnih rezultata.
+BILL-02,Plaćanje odbijenom test karticom,Uspešno,Aktivna pretplata nije kreirana.,Konstruisan primer; bez podataka klijenata ili stvarnih rezultata.
+BILL-03,Ponovljen isti zahtev za plaćanje,Neuspešno,BUG-001: dupla faktura.,Konstruisan primer; bez podataka klijenata ili stvarnih rezultata.
+BILL-04,Delimičan povraćaj novca,Blokirano,Sandbox pristup povraćaju nije dostupan.,Konstruisan primer; bez podataka klijenata ili stvarnih rezultata.
+ROLE-01,Član otvara billing API za vlasnika,Uspešno,API vraća 403.,Konstruisan primer; bez podataka klijenata ili stvarnih rezultata.
+ROLE-02,Uklonjena uloga vlasnika u otvorenoj sesiji,Neuspešno,BUG-002: zastarela oznaka vlasnika; API odbija pristup. Srednja ozbiljnost.,Konstruisan primer; bez podataka klijenata ili stvarnih rezultata.

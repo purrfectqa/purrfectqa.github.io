@@ -25,8 +25,8 @@
   <link rel="icon" href="/assets/favicon.svg?v=f88f8a6433" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/field.css?v=1e8c39ccaf">
   <link rel="stylesheet" href="/assets/palettes.css?v=8b2bea0011">
-  <link rel="stylesheet" href="/assets/layout.css?v=51c5acdb05">
-  <script src="/assets/field.js?v=709e0d9643" defer></script>
+  <link rel="stylesheet" href="/assets/layout.css?v=247bb4465d">
+  <script src="/assets/field.js?v=53edc52c87" defer></script>
 </head>
 <body data-palette="petrol" data-layout="side">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -54,10 +54,12 @@
     <h1>Product QA before release.</h1>
     <p class="intro-copy">I review requirements and test web applications, mobile apps and APIs. You get reproducible findings and a record of what was checked.</p>
     <p class="audience">For founders and CTOs preparing a release.</p>
+    <div class="intro-actions"><a class="primary-action" href="contact.html" data-sheet="contact">Discuss your release</a><a href="#packages">See the packages</a></div>
     <div class="identity">
       <span class="portrait-crop"><img src="/assets/portrait.jpg" alt="Tatiana Kashitsyna" width="1200" height="1800" decoding="async" class="portrait" fetchpriority="high"></span>
       <div class="identity-copy"><p class="person-name">Tatiana Kashitsyna</p><p>Independent senior QA<br>In software QA since 2016</p><a class="booking-link" href="https://calendar.app.google/f7uph6YYaPsBwF5s7" target="_blank" rel="noopener noreferrer" aria-label="Book a free 30-minute intro call">Book a call</a><a href="work.html" data-sheet="work">Read about my work</a></div>
     </div>
+    <p class="intro-nda">NDA from day one. We sign before you share confidential materials or access.</p>
   </div>
   <div class="review-workspace">
     <p class="choose-label" id="choose-area">Choose an area to explore.</p>
@@ -68,28 +70,33 @@
       <div class="scope-reading"><section class="scope-pane" id="panel-requirements" data-pane="requirements" data-active><h2>Clarify what the product should do.</h2>
   <p class="scope-description">I review acceptance criteria, conflicting rules and missing decisions with your team, then turn the agreed behaviour into test scenarios.</p>
   <p class="scope-outcome"><strong>What you get</strong>Open questions, a defined test scope and coverage notes.</p>
+  <details class="scope-detail"><summary>Checks may include</summary><ul><li>Acceptance criteria, role permissions and conflicting business rules.</li><li>Missing decisions around error states, data changes and recovery.</li><li>Traceability from an agreed requirement to the checks that cover it.</li></ul></details>
   <div class="scope-actions">
-    <a class="scope-contact" href="contact.html" data-sheet="contact" data-contact-service="requirements">Discuss this scope</a>
+    <a class="scope-contact" href="contact.html?scope=requirements" data-sheet="contact" data-contact-service="requirements">Discuss this scope</a>
   </div></section><section class="scope-pane" id="panel-journeys" data-pane="journeys"><h2>Test beyond the expected path.</h2>
   <p class="scope-description">I check agreed journeys across web, mobile and APIs, including interruptions, repeated actions, invalid input and recovery.</p>
   <p class="scope-outcome"><strong>What you get</strong>Defects with reproduction steps and evidence, plus a record of the scenarios checked.</p>
+  <details class="scope-detail"><summary>Checks may include</summary><ul><li>Interrupted sessions, repeated actions and recovery after failure.</li><li>Invalid input, boundary values and different user roles.</li><li>Browser, device and API behaviour within the agreed coverage.</li></ul></details>
   <div class="scope-actions">
-    <a class="scope-contact" href="contact.html" data-sheet="contact" data-contact-service="journeys">Discuss this scope</a>
+    <a class="scope-contact" href="contact.html?scope=journeys" data-sheet="contact" data-contact-service="journeys">Discuss this scope</a>
   </div></section><section class="scope-pane" id="panel-regression" data-pane="regression"><h2>Check what this change could break.</h2>
   <p class="scope-description">I review the impact of a change and the existing checks, then define regression coverage for the release. The review also records what remains outside its scope.</p>
   <p class="scope-outcome"><strong>What you get</strong>A prioritised regression scope, coverage gaps and remaining risks.</p>
+  <details class="scope-detail"><summary>Checks may include</summary><ul><li>Change impact, critical dependencies and release priorities.</li><li>Reusable smoke checks and a maintained regression model.</li><li>Candidates for automation and gaps in existing checks.</li></ul></details>
   <div class="scope-actions">
-    <a class="scope-contact" href="contact.html" data-sheet="contact" data-contact-service="regression">Discuss this scope</a>
+    <a class="scope-contact" href="contact.html?scope=regression" data-sheet="contact" data-contact-service="regression">Discuss this scope</a>
   </div></section><section class="scope-pane" id="panel-integrations" data-pane="integrations"><h2>Follow the action across systems.</h2>
   <p class="scope-description">I trace a user action through APIs, events and available logs, checking failures, retries and inconsistent state across connected services.</p>
   <p class="scope-outcome"><strong>What you get</strong>A flow map, reproducible findings and clear coverage limits.</p>
+  <details class="scope-detail"><summary>Checks may include</summary><ul><li>API contracts, authentication and state changes between services.</li><li>Payment retries, duplicate events and interrupted callbacks.</li><li>Evidence from permitted logs and data checks, with sensitive values removed.</li></ul></details>
   <div class="scope-actions">
-    <a class="scope-contact" href="contact.html" data-sheet="contact" data-contact-service="integrations">Discuss this scope</a>
+    <a class="scope-contact" href="contact.html?scope=integrations" data-sheet="contact" data-contact-service="integrations">Discuss this scope</a>
   </div></section><section class="scope-pane" id="panel-tooling" data-pane="tooling"><h2>AI tools that follow your QA process.</h2>
   <p class="scope-description">I adapt tools such as Claude Code to requirements tracking, test cases, bug reports and release preparation. I refine prompts and skills, and define checks against your product’s requirements.</p>
   <p class="scope-outcome"><strong>What you get</strong>Configured workflows, reusable skills and a documented review process.</p>
+  <details class="scope-detail"><summary>Checks may include</summary><ul><li>Requirements tracking, test drafting and defect-report workflows.</li><li>Reusable prompts and skills with explicit human review.</li><li>Approved tools and data boundaries; no client materials in external AI tools without written permission.</li></ul></details>
   <div class="scope-actions">
-    <a class="scope-contact" href="contact.html" data-sheet="contact" data-contact-service="tooling">Discuss this scope</a>
+    <a class="scope-contact" href="contact.html?scope=tooling" data-sheet="contact" data-contact-service="tooling">Discuss this scope</a>
   </div></section></div>
     </div>
     <div class="mobile-workspace"><details class="mobile-area" name="review-area" data-mobile-area="requirements">
@@ -97,43 +104,85 @@
   <div class="mobile-scope"><h2>Clarify what the product should do.</h2>
   <p class="scope-description">I review acceptance criteria, conflicting rules and missing decisions with your team, then turn the agreed behaviour into test scenarios.</p>
   <p class="scope-outcome"><strong>What you get</strong>Open questions, a defined test scope and coverage notes.</p>
+  <details class="scope-detail"><summary>Checks may include</summary><ul><li>Acceptance criteria, role permissions and conflicting business rules.</li><li>Missing decisions around error states, data changes and recovery.</li><li>Traceability from an agreed requirement to the checks that cover it.</li></ul></details>
   <div class="scope-actions">
-    <a class="scope-contact" href="contact.html" data-sheet="contact" data-contact-service="requirements">Discuss this scope</a>
+    <a class="scope-contact" href="contact.html?scope=requirements" data-sheet="contact" data-contact-service="requirements">Discuss this scope</a>
   </div></div>
 </details><details class="mobile-area" name="review-area" data-mobile-area="journeys">
   <summary><span class="area-title">User journeys</span><span class="disclosure-mark" aria-hidden="true"></span></summary>
   <div class="mobile-scope"><h2>Test beyond the expected path.</h2>
   <p class="scope-description">I check agreed journeys across web, mobile and APIs, including interruptions, repeated actions, invalid input and recovery.</p>
   <p class="scope-outcome"><strong>What you get</strong>Defects with reproduction steps and evidence, plus a record of the scenarios checked.</p>
+  <details class="scope-detail"><summary>Checks may include</summary><ul><li>Interrupted sessions, repeated actions and recovery after failure.</li><li>Invalid input, boundary values and different user roles.</li><li>Browser, device and API behaviour within the agreed coverage.</li></ul></details>
   <div class="scope-actions">
-    <a class="scope-contact" href="contact.html" data-sheet="contact" data-contact-service="journeys">Discuss this scope</a>
+    <a class="scope-contact" href="contact.html?scope=journeys" data-sheet="contact" data-contact-service="journeys">Discuss this scope</a>
   </div></div>
 </details><details class="mobile-area" name="review-area" data-mobile-area="regression">
   <summary><span class="area-title">Regression</span><span class="disclosure-mark" aria-hidden="true"></span></summary>
   <div class="mobile-scope"><h2>Check what this change could break.</h2>
   <p class="scope-description">I review the impact of a change and the existing checks, then define regression coverage for the release. The review also records what remains outside its scope.</p>
   <p class="scope-outcome"><strong>What you get</strong>A prioritised regression scope, coverage gaps and remaining risks.</p>
+  <details class="scope-detail"><summary>Checks may include</summary><ul><li>Change impact, critical dependencies and release priorities.</li><li>Reusable smoke checks and a maintained regression model.</li><li>Candidates for automation and gaps in existing checks.</li></ul></details>
   <div class="scope-actions">
-    <a class="scope-contact" href="contact.html" data-sheet="contact" data-contact-service="regression">Discuss this scope</a>
+    <a class="scope-contact" href="contact.html?scope=regression" data-sheet="contact" data-contact-service="regression">Discuss this scope</a>
   </div></div>
 </details><details class="mobile-area" name="review-area" data-mobile-area="integrations">
   <summary><span class="area-title">Integrations</span><span class="disclosure-mark" aria-hidden="true"></span></summary>
   <div class="mobile-scope"><h2>Follow the action across systems.</h2>
   <p class="scope-description">I trace a user action through APIs, events and available logs, checking failures, retries and inconsistent state across connected services.</p>
   <p class="scope-outcome"><strong>What you get</strong>A flow map, reproducible findings and clear coverage limits.</p>
+  <details class="scope-detail"><summary>Checks may include</summary><ul><li>API contracts, authentication and state changes between services.</li><li>Payment retries, duplicate events and interrupted callbacks.</li><li>Evidence from permitted logs and data checks, with sensitive values removed.</li></ul></details>
   <div class="scope-actions">
-    <a class="scope-contact" href="contact.html" data-sheet="contact" data-contact-service="integrations">Discuss this scope</a>
+    <a class="scope-contact" href="contact.html?scope=integrations" data-sheet="contact" data-contact-service="integrations">Discuss this scope</a>
   </div></div>
 </details><details class="mobile-area" name="review-area" data-mobile-area="tooling">
   <summary><span class="area-title">AI tooling</span><span class="disclosure-mark" aria-hidden="true"></span></summary>
   <div class="mobile-scope"><h2>AI tools that follow your QA process.</h2>
   <p class="scope-description">I adapt tools such as Claude Code to requirements tracking, test cases, bug reports and release preparation. I refine prompts and skills, and define checks against your product’s requirements.</p>
   <p class="scope-outcome"><strong>What you get</strong>Configured workflows, reusable skills and a documented review process.</p>
+  <details class="scope-detail"><summary>Checks may include</summary><ul><li>Requirements tracking, test drafting and defect-report workflows.</li><li>Reusable prompts and skills with explicit human review.</li><li>Approved tools and data boundaries; no client materials in external AI tools without written permission.</li></ul></details>
   <div class="scope-actions">
-    <a class="scope-contact" href="contact.html" data-sheet="contact" data-contact-service="tooling">Discuss this scope</a>
+    <a class="scope-contact" href="contact.html?scope=tooling" data-sheet="contact" data-contact-service="tooling">Discuss this scope</a>
   </div></div>
 </details></div>
+    <a class="examples-link" href="examples.html">See sample QA materials</a>
   </div>
+  <section class="engagements" id="packages" aria-labelledby="packages-heading">
+  <div class="section-intro"><h2 id="packages-heading">Ways to work together</h2><p>Start with a defined review, share QA leadership, or bring me into your team. You work directly with me in each format.</p></div>
+  <article class="engagement" id="package-audit" aria-labelledby="package-audit-heading">
+    <div class="engagement-terms"><h3 id="package-audit-heading">QA audit and roadmap</h3>
+      <p class="package-price">€750<span>one-off</span></p>
+      <p class="package-capacity">25 hours included<br>1–2 weeks after access is ready</p>
+    </div>
+    <div class="engagement-copy"><p>For a product approaching a release, or a team that needs to understand where its current checks leave gaps. I review the requirements and existing QA materials, test the agreed critical journeys and put the next steps in order.</p>
+      <p class="package-output-label">What you get</p><ul><li>A findings report with reproduction steps, evidence and business impact.</li><li>Coverage notes, open questions and remaining release risks.</li><li>A prioritised 30 / 60 / 90-day QA roadmap and a handover call.</li></ul>
+      <details class="package-detail"><summary>Scope and working arrangements</summary><ul><li>One product and one test environment; up to three critical journeys agreed before work starts.</li><li>Up to two desktop browsers. Mobile devices and API checks can replace part of this scope within the same time allowance.</li><li>The 25 hours include review, testing, reporting, a one-hour handover and one fix-verification round of up to two hours, requested within 10 business days of the report.</li><li>Security audits, load testing and building an automation framework need a separate scope. The report supports your release decision; the product owner makes it.</li></ul></details>
+      <a class="scope-contact" href="contact.html?package=audit" data-sheet="contact" data-contact-package="audit">Discuss this package</a>
+    </div>
+  </article><article class="engagement" id="package-lead" aria-labelledby="package-lead-heading">
+    <div class="engagement-terms"><h3 id="package-lead-heading">Fractional QA lead</h3>
+      <p class="package-price">€1 200<span>per month</span></p>
+      <p class="package-capacity">40 hours included<br>Monthly, with agreed weekly overlap</p>
+    </div>
+    <div class="engagement-copy"><p>For a team that needs someone to own the QA approach without a full-time lead. I review upcoming work, help the team agree release criteria and keep testing priorities aligned with product risks.</p>
+      <p class="package-output-label">What you get</p><ul><li>A maintained QA plan, priorities and release criteria.</li><li>Reviews of test coverage, defect workflows and automation proposals.</li><li>A weekly QA review, mentoring and a monthly record of decisions and next steps.</li></ul>
+      <details class="package-detail"><summary>Scope and working arrangements</summary><ul><li>Up to 40 hours per calendar month, scheduled with your team. Meetings and asynchronous reviews use the same allowance.</li><li>One product team. We agree which planning, refinement and release discussions need QA leadership.</li><li>I can help with hiring, onboarding and AI-assisted QA workflows within the agreed priorities. Routine test execution is scoped separately or uses the same capacity by agreement.</li><li>Month-to-month collaboration. Unused time does not roll over; changes or cancellation need 14 calendar days’ notice before renewal.</li></ul></details>
+      <a class="scope-contact" href="contact.html?package=lead" data-sheet="contact" data-contact-package="lead">Discuss this package</a>
+    </div>
+  </article><article class="engagement" id="package-embedded" aria-labelledby="package-embedded-heading">
+    <div class="engagement-terms"><h3 id="package-embedded-heading">QA in your team</h3>
+      <p class="package-price">€3 200<span>per month</span></p>
+      <p class="package-capacity">128 hours included<br>Monthly, in your tools and delivery rhythm</p>
+    </div>
+    <div class="engagement-copy"><p>For a product team that needs hands-on QA throughout delivery. I join your workflow, review requirements as work is planned, test changes and keep the regression scope and findings up to date.</p>
+      <p class="package-output-label">What you get</p><ul><li>Testing of agreed web, mobile and API changes, with defects in your tracker.</li><li>Maintained test cases, regression checks and fix verification.</li><li>Participation in all regular team ceremonies: stand-ups, refinement, planning, reviews, retrospectives and release calls.</li></ul>
+      <details class="package-detail"><summary>Scope and working arrangements</summary><ul><li>Up to 128 hours per calendar month for one product team. All meetings, preparation, testing and documentation count towards that capacity.</li><li>We agree working days, CET/CEST overlap and the ceremony calendar before the month starts. Additional meetings use the same capacity; I flag any conflict with planned testing.</li><li>Automation maintenance, data checks and integration investigation are prioritised with the rest of the work. Large framework builds need their own scope.</li><li>Month-to-month collaboration, with 14 calendar days’ notice before renewal. Unused time does not roll over. Extra capacity and out-of-hours support require a separate agreement.</li></ul></details>
+      <a class="scope-contact" href="contact.html?package=embedded" data-sheet="contact" data-contact-package="embedded">Discuss this package</a>
+    </div>
+  </article>
+  <p class="packages-note">Fixed fees for the scope and capacity described here. Calls, preparation and documentation count towards the included time. We agree any change in writing before extra work starts. Fees are in EUR; any applicable taxes are stated in the proposal.</p>
+  <p class="nda-note">NDA from day one. We sign before you share confidential materials or access.</p>
+</section>
   <div class="collaboration">
   <section class="working-tools" aria-labelledby="tools-heading">
     <h2 id="tools-heading">Tools I use</h2>
@@ -170,7 +219,7 @@
     </li>
 <li>
       <h3>Agree the priorities and scope</h3>
-      <p>You receive a proposal with the testing priorities, deliverables, timeframe and fee. We agree on browsers, devices and access before work starts.</p>
+      <p>You receive a proposal with the testing priorities, deliverables, timeframe and fixed fee or monthly capacity. We sign the NDA before confidential materials or access are shared, then agree browsers, devices and approved tools.</p>
     </li>
 <li>
       <h3>Test and share findings</h3>
@@ -178,7 +227,7 @@
     </li>
 <li>
       <h3>Review the results</h3>
-      <p>We go through the findings, coverage and remaining risks. Your team keeps the test materials and recommendations; we agree separately on retesting or ongoing support.</p>
+      <p>We go through the findings, coverage and remaining risks. Your team keeps the test materials and recommendations. The audit includes the fix-verification round described in its scope; further work is agreed separately.</p>
     </li></ol>
   </section>
 </div>
@@ -200,6 +249,10 @@
         <a href="https://www.linkedin.com/in/panipanda/" target="_blank" rel="noopener noreferrer">Read on LinkedIn</a>
       </figcaption>
     </figure></div>
+</section>
+  <section class="closing" aria-labelledby="closing-heading"><div>
+  <h2 id="closing-heading">Have a release or a QA question in mind?</h2><p>Send me the product, the changes and the date you are working towards. We can agree a useful starting scope.</p></div>
+  <a class="primary-action" href="contact.html" data-sheet="contact">Discuss your release</a>
 </section>
 </main>
 <footer class="site-footer">
@@ -274,8 +327,28 @@
       <dd>Mostly remotely from Belgrade. Office visits can be arranged in advance.</dd>
     </div>
 <div class="faq-item">
-      <dt>What is your hourly rate?</dt>
-      <dd>My consulting rate is €20–30 per hour, depending on the scope and complexity of the engagement. We agree on the rate before work begins.</dd>
+      <dt>How are fees agreed?</dt>
+      <dd>The audit is EUR 750 for up to 25 hours. Fractional QA lead is EUR 1,200 for up to 40 hours per calendar month; QA in your team is EUR 3,200 for up to 128 hours. Separately scoped hourly work is EUR 20–30 depending on complexity and duration. We agree the fee, scope and any applicable taxes in writing before work begins.</dd>
+    </div>
+<div class="faq-item">
+      <dt>Can we sign an NDA before sharing access?</dt>
+      <dd>Yes. We sign an NDA before you share confidential requirements, code, data or credentials. We agree access and approved tools in advance. I do not send client materials to external AI tools without written permission.</dd>
+    </div>
+<div class="faq-item">
+      <dt>When does the audit start and what do you need?</dt>
+      <dd>We agree a start date after confirming the scope, NDA and access. The audit normally takes 1–2 weeks once the test environment, accounts and relevant requirements are available. Access delays or scope changes can move the delivery date.</dd>
+    </div>
+<div class="faq-item">
+      <dt>Are fixes, retesting and roadmap implementation included?</dt>
+      <dd>The audit includes one fix-verification round of up to two hours, requested within 10 business days of the report, within the total 25-hour allowance. Product fixes and implementation of the roadmap are separate. In monthly packages, retesting uses the included capacity.</dd>
+    </div>
+<div class="faq-item">
+      <dt>Will you join our team calls?</dt>
+      <dd>In QA in your team, I join all regular team ceremonies within our agreed working window. Meetings, preparation and documentation count towards the 128 monthly hours. Fractional QA lead includes a weekly QA review and the planning or release meetings we agree.</dd>
+    </div>
+<div class="faq-item">
+      <dt>What remains with our team?</dt>
+      <dd>You keep the agreed reports, test materials and roadmap. I record the tested scope, limitations and remaining risks. Your product owner makes the release decision. Testing does not guarantee that a product has no defects.</dd>
     </div></dl></div>
 </dialog>
 <dialog class="sheet" id="contact-dialog" aria-labelledby="contact-dialog-heading">
@@ -291,9 +364,10 @@
     <button type="button" class="copy-email" data-copy>Copy email</button>
     <span role="status" aria-live="polite"></span>
   </div>
-  <p class="agreement">I’ll review the details and propose a scope, timeframe and fee.</p>
+  <p class="agreement">We sign the NDA before confidential materials or access are shared. I’ll confirm the scope, timeframe, fee and working arrangements in writing.</p>
+  <a class="contact-packages" href="index.html#packages">See the packages</a>
 </div></div>
 </dialog>
-<script type="application/json" id="page-config">{"copied": "Email copied.", "copyFailed": "Please copy the address shown here.", "email": "purrfectqa.consulting@gmail.com", "scopes": {"requirements": {"title": "Requirements"}, "journeys": {"title": "User journeys"}, "regression": {"title": "Regression"}, "integrations": {"title": "Integrations"}, "tooling": {"title": "AI tooling"}}, "home": true, "contact": {"title": "Discuss your release.", "intro": "Send me a product link, a short description of the changes and your release date. If you have a specific concern, include it."}, "toolingContact": {"title": "Discuss your QA workflow.", "intro": "Tell me how your team works, which tools you use and what you want to improve. Include any deadlines or constraints."}}</script>
+<script type="application/json" id="page-config">{"copied": "Email copied.", "copyFailed": "Please copy the address shown here.", "email": "purrfectqa.consulting@gmail.com", "scopes": {"requirements": {"title": "Requirements"}, "journeys": {"title": "User journeys"}, "regression": {"title": "Regression"}, "integrations": {"title": "Integrations"}, "tooling": {"title": "AI tooling"}}, "home": true, "contact": {"title": "Discuss your release.", "intro": "Send me a product link, a short description of the changes and your release date. If you have a specific concern, include it."}, "toolingContact": {"title": "Discuss your QA workflow.", "intro": "Tell me how your team works, which tools you use and what you want to improve. Include any deadlines or constraints."}, "packages": {"audit": {"title": "QA audit and roadmap", "intro": "Tell me about your product, release date and the journeys you want reviewed. I’ll check whether the audit fits and confirm the scope before we start."}, "lead": {"title": "Fractional QA lead", "intro": "Tell me about your team, release cadence and the QA decisions that need an owner. Include the weekly overlap and meetings you need."}, "embedded": {"title": "QA in your team", "intro": "Tell me about your product, delivery schedule and team ceremonies. Include your tools, required overlap and the testing work you need covered."}}}</script>
 </body>
 </html>

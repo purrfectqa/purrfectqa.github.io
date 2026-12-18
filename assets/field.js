@@ -6,6 +6,7 @@ const fragmentScope = location.hash.replace('#panel-', '');
 let selected = keys.includes(query.get('scope')) ? query.get('scope') : null;
 if (!selected && keys.includes(fragmentScope)) selected = fragmentScope;
 let active = selected || 'requirements';
+let selectedPackage = Object.hasOwn(config.packages, query.get('package')) ? query.get('package') : null;
 
 const tabs = [...document.querySelectorAll('[data-topic]')];
 const panes = [...document.querySelectorAll('[data-pane]')];
@@ -18,6 +19,8 @@ function updateLinks() {
     const url = new URL(link.getAttribute('href'), location.href);
     if (tablist && selected) url.searchParams.set('scope', selected);
     else url.searchParams.delete('scope');
+    if (selectedPackage) url.searchParams.set('package', selectedPackage);
+    else url.searchParams.delete('package');
     link.href = url.href;
   });
 }
@@ -162,10 +165,18 @@ if (tablist) {
 
 updateLinks();
 
-function setContactCopy(service) {
-  const copy = service === 'tooling' ? config.toolingContact : config.contact;
+function setContactCopy(service, packageKey = selectedPackage) {
+  const copy = packageKey && Object.hasOwn(config.packages, packageKey)
+    ? config.packages[packageKey]
+    : service === 'tooling' ? config.toolingContact : config.contact;
   document.querySelectorAll('[data-contact-title]').forEach(title => { title.textContent = copy.title; });
   document.querySelectorAll('[data-contact-intro]').forEach(intro => { intro.textContent = copy.intro; });
+  document.querySelectorAll('.email-address').forEach(link => {
+    const subject = packageKey && Object.hasOwn(config.packages, packageKey)
+      ? config.packages[packageKey].title
+      : config.scopes[service]?.title;
+    link.href = 'mailto:' + config.email + (subject ? '?subject=' + encodeURIComponent('PurrfectQA — ' + subject) : '');
+  });
   if (!config.home && document.querySelector('[data-contact-title]')) document.title = copy.title + ' — PurrfectQA';
 }
 setContactCopy(selected);
@@ -179,7 +190,11 @@ document.querySelectorAll('[data-sheet]').forEach(link => {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     opener = link;
-    if (link.dataset.sheet === 'contact') setContactCopy(link.dataset.contactService || selected);
+    if (link.dataset.sheet === 'contact') {
+      selectedPackage = link.dataset.contactPackage || null;
+      setContactCopy(link.dataset.contactService || selected, selectedPackage);
+      updateLinks();
+    }
     dialog.querySelectorAll('[role="status"]').forEach(status => { status.textContent = ''; });
     if (link.dataset.sheet === 'work') {
       dialog.querySelectorAll('[data-case-entry]').forEach(entry => { entry.open = false; });
@@ -308,6 +323,7 @@ async function switchLanguage(url, pushHistory = true) {
     documentPath = url.pathname;
     const service = url.searchParams.get('scope');
     selected = keys.includes(service) ? service : null;
+    selectedPackage = Object.hasOwn(config.packages, url.searchParams.get('package')) ? url.searchParams.get('package') : null;
     active = selected || 'requirements';
     paintDesktop();
     mobileAreas.forEach(area => { area.open = area.dataset.mobileArea === selected; });
