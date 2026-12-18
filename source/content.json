@@ -146,9 +146,9 @@
     "tools": [
       {"label": "Web and traffic debugging", "items": "Chrome DevTools, Charles"},
       {"label": "API and data checks", "items": "Postman, Swagger, OpenAPI, DBeaver"},
-      {"label": "Test management", "items": "TestRail, Allure TestOps"},
-      {"label": "Tracking and documentation", "items": "Jira, Confluence, Notion"},
-      {"label": "Design reviews", "items": "Figma"},
+      {"label": "Test automation", "items": "Kotlin, Python, Playwright, JUnit, pytest"},
+      {"label": "Build and CI", "items": "Gradle, Git, GitHub Actions"},
+      {"label": "Test management, documentation and design", "items": "TestRail, Allure TestOps, Jira, Confluence, Notion, Figma"},
       {"label": "QA workflows", "items": "Claude Code, Codex"}
     ],
     "faqTitle": "Frequently asked questions",
@@ -301,9 +301,9 @@
     "tools": [
       {"label": "Provera veba i mrežnog saobraćaja", "items": "Chrome DevTools, Charles"},
       {"label": "Provera API-ja i podataka", "items": "Postman, Swagger, OpenAPI, DBeaver"},
-      {"label": "Upravljanje testiranjem", "items": "TestRail, Allure TestOps"},
-      {"label": "Praćenje zadataka i dokumentacija", "items": "Jira, Confluence, Notion"},
-      {"label": "Provera dizajna", "items": "Figma"},
+      {"label": "Automatizacija testova", "items": "Kotlin, Python, Playwright, JUnit, pytest"},
+      {"label": "Build i CI", "items": "Gradle, Git, GitHub Actions"},
+      {"label": "Upravljanje testiranjem, dokumentacija i dizajn", "items": "TestRail, Allure TestOps, Jira, Confluence, Notion, Figma"},
       {"label": "QA tokovi rada", "items": "Claude Code, Codex"}
     ],
     "faqTitle": "Česta pitanja",

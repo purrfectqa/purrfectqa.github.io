@@ -31,6 +31,9 @@
     flex-direction: column;
     margin-top: -32px;
   }
+  body[data-layout="side"] .choose-label {
+    text-align: right;
+  }
   body[data-layout="side"] .field-main .desktop-workspace {
     flex: 1;
     align-items: stretch;

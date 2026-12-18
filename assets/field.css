@@ -30,7 +30,7 @@ img { display: block; max-width: 100%; }
 .logo-q { display: inline-block; width: 1.12em; height: 1.12em; vertical-align: -.26em; margin-inline: -.08em; max-width: none; }
 .logo-a { display: inline-block; position: relative; font-size: .895em; top: -.145em; margin-left: -.375em; }
 .site-navigation { grid-area: 1 / 3; justify-self: end; display: flex; align-items: center; gap: 24px; }
-.site-navigation a { display: inline-flex; align-items: center; min-width: 44px; min-height: 48px; font-size: 14px; text-decoration: none; }
+.site-navigation a { display: inline-flex; align-items: center; min-height: 48px; font-size: 14px; text-decoration: none; }
 .site-navigation a:hover { text-decoration: underline; }
 .languages { grid-area: 1 / 1; justify-self: start; display: flex; align-items: center; gap: 0; font-size: 12px; }
 .languages a { display: inline-flex; align-items: center; justify-content: center; width: 44px; min-height: 48px; text-decoration: none; }
@@ -128,11 +128,12 @@ html.modal-open { overflow: hidden; }
 .about-copy p + p { margin-top: 18px; }
 .about-copy .about-lead { font-size: 19px; line-height: 1.5; margin-bottom: 24px; }
 .about-copy a { display: inline-flex; min-height: 44px; align-items: center; margin-top: 12px; }
-.contact-content .sheet-intro { color: var(--ink); font-size: 19px; line-height: 1.6; max-width: 560px; }
+.contact-content .sheet-intro { color: var(--ink); font-size: 19px; line-height: 1.6; max-width: 560px; text-wrap: balance; }
 .booking-option { margin-block: 0 22px; max-width: 560px; }
-.booking-option .booking-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); font-size: 17px; }
+.booking-option .booking-link, .email-address { font-size: clamp(16px, 2vw, 22px); line-height: 1.5; }
+.booking-option .booking-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); }
 .booking-option p { margin-top: 5px; color: var(--muted); font-size: 14px; line-height: 1.7; }
-.email-address { display: inline-block; max-width: 100%; min-height: 48px; padding-block: 9px; overflow-wrap: anywhere; color: var(--accent); font-size: clamp(16px, 2vw, 22px); line-height: 1.5; }
+.email-address { display: inline-block; max-width: 100%; min-height: 48px; padding-block: 9px; overflow-wrap: anywhere; color: var(--accent); }
 .copy-row { align-items: center; gap: 18px; flex-wrap: wrap; margin-top: 5px; }
 .enhance-only { display: none; }
 .js .enhance-only { display: flex; }
@@ -232,7 +233,6 @@ html.modal-open { overflow: hidden; }
   .about-content { display: block; }
   .about-content > .portrait { width: 150px; height: 225px; margin-bottom: 25px; }
   .about-copy .about-lead { font-size: 19px; }
-  .email-address { font-size: 16px; }
   .reading-page > h1 { font-size: 34px; }
 }
 @media (max-width: 350px) {
