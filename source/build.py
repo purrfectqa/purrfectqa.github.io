@@ -3,8 +3,6 @@ from html import escape
 import json
 import re
 import hashlib
-import csv
-import io
 from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -14,7 +12,7 @@ CAT = CAT.replace('<svg ', '<svg class="logo-q" aria-hidden="true" focusable="fa
 CAT = re.sub(r'fill="#[0-9a-fA-F]{6}"', 'fill="currentColor"', CAT)
 ORDER = list(DATA['en']['scopes'])
 CASES = ['regression', 'team', 'tooling']
-PAGES = ['work', 'about', 'faq', 'contact']
+PAGES = ['work', 'about', 'faq', 'packages', 'contact']
 LAYOUT = 'side'
 
 
@@ -110,7 +108,6 @@ def header(c, lang, page, home):
     enhanced = ' data-sheet="work"' if home else ''
     about_enhanced = ' data-sheet="about"' if home else ''
     faq_enhanced = ' data-sheet="faq"' if home else ''
-    contact_enhanced = ' data-sheet="contact"' if home else ''
     return f'''<header class="site-header">
   {languages(c, lang, page)}
   {logo()}
@@ -118,7 +115,6 @@ def header(c, lang, page, home):
     <a href="work.html"{enhanced}>{c['workNav']}</a>
     <a href="about.html"{about_enhanced}>{c['aboutNav']}</a>
     <a href="faq.html"{faq_enhanced}>{c['faqNav']}</a>
-    <a class="nav-contact" href="contact.html"{contact_enhanced}>{c['contactNav']}</a>
   </nav>
 </header>'''
 
@@ -188,8 +184,8 @@ def case_list(c, modal):
 
 
 def page_content(c, kind, prefix, modal=False):
-    if kind == 'examples':
-        return examples(c)
+    if kind == 'packages':
+        return engagements(c)
     if kind == 'work':
         return case_list(c, modal)
     if kind == 'faq':
@@ -202,7 +198,6 @@ def page_content(c, kind, prefix, modal=False):
     <p>{c['aboutText']}</p>
     <p>{c['aboutMore']}</p>
     <p>{c['aboutScope']}</p>
-    <p>{c['aboutEngagement']}</p>
     <a href="{DATA['linkedin']}" target="_blank" rel="me noopener noreferrer">{c['backgroundLink']}</a>
   </div>
 </div>'''
@@ -215,7 +210,7 @@ def page_content(c, kind, prefix, modal=False):
     <span role="status" aria-live="polite"></span>
   </div>
   <p class="agreement">{c['agreement']}</p>
-  <a class="contact-packages" href="index.html#packages">{e(c['packagesLink'])}</a>
+  <a class="contact-packages" href="packages.html" data-sheet="packages">{e(c['packagesLink'])}</a>
 </div>'''
 
 
@@ -308,55 +303,12 @@ def engagements(c):
       <a class="scope-contact" href="contact.html?package={key}" data-sheet="contact" data-contact-package="{key}">{e(c['packageAction'])}</a>
     </div>
   </article>''')
-    return f'''<section class="engagements" id="packages" aria-labelledby="packages-heading">
-  <div class="section-intro"><h2 id="packages-heading">{e(c['packagesTitle'])}</h2><p>{e(c['packagesIntro'])}</p></div>
+    return f'''<section class="engagements" id="packages" aria-label="{e(c['packagesTitle'])}">
+  <div class="section-intro"><p>{e(c['packagesIntro'])}</p></div>
   {''.join(rows)}
   <p class="packages-note">{e(c['packagesNote'])}</p>
   <p class="nda-note">{e(c['nda'])}</p>
 </section>'''
-
-
-def closing(c):
-    return f'''<section class="closing" aria-labelledby="closing-heading"><div>
-  <h2 id="closing-heading">{e(c['closingTitle'])}</h2><p>{e(c['closingBody'])}</p></div>
-  <a class="primary-action" href="contact.html" data-sheet="contact">{e(c['contactNav'])}</a>
-</section>'''
-
-
-def sample_table(headers, rows):
-    heading = ''.join(f'<th scope="col">{e(value)}</th>' for value in headers)
-    body = ''.join('<tr>' + ''.join(f'<td>{e(value)}</td>' for value in row) + '</tr>' for row in rows)
-    return f'<div class="table-scroll" role="region" aria-label="{e(headers[1])}" tabindex="0"><table class="sample-table"><thead><tr>{heading}</tr></thead><tbody>{body}</tbody></table></div>'
-
-
-def sample_markdown(c, key):
-    disclaimer = c['examplesIntro']
-    if key == 'qa-audit':
-        title, paragraphs = c['sampleAudit'], [c['sampleContext'], c['sampleSummary'], c['sampleLimits']]
-    elif key == 'bug-report':
-        title = c['bugTitle']
-        paragraphs = [c['bugMeta'], '## ' + c['preconditionsLabel'], c['bugPreconditions'], '## ' + c['stepsLabel'], '\n'.join(f'{i}. {step}' for i, step in enumerate(c['bugSteps'], 1)), '## ' + c['expectedLabel'], c['bugExpected'], '## ' + c['actualLabel'], c['bugActual'], '## ' + c['evidenceLabel'], c['bugEvidence']]
-    else:
-        title = c['sampleRoadmap']
-        paragraphs = [c['sampleContext']]
-        for row in c['roadmapRows']:
-            paragraphs.extend(['## ' + row[0], row[1], c['roadmapHeaders'][2] + ': ' + row[2], c['roadmapHeaders'][3] + ': ' + row[3]])
-        paragraphs.append(c['roadmapNote'])
-    return '# ' + title + '\n\n' + disclaimer + '\n\n' + '\n\n'.join(paragraphs) + '\n'
-
-
-def examples(c):
-    lang = 'sr' if c['_lang'] == 'sr-Latn' else 'en'
-    def download(key, extension):
-        return f'<a class="sample-download" href="/samples/{lang}/{key}.{extension}" download>{e(c["downloadLabel"])} {extension.upper()}</a>'
-    steps = ''.join(f'<li>{e(step)}</li>' for step in c['bugSteps'])
-    return f'''<p class="sample-disclaimer">{e(c['examplesIntro'])}</p>
-  <section class="sample-section"><h2>{e(c['sampleAudit'])}</h2><p>{e(c['sampleContext'])}</p><p>{e(c['sampleSummary'])}</p><p class="sample-limits">{e(c['sampleLimits'])}</p>{download('qa-audit', 'md')}</section>
-  <section class="sample-section"><h2>{e(c['sampleBug'])}</h2><h3>{e(c['bugTitle'])}</h3><p class="sample-limits">{e(c['bugMeta'])}</p>
-  <h3>{e(c['preconditionsLabel'])}</h3><p>{e(c['bugPreconditions'])}</p><h3>{e(c['stepsLabel'])}</h3><ol>{steps}</ol>
-  <h3>{e(c['expectedLabel'])}</h3><p>{e(c['bugExpected'])}</p><h3>{e(c['actualLabel'])}</h3><p>{e(c['bugActual'])}</p><h3>{e(c['evidenceLabel'])}</h3><p>{e(c['bugEvidence'])}</p>{download('bug-report', 'md')}</section>
-  <section class="sample-section"><h2>{e(c['sampleCoverage'])}</h2>{sample_table(c['coverageHeaders'], c['coverageRows'])}{download('coverage', 'csv')}</section>
-  <section class="sample-section"><h2>{e(c['sampleRoadmap'])}</h2>{sample_table(c['roadmapHeaders'], c['roadmapRows'])}<p class="sample-limits">{e(c['roadmapNote'])}</p>{download('qa-roadmap', 'md')}</section>'''
 
 
 def render_home(c, lang, prefix, palette):
@@ -380,7 +332,7 @@ def render_home(c, lang, prefix, palette):
     <h1>{c['title']}</h1>
     <p class="intro-copy">{c['intro']}</p>
     <p class="audience">{c['audience']}</p>
-    <div class="intro-actions"><a class="primary-action" href="contact.html" data-sheet="contact">{e(c['contactNav'])}</a><a href="#packages">{e(c['packagesLink'])}</a></div>
+    <div class="intro-actions"><a class="primary-action" href="contact.html" data-sheet="contact">{e(c['contactNav'])}</a><a href="packages.html" data-sheet="packages">{e(c['packagesLink'])}</a></div>
     <div class="identity">
       {photo(prefix, True)}
       <div class="identity-copy"><p class="person-name">{DATA['name']}</p><p>{c['role']}<br>{c['since']}</p>{booking_link(c)}<a href="work.html" data-sheet="work">{c['identityLink']}</a></div>
@@ -396,12 +348,9 @@ def render_home(c, lang, prefix, palette):
       <div class="scope-reading">{''.join(panels)}</div>
     </div>
     <div class="mobile-workspace">{''.join(mobile)}</div>
-    <a class="examples-link" href="examples.html">{e(c['examplesLink'])}</a>
   </div>
-  {engagements(c)}
   {collaboration(c)}
   {recommendations(c)}
-  {closing(c)}
 </main>
 {footer(c)}
 </div>
@@ -410,14 +359,13 @@ def render_home(c, lang, prefix, palette):
 
 
 def render_page(c, lang, prefix, palette, kind):
-    next_step = '\n  ' + closing(c) if kind != 'contact' else ''
     return head(c, prefix, palette, c[kind + 'Title'], kind + '.html') + f'''
 <div class="site-shell reading-shell">
 {header(c, lang, kind + '.html', False)}
 <main class="reading-page" id="main">
   <a class="back-link" href="index.html">← {c['back']}</a>
   <h1{' data-contact-title' if kind == 'contact' else ''}>{c[kind + 'Title']}</h1>
-  {page_content(c, kind, prefix)}{next_step}
+  {page_content(c, kind, prefix)}
 </main>
 {footer(c)}
 </div>
@@ -442,22 +390,11 @@ def build():
             page = kind+'.html'
             write_utf8(destination/page, render_page(content, language, prefix, 'petrol', kind))
             urls.append(page_url(language, page))
-        write_utf8(destination/'examples.html', render_page(content, language, prefix, 'petrol', 'examples'))
-        urls.append(page_url(language, 'examples.html'))
-        sample_dir = ROOT/'samples'/language
-        sample_dir.mkdir(parents=True, exist_ok=True)
-        for key in ['qa-audit', 'bug-report', 'qa-roadmap']:
-            write_utf8(sample_dir/(key+'.md'), sample_markdown(content, key))
-        stream = io.StringIO(newline='')
-        writer = csv.writer(stream, lineterminator='\n')
-        writer.writerow([*content['coverageHeaders'], 'Data'])
-        writer.writerows([*row, content['sampleDataset']] for row in content['coverageRows'])
-        write_utf8(sample_dir/'coverage.csv', stream.getvalue())
     sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     sitemap += ''.join(f'  <url><loc>{e(url)}</loc></url>\n' for url in urls)
     write_utf8(ROOT/'sitemap.xml', sitemap+'</urlset>\n')
     write_utf8(ROOT/'robots.txt', 'User-agent: *\nAllow: /\nSitemap: '+SITE_URL+'sitemap.xml\n')
-    print('Built twelve production pages and eight sample files in English and Serbian.')
+    print('Built twelve production pages in English and Serbian.')
 
 
 if __name__ == '__main__':

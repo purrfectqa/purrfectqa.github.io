@@ -4,15 +4,17 @@ Independent QA consulting by Tatiana Kashitsyna. The site provides English and S
 
 The homepage also lists the tools used for API, data and QA work, and outlines four collaboration stages: product review, agreement on scope, testing, and handover. These sections share the existing typography and two-column layout, with no additional scripts or dependencies.
 
-## Service packages and examples
+## Service packages
 
-The original headline, portrait, wordmark, palette, local fonts and five service areas remain. A bordered contact action, a package anchor and a brief NDA statement clarify the first step. Service areas have optional deeper checks; packages are displayed in the existing two-column grid with plain separators.
+The original headline, portrait, wordmark, palette, local fonts and five service areas remain. A bordered contact action, a package link and a brief NDA statement clarify the first step. The header contains Work, About and FAQ. The original right-aligned service prompt is positioned with the introduction's shared grid rows. Service areas have optional deeper checks.
+
+The homepage's package link opens a dialog using the existing sheet interaction. `packages.html` and `sr/packages.html` provide a standalone fallback. Packages are not an inline homepage section. Switching between package and contact dialogs keeps one modal open and restores focus to the original opener when closed. The legacy homepage `#packages` URL opens the same dialog.
 
 `packages` in `source/content.json` holds the shared EUR fees and capacity: QA audit and roadmap (EUR 750, up to 25 hours, 1–2 weeks), fractional QA lead (EUR 1,200, up to 40 hours per calendar month), and QA in your team (EUR 3,200, up to 128 hours per calendar month). Both translations describe deliverables, limitations and meeting time. Package contact links retain their context in dialogs and standalone pages, including email subjects. The audit reserves up to two hours for one retest round within its total allowance. Monthly packages include meetings in the capacity and specify renewal notice. Changes require a written agreement before extra work.
 
 NDA wording applies before confidential materials or access are shared. Client materials must not be uploaded to external AI tools without written permission. This is a working policy statement, not an assertion of a certification or automatic GDPR compliance.
 
-`examples.html` and `sr/examples.html` show a linked, fictional subscription-product review, bug report, coverage record and QA roadmap. Every sample explicitly uses constructed data. Downloadable Markdown and CSV files under `samples/en/` and `samples/sr/` are generated from the same content. The examples are separate from selected professional work and must not be presented as client evidence. No private agreement, NDA, banking details or invoice files belong in this public repository.
+Only the existing professional case descriptions are published. Fictional examples and downloadable demonstration files have been removed. No private agreement, NDA, banking details or invoice files belong in this public repository.
 
 Two short recommendation excerpts credit former colleagues Olga Shadura (QA Lead) and Konstantin Oborotov (Senior Frontend Engineer / Tech Lead). The original English wording is preserved on both language versions and links to the received recommendations on Tatiana's LinkedIn profile. Shared excerpts and attribution live in `source/content.json`.
 
@@ -32,7 +34,7 @@ Python 3.9 or later is required. No third-party Python packages are needed.
 python source/build.py
 ```
 
-The builder generates twelve HTML pages, eight sample files, the palette stylesheet, `robots.txt`, and `sitemap.xml`. Generated files are committed because GitHub Pages publishes the repository root. Rebuild after editing content, templates or versioned assets.
+The builder generates twelve HTML pages, the palette stylesheet, `robots.txt`, and `sitemap.xml`. Generated files are committed because GitHub Pages publishes the repository root. Rebuild after editing content, templates or versioned assets.
 
 ## Local preview
 
@@ -55,7 +57,7 @@ The portrait and original cat-Q geometry are retained. The palette uses petrol `
 
 Language links update translated text, navigation targets, and metadata in the current document. Portrait and SVG elements stay in place. Browser Back/Forward is supported, and ordinary static navigation remains the fallback when enhanced language loading fails. Resource URLs are rooted at `/assets/` to stay stable across language paths.
 
-Full-time availability appears only in About, both in the homepage dialog and on the standalone About page.
+About describes the independent consulting practice, both in the homepage dialog and on the standalone About page.
 
 ## Deployment
 

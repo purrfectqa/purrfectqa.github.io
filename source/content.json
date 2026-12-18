@@ -166,7 +166,6 @@
       "title": "Discuss your QA workflow.",
       "intro": "Tell me how your team works, which tools you use and what you want to improve. Include any deadlines or constraints."
     },
-    "aboutEngagement": "Alongside consulting, I’m open to joining a product team full-time as a QA engineer or lead.",
     "toolsTitle": "Tools I use",
     "tools": [
       {
@@ -226,7 +225,7 @@
       },
       {
         "question": "What remains with our team?",
-        "answer": "You keep the agreed reports, test materials and roadmap. I record the tested scope, limitations and remaining risks. Your product owner makes the release decision. Testing does not guarantee that a product has no defects."
+        "answer": "You keep the agreed reports, test materials and roadmap. I record the tested scope, limitations and remaining risks. Your product owner makes the release decision."
       }
     ],
     "recommendationsTitle": "People I’ve worked with",
@@ -251,7 +250,6 @@
       }
     ],
     "packagesLink": "See the packages",
-    "examplesLink": "See sample QA materials",
     "nda": "NDA from day one. We sign before you share confidential materials or access.",
     "packagesTitle": "Ways to work together",
     "packagesIntro": "Start with a defined review, share QA leadership, or bring me into your team. You work directly with me in each format.",
@@ -315,132 +313,7 @@
         "contact": "Tell me about your product, delivery schedule and team ceremonies. Include your tools, required overlap and the testing work you need covered."
       }
     },
-    "checksLabel": "Checks may include",
-    "closingTitle": "Have a release or a QA question in mind?",
-    "closingBody": "Send me the product, the changes and the date you are working towards. We can agree a useful starting scope.",
-    "examplesTitle": "Sample QA materials",
-    "examplesIntro": "A constructed example for a fictional subscription product. The findings, test results and evidence below are illustrative. They contain no client data and do not describe a real audit.",
-    "downloadLabel": "Download",
-    "sampleAudit": "Release review",
-    "sampleBug": "Bug report",
-    "sampleCoverage": "Coverage record",
-    "sampleRoadmap": "QA roadmap",
-    "sampleContext": "Harbour, a fictional subscription web app. Build demo-2026.12, staging environment, desktop Chromium. Agreed scope: account access, subscription billing and team roles.",
-    "sampleSummary": "Nine illustrative checks: six passed, two failed and one was blocked. Resolve the duplicate billing finding and verify the fix before releasing the billing change. The refund flow remains unverified. The product owner decides whether to release with these remaining risks.",
-    "sampleLimits": "This example covers selected functional behaviour only. Other browsers, native mobile apps, accessibility, performance and security testing are outside the scope. It is not a security assessment.",
-    "bugTitle": "A retried payment creates a second invoice",
-    "bugMeta": "BUG-001. Severity: high. Suggested priority: P1, to be agreed with the product owner. Linked check: BILL-03.",
-    "bugPreconditions": "A sandbox account on the monthly plan, an approved test card and a proxy that can delay the first payment response. Use the same request key for the retry.",
-    "bugSteps": [
-      "Submit one subscription payment with request key demo-pay-104.",
-      "Delay the response so the client offers a retry.",
-      "Retry with the same request key, then let both responses complete.",
-      "Review the invoice list and the synthetic sandbox event record."
-    ],
-    "bugExpected": "One payment and one invoice. The retry returns the outcome of the original request.",
-    "bugActual": "Two invoices, INV-DEMO-104-A and INV-DEMO-104-B, each for EUR 29, are created for the same request key. This could lead to duplicate billing.",
-    "bugEvidence": "Illustrative event record: request demo-pay-104 → invoice INV-DEMO-104-A; retry demo-pay-104 → invoice INV-DEMO-104-B. These identifiers are invented for this example.",
-    "preconditionsLabel": "Preconditions",
-    "stepsLabel": "Steps to reproduce",
-    "expectedLabel": "Expected",
-    "actualLabel": "Observed in this example",
-    "evidenceLabel": "Evidence",
-    "coverageHeaders": [
-      "ID",
-      "Scenario",
-      "Result",
-      "Finding or limitation"
-    ],
-    "coverageRows": [
-      [
-        "ACC-01",
-        "Sign up with valid details",
-        "Passed",
-        "Account created."
-      ],
-      [
-        "ACC-02",
-        "Use an expired verification link",
-        "Passed",
-        "A replacement link is offered."
-      ],
-      [
-        "ACC-03",
-        "Open a protected page while signed out",
-        "Passed",
-        "Sign-in required."
-      ],
-      [
-        "BILL-01",
-        "Pay with an approved test card",
-        "Passed",
-        "One invoice created."
-      ],
-      [
-        "BILL-02",
-        "Pay with a declined test card",
-        "Passed",
-        "No active subscription created."
-      ],
-      [
-        "BILL-03",
-        "Retry the same payment request",
-        "Failed",
-        "BUG-001: duplicate invoice."
-      ],
-      [
-        "BILL-04",
-        "Issue a partial refund",
-        "Blocked",
-        "Refund sandbox access unavailable."
-      ],
-      [
-        "ROLE-01",
-        "Member opens owner-only billing API",
-        "Passed",
-        "API returns 403."
-      ],
-      [
-        "ROLE-02",
-        "Remove owner role in an open session",
-        "Failed",
-        "BUG-002: stale owner badge; API access is denied. Medium severity."
-      ]
-    ],
-    "roadmapHeaders": [
-      "Horizon",
-      "Work",
-      "Owner",
-      "Evidence of completion"
-    ],
-    "roadmapRows": [
-      [
-        "Before release",
-        "Fix duplicate billing and verify BILL-03; resolve the refund access blocker or record acceptance of the untested risk.",
-        "Engineering and product owner",
-        "One invoice for repeated requests; refund result or a recorded risk decision."
-      ],
-      [
-        "First 30 days",
-        "Fix the stale role badge and adopt the critical-journey smoke checklist.",
-        "Engineering and QA",
-        "Badge reflects the current role; checks have owners and recorded runs."
-      ],
-      [
-        "Days 31–60",
-        "Add API regression checks for payment retries and role changes.",
-        "Engineering and QA",
-        "Checks run in CI using synthetic data."
-      ],
-      [
-        "Days 61–90",
-        "Review escaped defects and coverage gaps; choose the next stable flows to automate.",
-        "QA lead and product owner",
-        "A prioritised backlog with reasons, owners and a review date."
-      ]
-    ],
-    "roadmapNote": "This is a sequence of proposed work, not a delivery commitment. The client team agrees owners, effort and dates. The audit fee covers writing the roadmap, not implementing it.",
-    "sampleDataset": "Constructed example; no client data or real audit results."
+    "checksLabel": "Checks may include"
   },
   "sr": {
     "skip": "Pređi na sadržaj",
@@ -575,7 +448,6 @@
       "title": "Razgovarajmo o vašem QA procesu.",
       "intro": "Opišite kako vaš tim radi, koje alate koristite i šta želite da poboljšate. Navedite i eventualne rokove ili ograničenja."
     },
-    "aboutEngagement": "Pored konsultantskog rada, otvorena sam i za rad u produktnom timu sa punim radnim vremenom, kao QA inženjerka ili vođa QA tima.",
     "toolsTitle": "Alati koje koristim",
     "tools": [
       {
@@ -635,7 +507,7 @@
       },
       {
         "question": "Šta ostaje našem timu?",
-        "answer": "Zadržavate dogovorene izveštaje, test materijale i plan unapređenja. Beležim provereni obim, ograničenja i preostale rizike. Vlasnik proizvoda donosi odluku o izdanju. Testiranje ne garantuje da proizvod nema grešaka."
+        "answer": "Zadržavate dogovorene izveštaje, test materijale i plan unapređenja. Beležim provereni obim, ograničenja i preostale rizike. Vlasnik proizvoda donosi odluku o izdanju."
       }
     ],
     "recommendationsTitle": "Ljudi sa kojima sam radila",
@@ -660,7 +532,6 @@
       }
     ],
     "packagesLink": "Pogledajte pakete",
-    "examplesLink": "Pogledajte primere QA materijala",
     "nda": "NDA od prvog dana. Potpisujemo ga pre razmene poverljivih materijala ili pristupa.",
     "packagesTitle": "Kako možemo da sarađujemo",
     "packagesIntro": "Počnite od jasno definisane provere, podelite QA odgovornosti ili me uključite u svoj tim. U svakom formatu sarađujete direktno sa mnom.",
@@ -724,132 +595,7 @@
         "contact": "Opišite proizvod, raspored isporuke i timske sastanke. Navedite alate, potrebno preklapanje i testiranje koje treba pokriti."
       }
     },
-    "checksLabel": "Provere mogu da obuhvate",
-    "closingTitle": "Pripremate izdanje ili imate QA pitanje?",
-    "closingBody": "Pošaljite proizvod, planirane izmene i datum. Možemo da dogovorimo koristan početni obim.",
-    "examplesTitle": "Primeri QA materijala",
-    "examplesIntro": "Konstruisan primer za izmišljeni pretplatnički proizvod. Nalazi, rezultati i dokazi su ilustrativni. Ne sadrže podatke klijenata i ne predstavljaju stvarnu proveru.",
-    "downloadLabel": "Preuzmite",
-    "sampleAudit": "Pregled izdanja",
-    "sampleBug": "Prijava greške",
-    "sampleCoverage": "Pregled pokrivenosti",
-    "sampleRoadmap": "Plan QA unapređenja",
-    "sampleContext": "Harbour, izmišljena veb aplikacija sa pretplatom. Verzija demo-2026.12, staging okruženje, desktop Chromium. Dogovoreni obim: pristup nalogu, naplata pretplate i timske uloge.",
-    "sampleSummary": "Devet ilustrativnih provera: šest uspešnih, dve neuspešne i jedna blokirana. Pre objavljivanja izmene naplate treba ispraviti duplu naplatu i proveriti ispravku. Povraćaj novca ostaje neproveren. Vlasnik proizvoda odlučuje o izdanju uz preostale rizike.",
-    "sampleLimits": "Primer obuhvata odabrano funkcionalno ponašanje. Drugi pregledači, nativne mobilne aplikacije, pristupačnost, performanse i bezbednosno testiranje nisu u obimu. Ovo nije bezbednosna procena.",
-    "bugTitle": "Ponovljen zahtev za plaćanje kreira drugu fakturu",
-    "bugMeta": "BUG-001. Ozbiljnost: visoka. Predlog prioriteta: P1, uz dogovor sa vlasnikom proizvoda. Povezana provera: BILL-03.",
-    "bugPreconditions": "Sandbox nalog sa mesečnim planom, odobrena test kartica i proxy koji može da odloži prvi odgovor plaćanja. Za ponovni pokušaj koristi se isti ključ zahteva.",
-    "bugSteps": [
-      "Pošaljite jedno plaćanje pretplate sa ključem demo-pay-104.",
-      "Odložite odgovor dok klijent ne ponudi ponovni pokušaj.",
-      "Ponovite zahtev sa istim ključem, pa dozvolite završetak oba odgovora.",
-      "Pregledajte fakture i sintetički zapis sandbox događaja."
-    ],
-    "bugExpected": "Jedno plaćanje i jedna faktura. Ponovljeni zahtev vraća rezultat prvobitnog zahteva.",
-    "bugActual": "Kreirane su dve fakture, INV-DEMO-104-A i INV-DEMO-104-B, svaka na EUR 29, za isti ključ zahteva. To može dovesti do duple naplate.",
-    "bugEvidence": "Ilustrativni zapis: zahtev demo-pay-104 → faktura INV-DEMO-104-A; ponovni pokušaj demo-pay-104 → faktura INV-DEMO-104-B. Identifikatori su izmišljeni za ovaj primer.",
-    "preconditionsLabel": "Preduslovi",
-    "stepsLabel": "Koraci za reprodukciju",
-    "expectedLabel": "Očekivano",
-    "actualLabel": "Zabeleženo u ovom primeru",
-    "evidenceLabel": "Dokazi",
-    "coverageHeaders": [
-      "ID",
-      "Scenario",
-      "Rezultat",
-      "Nalaz ili ograničenje"
-    ],
-    "coverageRows": [
-      [
-        "ACC-01",
-        "Registracija sa ispravnim podacima",
-        "Uspešno",
-        "Nalog kreiran."
-      ],
-      [
-        "ACC-02",
-        "Istekao link za potvrdu",
-        "Uspešno",
-        "Ponuđen zamenski link."
-      ],
-      [
-        "ACC-03",
-        "Zaštićena stranica bez prijave",
-        "Uspešno",
-        "Potrebna je prijava."
-      ],
-      [
-        "BILL-01",
-        "Plaćanje odobrenom test karticom",
-        "Uspešno",
-        "Jedna faktura kreirana."
-      ],
-      [
-        "BILL-02",
-        "Plaćanje odbijenom test karticom",
-        "Uspešno",
-        "Aktivna pretplata nije kreirana."
-      ],
-      [
-        "BILL-03",
-        "Ponovljen isti zahtev za plaćanje",
-        "Neuspešno",
-        "BUG-001: dupla faktura."
-      ],
-      [
-        "BILL-04",
-        "Delimičan povraćaj novca",
-        "Blokirano",
-        "Sandbox pristup povraćaju nije dostupan."
-      ],
-      [
-        "ROLE-01",
-        "Član otvara billing API za vlasnika",
-        "Uspešno",
-        "API vraća 403."
-      ],
-      [
-        "ROLE-02",
-        "Uklonjena uloga vlasnika u otvorenoj sesiji",
-        "Neuspešno",
-        "BUG-002: zastarela oznaka vlasnika; API odbija pristup. Srednja ozbiljnost."
-      ]
-    ],
-    "roadmapHeaders": [
-      "Period",
-      "Rad",
-      "Odgovorna uloga",
-      "Dokaz završetka"
-    ],
-    "roadmapRows": [
-      [
-        "Pre izdanja",
-        "Ispraviti duplu naplatu i proveriti BILL-03; obezbediti pristup povraćaju ili zabeležiti prihvatanje neproverenog rizika.",
-        "Razvoj i vlasnik proizvoda",
-        "Jedna faktura za ponovljene zahteve; rezultat povraćaja ili zabeležena odluka o riziku."
-      ],
-      [
-        "Prvih 30 dana",
-        "Ispraviti oznaku uloge i usvojiti smoke listu ključnih tokova.",
-        "Razvoj i QA",
-        "Oznaka odgovara ulozi; provere imaju odgovorne osobe i zapise izvršavanja."
-      ],
-      [
-        "Dani 31–60",
-        "Dodati API regresione provere ponavljanja plaćanja i promena uloga.",
-        "Razvoj i QA",
-        "Provere se izvršavaju u CI sa sintetičkim podacima."
-      ],
-      [
-        "Dani 61–90",
-        "Pregledati produkcione greške i nedostatke pokrivenosti; izabrati naredne stabilne tokove za automatizaciju.",
-        "QA vođa i vlasnik proizvoda",
-        "Prioritizovan backlog sa razlozima, odgovornim osobama i datumom pregleda."
-      ]
-    ],
-    "roadmapNote": "Ovo je predlog redosleda rada, ne obaveza isporuke. Tim klijenta dogovara odgovorne osobe, napor i datume. Cena provere uključuje izradu plana, ne njegovo sprovođenje.",
-    "sampleDataset": "Konstruisan primer; bez podataka klijenata ili stvarnih rezultata."
+    "checksLabel": "Provere mogu da obuhvate"
   },
   "packages": {
     "audit": {

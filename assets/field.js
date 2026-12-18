@@ -189,7 +189,9 @@ document.querySelectorAll('[data-sheet]').forEach(link => {
   link.addEventListener('click', event => {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
-    opener = link;
+    const previous = document.querySelector('dialog[open]');
+    if (!previous) opener = link;
+    else if (previous !== dialog) previous.close();
     if (link.dataset.sheet === 'contact') {
       selectedPackage = link.dataset.contactPackage || null;
       setContactCopy(link.dataset.contactService || selected, selectedPackage);
@@ -224,11 +226,16 @@ document.querySelectorAll('dialog').forEach(dialog => {
     }
   });
   dialog.addEventListener('close', () => {
+    if (document.querySelector('dialog[open]')) return;
     document.documentElement.classList.remove('modal-open');
     if (opener?.isConnected) opener.focus({ preventScroll: true });
     opener = null;
   });
 });
+
+if (location.hash === '#packages') {
+  document.querySelector('[data-sheet="packages"]')?.click();
+}
 
 document.querySelectorAll('[data-copy]').forEach(button => {
   button.addEventListener('click', async () => {
@@ -308,7 +315,7 @@ async function switchLanguage(url, pushHistory = true) {
       throw new Error('Language pages have different service areas.');
     }
     const changes = [];
-    for (const selector of ['.site-shell', '#work-dialog', '#about-dialog', '#faq-dialog', '#contact-dialog']) {
+    for (const selector of ['.site-shell', '#work-dialog', '#about-dialog', '#faq-dialog', '#packages-dialog', '#contact-dialog']) {
       const current = document.querySelector(selector);
       const translated = next.querySelector(selector);
       if (!!current !== !!translated) throw new Error('Language page sections do not match.');
