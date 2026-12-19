@@ -360,7 +360,7 @@
         "resultLabel": "Jasniji rad"
       }
     },
-    "title": "Provera proizvoda pre objavljivanja.",
+    "title": "QA pre objavljivanja.",
     "intro": "Pregledam zahteve i testiram veb i mobilne aplikacije, kao i API-je. Dobijate prijave grešaka sa koracima za reprodukciju i pregled onoga što je provereno.",
     "audience": "Za osnivače i tehničke direktore koji pripremaju novu verziju proizvoda.",
     "workNav": "Projekti",
@@ -515,8 +515,8 @@
     "processTitle": "Kako sarađujemo",
     "process": [
       {
-        "title": "Upoznajemo proizvod",
-        "body": "Razgovaramo o vašem proizvodu, planiranim izmenama i datumu objavljivanja. Pregledam dostupne zahteve i postojeće testove da utvrdim gde bi testiranje najviše pomoglo."
+        "title": "Izmene i rokovi",
+        "body": "Prolazimo kroz planirane izmene i rok za objavljivanje. Pregledam zahteve i postojeće testove da odredim šta prvo treba proveriti."
       },
       {
         "title": "Dogovaramo prioritete i obim",
