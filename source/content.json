@@ -320,8 +320,8 @@
     "role": "Nezavisna senior QA inženjerka",
     "location": "Beograd, rad na daljinu",
     "since": "U testiranju softvera od 2016.",
-    "copy": "Kopirajte imejl adresu",
-    "copied": "Adresa je kopirana.",
+    "copy": "Kopirajte email",
+    "copied": "Email adresa je kopirana.",
     "copyFailed": "Kopirajte prikazanu adresu.",
     "work": "Odabrani projekti",
     "about": "O meni",
@@ -329,51 +329,51 @@
     "photoAlt": "Tatiana Kashitsyna",
     "legal": "Tatiana Kashitsyna PR Beograd · MB 66761002 · PIB 113351005",
     "backgroundLink": "Profesionalno iskustvo",
-    "aboutText": "Testirala sam proizvode iz oblasti bankarstva, trgovanja, striminga, digitalnog oglašavanja i SaaS-a: veb, mobilne i desktop aplikacije, kao i aplikacije za Smart TV.",
-    "aboutMore": "Testirala sam plaćanja, integracije digitalnih novčanika, podatke u realnom vremenu i AI funkcije. U bankarstvu sam radila i na migraciji centralnog bankarskog sistema na Temenos.",
+    "aboutText": "Radila sam u bankarstvu, tradingu, streamingu, adtech-u i SaaS-u. Testirala sam web, mobilne, desktop i Smart TV aplikacije.",
+    "aboutMore": "Testirala sam plaćanja, integracije sa digitalnim novčanicima, podatke u realnom vremenu i AI funkcionalnosti. U bankarstvu sam radila i na migraciji core banking sistema na Temenos.",
     "cases": {
       "team": {
         "short": "QA tim za tri proizvoda",
         "title": "QA tim za tri različita proizvoda.",
-        "context": "Tri proizvoda imala su različit ritam objavljivanja novih verzija, drugačije organizovane timove i različito razvijene QA procese.",
-        "action": "Učestvovala sam u zapošljavanju i uvođenju QA inženjera u posao i pružala im mentorsku podršku. Za svaki proizvod definisala sam obim regresionog testiranja, proces objavljivanja i način prijavljivanja i praćenja grešaka.",
-        "result": "Formiran je QA tim za tri proizvoda. Članovi su uvedeni u posao, a pristup testiranju prilagođen je svakom proizvodu.",
+        "context": "Tri proizvoda imala su različite release cikluse i drugačije organizovane timove. QA procesi nisu bili jednako razvijeni.",
+        "action": "Učestvovala sam u zapošljavanju i onboardingu QA inženjera i pružala im mentorsku podršku. Za svaki proizvod definisala sam obim regresije, release proces i način prijavljivanja i praćenja bagova.",
+        "result": "Formiran je QA tim za tri proizvoda. Članovi su prošli onboarding, a pristup testiranju prilagođen je svakom proizvodu.",
         "relevance": "Timu koji raste mogu da pomognem da podeli odgovornosti za testiranje i uspostavi QA proces koji odgovara proizvodu.",
         "resultLabel": "Ljudi i praksa"
       },
       "regression": {
-        "short": "Regresioni testovi od nule",
-        "title": "Plan regresionog testiranja za postojeći proizvod.",
-        "context": "Za postojeći proizvod trebalo je napraviti i dokumentovati skup manuelnih regresionih testova.",
-        "action": "Od nule sam osmislila regresiono testiranje i napisala manuelne testove za regresione scenarije projekta.",
-        "result": "Manuelni testovi pokrivali su oko 90% tih scenarija.",
-        "relevance": "Ovo iskustvo mi pomaže da pred objavljivanje nove verzije odredim šta treba testirati na osnovu ponašanja proizvoda i planiranih izmena.",
+        "short": "Regresija od nule",
+        "title": "Regresioni plan za postojeću aplikaciju.",
+        "context": "Za postojeću aplikaciju bio je potreban dokumentovan skup manuelnih regresionih testova.",
+        "action": "Od nule sam osmislila regresiono testiranje i napisala manuelne test case-ove za regresione scenarije projekta.",
+        "result": "Manuelni test case-ovi pokrivali su oko 90% tih scenarija.",
+        "relevance": "Ovo iskustvo mi pomaže da pred release odredim šta treba testirati na osnovu ponašanja aplikacije i planiranih izmena.",
         "resultLabel": "Pokrivenost scenarija"
       },
       "tooling": {
         "short": "Claude Code u QA radu",
         "title": "Bolji alati za QA rad.",
-        "context": "Timu su bili potrebni jasniji postupci za pisanje testova i prijava grešaka, praćenje zahteva i pripremu novih verzija.",
-        "action": "Učestvovala sam u razvoju QA alata uz Claude Code i unapređivala tokove rada i uputstva za alate (skills).",
-        "result": "Testovi i prijave grešaka postali su jasniji. Timu je bilo lakše da razume i prati pripremu novih verzija.",
-        "relevance": "Alate koristim da QA rad bude dosledniji i lakši za proveru. Njihove rezultate i dalje treba proveriti u odnosu na zahteve i stvarno ponašanje proizvoda.",
+        "context": "Timu je bio potreban jasniji workflow za test case-ove, prijave bagova, praćenje zahteva i pripremu release-a.",
+        "action": "Učestvovala sam u razvoju QA alata uz Claude Code i unapređivala workflow i skills.",
+        "result": "Test case-ovi i prijave bagova postali su jasniji. Tim je lakše razumeo i pratio release proces.",
+        "relevance": "Alate koristim da QA rad bude dosledniji i lakši za proveru. Njihove rezultate i dalje treba proveriti u odnosu na zahteve i stvarno ponašanje aplikacije.",
         "resultLabel": "Jasniji rad"
       }
     },
-    "title": "QA pre objavljivanja.",
-    "intro": "Pregledam zahteve i testiram veb i mobilne aplikacije, kao i API-je. Dobijate prijave grešaka sa koracima za reprodukciju i pregled onoga što je provereno.",
-    "audience": "Za osnivače i tehničke direktore koji pripremaju novu verziju proizvoda.",
+    "title": "Prvo QA. Onda release.",
+    "intro": "Pregledam zahteve i testiram web i mobilne aplikacije, kao i API-je. Dobijate jasne prijave bagova sa koracima za reprodukciju i pregled urađenih provera.",
+    "audience": "Za osnivače i CTO-ove koji pripremaju release.",
     "workNav": "Projekti",
     "aboutNav": "O meni",
     "faqNav": "Pitanja",
-    "contactNav": "Razgovarajmo o novoj verziji",
+    "contactNav": "Razgovarajmo o release-u",
     "bookingAction": "Zakažite razgovor",
     "bookingLabel": "Zakažite besplatan uvodni razgovor od {minutes} minuta",
     "bookingNote": "Besplatan uvodni razgovor od {minutes} minuta putem Google Meet-a. Dostupne termine pogledajte u kalendaru.",
     "choose": "Izaberite oblast testiranja.",
-    "scopeLabel": "Oblasti provere",
+    "scopeLabel": "Oblasti testiranja",
     "deliverable": "Šta dobijate",
-    "scopeAction": "Razgovarajmo o ovoj proveri",
+    "scopeAction": "Razgovarajmo o testiranju",
     "close": "Zatvorite",
     "closeLabel": "Zatvorite ovaj prozor",
     "back": "Nazad na početnu stranu",
@@ -382,64 +382,64 @@
     "roleLabel": "Moj doprinos",
     "resultLabel": "Rezultat",
     "aboutTitle": "Tatiana Kashitsyna",
-    "aboutLead": "QA inženjerka i vođa QA tima. U testiranju softvera od 2016.",
-    "aboutScope": "Samostalno testiram proizvode, proveravam nove verzije pre objavljivanja i istražujem greške. O obimu rada i rezultatima razgovarate direktno sa mnom.",
-    "contactTitle": "Razgovarajmo o vašoj novoj verziji.",
-    "contactIntro": "Pošaljite mi link do proizvoda, kratak opis izmena i planirani datum objavljivanja. Ako vas nešto posebno brine, navedite i to.",
+    "aboutLead": "QA inženjerka i QA lead. U testiranju softvera od 2016.",
+    "aboutScope": "Radim samostalno: testiram aplikacije, proveravam izmene pred release i istražujem bagove. O obimu rada i rezultatima razgovarate direktno sa mnom.",
+    "contactTitle": "Razgovarajmo o vašem release-u.",
+    "contactIntro": "Pošaljite mi link do aplikacije, kratak opis izmena i planirani datum release-a. Ako vas nešto posebno brine, napišite i to.",
     "agreement": "NDA potpisujemo pre nego što podelite poverljive materijale ili omogućite pristup. Obim rada, rok, cenu i način saradnje potvrđujem u pisanom obliku.",
     "scopes": {
       "requirements": {
         "title": "Zahtevi",
-        "heading": "Razjasnimo šta proizvod treba da radi.",
-        "body": "Sa vašim timom prolazim kroz kriterijume prihvatanja, protivrečna pravila i pitanja o kojima još treba odlučiti. Zatim dogovoreno ponašanje proizvoda pretvaram u test scenarije.",
+        "heading": "Od zahteva do test scenarija.",
+        "body": "Sa timom prolazim kroz kriterijume prihvatanja, neusklađena pravila i otvorena pitanja. Dogovoreno ponašanje aplikacije pretvaram u test scenarije.",
         "output": "Otvorena pitanja, dogovoren obim testiranja i pregled pokrivenosti testovima.",
         "checks": [
           "Kriterijume prihvatanja, prava pristupa za različite uloge i protivrečna poslovna pravila.",
           "Otvorena pitanja o ponašanju pri greškama, promenama podataka i oporavku sistema.",
-          "Vezu između dogovorenih zahteva i testova koji ih pokrivaju."
+          "Povezanost zahteva i testova koji ih pokrivaju."
         ]
       },
       "journeys": {
         "title": "Korisnički tokovi",
-        "heading": "Šta se dešava kada korisnik skrene sa očekivanog toka?",
-        "body": "Testiram dogovorene korisničke tokove u veb i mobilnim aplikacijama i kroz API-je. Proveravam i prekide, ponovljene radnje, neispravan unos i oporavak nakon greške.",
-        "output": "Prijave grešaka sa koracima za reprodukciju i dokazima, uz pregled proverenih scenarija.",
+        "heading": "Testiranje van happy path-a.",
+        "body": "Testiram dogovorene korisničke tokove u web i mobilnim aplikacijama i kroz API-je. Proveravam prekide, ponovljene radnje, neispravan unos i oporavak nakon greške.",
+        "output": "Prijave bagova sa koracima za reprodukciju i prilozima, uz pregled testiranih scenarija.",
         "checks": [
           "Prekide sesije, ponovljene radnje i oporavak nakon greške.",
           "Neispravan unos, granične vrednosti i različite korisničke uloge.",
-          "Ponašanje aplikacije u dogovorenim pregledačima i na uređajima, kao i odgovarajuće API provere."
+          "Ponašanje aplikacije u dogovorenim browserima i na uređajima, kao i odgovarajuće API testove."
         ]
       },
       "regression": {
         "title": "Regresija",
         "heading": "Šta ova izmena može da pokvari?",
-        "body": "Procenjujem na šta izmena može da utiče i pregledam postojeće testove. Zatim određujem šta treba ponovo proveriti pre objavljivanja nove verzije i beležim šta ostaje van obima testiranja.",
-        "output": "Plan regresionog testiranja sa prioritetima, pregled onoga što testovi ne pokrivaju i preostali rizici.",
+        "body": "Procenjujem uticaj izmena i pregledam postojeće testove. Zatim definišem obim regresije pred release i beležim šta ostaje van testiranja.",
+        "output": "Plan regresije sa prioritetima, nepokrivene oblasti i preostali rizici.",
         "checks": [
-          "Uticaj izmena, ključne zavisnosti i prioritete za novu verziju.",
-          "Skup osnovnih provera (smoke testova) koji se redovno koristi i ažuran plan regresionog testiranja.",
-          "Testove pogodne za automatizaciju i ono što postojeće provere ne pokrivaju."
+          "Uticaj izmena, ključne zavisnosti i release prioritete.",
+          "Smoke testove za redovnu upotrebu i ažuran regresioni plan.",
+          "Testove pogodne za automatizaciju i ono što postojeći testovi ne pokrivaju."
         ]
       },
       "integrations": {
         "title": "Integracije",
-        "heading": "Pratimo radnju kroz povezane sisteme.",
+        "heading": "Jedna radnja. Više servisa.",
         "body": "Pratim korisničku radnju kroz API-je, događaje i dostupne logove. Proveravam greške, ponovne pokušaje i razlike u stanju podataka između povezanih servisa.",
         "output": "Mapa toka, nalazi sa koracima za reprodukciju i jasan pregled onoga što jeste i nije provereno.",
         "checks": [
-          "API ugovore, autentifikaciju i promene stanja između servisa.",
+          "Usklađenost API-ja sa specifikacijom, autentifikaciju i promene stanja između servisa.",
           "Ponovne pokušaje plaćanja, duplirane događaje i prekinute callback pozive.",
-          "Dokaze iz logova kojima imam odobren pristup i provere podataka, uz uklanjanje osetljivih vrednosti."
+          "Nalaze iz logova kojima imam odobren pristup i provera podataka, uz uklanjanje osetljivih vrednosti."
         ]
       },
       "tooling": {
         "title": "AI alati",
-        "heading": "AI alati prilagođeni vašem QA procesu.",
-        "body": "Prilagođavam alate poput Claude Code-a vašem radu sa zahtevima, testovima, prijavama grešaka i pripremom novih verzija. Podešavam promptove i radna uputstva i definišem kako se rezultati proveravaju u odnosu na zahteve proizvoda.",
-        "output": "Podešeni tokovi rada, uputstva koja možete ponovo da koristite i dokumentovan postupak provere rezultata.",
+        "heading": "AI alati za vaš QA workflow.",
+        "body": "Prilagođavam Claude Code i slične alate za rad sa zahtevima, pisanje test case-ova, prijavu bagova i pripremu release-a. Podešavam promptove i skills i definišem kako tim proverava rezultate prema zahtevima aplikacije.",
+        "output": "Podešeni tokovi rada, skills za ponovnu upotrebu i dokumentovan postupak provere rezultata.",
         "checks": [
-          "Praćenje zahteva, pripremu testova i prijavljivanje grešaka.",
-          "Promptove i uputstva za ponovnu upotrebu, uz obaveznu ljudsku proveru rezultata.",
+          "Praćenje zahteva, pisanje test case-ova i prijavljivanje bagova.",
+          "Promptove i skills za ponovnu upotrebu, uz obaveznu ljudsku proveru rezultata.",
           "Odobrene alate i pravila korišćenja podataka. Materijale klijenta ne šaljem spoljnim AI alatima bez pisane dozvole."
         ]
       }
@@ -451,11 +451,11 @@
     "toolsTitle": "Alati koje koristim",
     "tools": [
       {
-        "label": "Provera veba i mrežnog saobraćaja",
+        "label": "Web debugging i mrežni saobraćaj",
         "items": "Chrome DevTools, Charles"
       },
       {
-        "label": "Provera API-ja i podataka",
+        "label": "API testiranje i provera podataka",
         "items": "Postman, Swagger, OpenAPI, DBeaver"
       },
       {
@@ -471,7 +471,7 @@
         "items": "TestRail, Allure TestOps, Jira, Confluence, Notion, Figma"
       },
       {
-        "label": "QA tokovi rada",
+        "label": "QA workflow",
         "items": "Claude Code, Codex"
       }
     ],
@@ -487,27 +487,27 @@
       },
       {
         "question": "Kako dogovaramo cenu?",
-        "answer": "QA provera i plan unapređenja koštaju 750 EUR i uključuju do 25 sati rada. Vođenje QA procesa košta 1.200 EUR za do 40 sati po kalendarskom mesecu, a QA u vašem timu 3.200 EUR za do 128 sati. Za posebno dogovorene zadatke satnica je 20–30 EUR, u zavisnosti od složenosti i trajanja. Cenu, obim rada i eventualne poreze dogovaramo u pisanom obliku pre početka rada."
+        "answer": "QA audit i roadmap: 750 EUR za do 25 sati rada. QA lead: 1.200 EUR za do 40 sati po kalendarskom mesecu. QA u vašem timu: 3.200 EUR za do 128 sati po kalendarskom mesecu. Za posebno dogovorene zadatke satnica je 20–30 EUR, u zavisnosti od složenosti i trajanja. Cenu, obim rada i eventualne poreze dogovaramo u pisanom obliku pre početka rada."
       },
       {
         "question": "Možemo li da potpišemo NDA pre nego što vam omogućimo pristup?",
         "answer": "Da. NDA potpisujemo pre nego što podelite poverljive zahteve, kod, podatke ili podatke za prijavu. Potreban pristup i dozvoljene alate dogovaramo unapred. Materijale klijenta ne šaljem spoljnim AI alatima bez pisane dozvole."
       },
       {
-        "question": "Kada provera počinje i šta vam je potrebno?",
-        "answer": "Datum početka dogovaramo kada potvrdimo obim rada, potpišemo NDA i dogovorimo pristup. Provera obično traje 1–2 nedelje od trenutka kada su dostupni testno okruženje, nalozi i potrebni zahtevi. Ako pristup kasni ili se obim promeni, rok može da se pomeri."
+        "question": "Kada počinje audit i šta vam je potrebno?",
+        "answer": "Početak dogovaramo kad potvrdimo obim rada, potpišemo NDA i dogovorimo pristup. Audit obično traje 1–2 nedelje od trenutka kada su dostupni testno okruženje, nalozi i potrebni zahtevi. Ako pristup kasni ili se obim promeni, rok može da se pomeri."
       },
       {
-        "question": "Da li paket uključuje ispravke, ponovne provere i sprovođenje plana?",
-        "answer": "QA provera uključuje jedan krug provere ispravki u trajanju do dva sata, u okviru ukupnih 25 sati rada. Tu proveru treba da zatražite u roku od 10 radnih dana od dostavljanja izveštaja. Ispravke u proizvodu i sprovođenje plana unapređenja dogovaramo zasebno. U mesečnim paketima ponovne provere ulaze u dogovoreni fond sati."
+        "question": "Da li paket uključuje ispravke, retest i sprovođenje roadmap-a?",
+        "answer": "Audit uključuje jedan retest ispravljenih bagova u trajanju do dva sata, u okviru ukupnih 25 sati rada. Retest treba da zatražite u roku od 10 radnih dana od dostavljanja izveštaja. Ispravke u aplikaciji i sprovođenje roadmap-a dogovaramo zasebno. U mesečnim paketima retest ulazi u dogovoreni fond sati."
       },
       {
         "question": "Da li učestvujete na timskim sastancima?",
-        "answer": "U paketu QA u vašem timu učestvujem na svim redovnim timskim sastancima u dogovorenom radnom vremenu. Sastanci, priprema i dokumentacija ulaze u 128 sati mesečno. Vođenje QA procesa uključuje nedeljni QA sastanak i dogovorene sastanke za planiranje i pripremu novih verzija."
+        "answer": "U paketu QA u vašem timu učestvujem na svim redovnim timskim sastancima u dogovorenom radnom vremenu. Sastanci, priprema i dokumentacija ulaze u 128 sati mesečno. QA lead paket uključuje nedeljni QA review i dogovorene sastanke za planiranje i release."
       },
       {
         "question": "Šta ostaje našem timu?",
-        "answer": "Vašem timu ostaju dogovoreni izveštaji, testovi, dokumentacija i plan unapređenja. Beležim šta je provereno, ograničenja testiranja i preostale rizike. Odluku o objavljivanju donosi vlasnik proizvoda."
+        "answer": "Vašem timu ostaju dogovoreni izveštaji, testovi, dokumentacija i roadmap. Beležim šta je testirano, ograničenja i preostale rizike. Odluku o release-u donosi product owner."
       }
     ],
     "recommendationsTitle": "Ljudi sa kojima sam radila",
@@ -516,25 +516,25 @@
     "process": [
       {
         "title": "Izmene i rokovi",
-        "body": "Prolazimo kroz planirane izmene i rok za objavljivanje. Pregledam zahteve i postojeće testove da odredim šta prvo treba proveriti."
+        "body": "Prolazimo kroz planirane izmene i datum release-a. Pregledam zahteve i postojeće testove da odredim šta prvo treba proveriti."
       },
       {
         "title": "Dogovaramo prioritete i obim",
-        "body": "U ponudi navodim prioritete testiranja, šta dobijate po završetku, rok i fiksnu cenu ili mesečni fond sati. NDA potpisujemo pre nego što podelite poverljive materijale ili omogućite pristup. Zatim dogovaramo pregledače, uređaje i dozvoljene alate."
+        "body": "Dobijate ponudu: šta testiram, šta dobijate na kraju, rok i fiksnu cenu ili mesečni fond sati. NDA potpisujemo pre nego što podelite poverljive materijale ili omogućite pristup. Zatim dogovaramo browsere, uređaje i odobrene alate."
       },
       {
-        "title": "Testiram i javljam rezultate",
-        "body": "Testiram ono što smo dogovorili i beležim nalaze sa koracima za reprodukciju i dokazima. Odmah prijavljujem probleme koji blokiraju rad ili objavljivanje i redovno vas obaveštavam o napretku."
+        "title": "Testiram i prijavljujem bagove",
+        "body": "Testiram dogovoreni obim i beležim nalaze sa koracima za reprodukciju i prilozima. Probleme koji blokiraju rad ili release prijavljujem odmah i redovno javljam kako testiranje napreduje."
       },
       {
-        "title": "Pregledamo rezultate",
-        "body": "Zajedno prolazimo kroz rezultate, pokrivenost testovima i preostale rizike. Vašem timu ostaju testovi, dokumentacija i preporuke. QA provera uključuje jedan krug provere ispravki prema uslovima paketa. Dalji rad dogovaramo zasebno."
+        "title": "Rezultati i sledeći koraci",
+        "body": "Prolazimo kroz nalaze, pokrivenost testovima i preostale rizike. Vašem timu ostaju testovi, dokumentacija i preporuke. Audit uključuje jedan retest prema uslovima paketa. Dalji rad dogovaramo zasebno."
       }
     ],
     "packagesLink": "Pogledajte pakete",
     "nda": "NDA od prvog dana. Potpisujemo ga pre nego što podelite poverljive materijale ili omogućite pristup.",
     "packagesTitle": "Kako možemo da sarađujemo",
-    "packagesIntro": "Počnite od QA provere, prepustite mi vođenje QA procesa ili me uključite u svakodnevni rad tima. U svakom slučaju sarađujete direktno sa mnom.",
+    "packagesIntro": "QA audit, QA lead ili QA u vašem timu. U svakom formatu radite direktno sa mnom.",
     "packagesNote": "Fiksne cene važe za navedeni obim rada i broj sati. Sastanci, priprema i dokumentacija ulaze u taj fond sati. Svaku promenu dogovaramo u pisanom obliku pre početka dodatnog rada. Cene su u evrima, a eventualni porezi navedeni su u ponudi.",
     "packageOutput": "Šta dobijate",
     "packageDetails": "Obim i način rada",
@@ -544,55 +544,55 @@
     "packageProject": "jednokratno",
     "packages": {
       "audit": {
-        "title": "QA provera i plan unapređenja",
+        "title": "QA audit i roadmap",
         "timing": "1–2 nedelje od dobijanja pristupa",
-        "body": "Za proizvod pred objavljivanje ili tim koji želi da zna šta postojeći testovi ne pokrivaju. Pregledam zahteve i QA materijale, testiram dogovorene ključne korisničke tokove i predlažem naredne korake po prioritetu.",
+        "body": "Za tim koji sprema release ili želi da vidi šta postojeći testovi ne pokrivaju. Pregledam zahteve i QA materijale, testiram dogovorene ključne korisničke tokove i predlažem sledeće korake po prioritetu.",
         "outputs": [
-          "Izveštaj o greškama sa koracima za reprodukciju, dokazima i procenom uticaja na poslovanje.",
-          "Pregled pokrivenosti testovima, otvorena pitanja i preostali rizici pri objavljivanju.",
-          "Plan unapređenja QA procesa za narednih 30, 60 i 90 dana i sastanak na kom prolazimo kroz rezultate."
+          "Izveštaj sa nalazima, koracima za reprodukciju, prilozima i procenom uticaja na poslovanje.",
+          "Pregled pokrivenosti testovima, otvorena pitanja i preostali rizici pred release.",
+          "QA roadmap sa prioritetima za narednih 30, 60 i 90 dana i sastanak o rezultatima."
         ],
         "details": [
           "Jedan proizvod i jedno testno okruženje, uz najviše tri ključna korisnička toka koja dogovaramo pre početka rada.",
-          "Do dva pregledača na računaru. Testiranje na mobilnim uređajima i provere API-ja mogu da zamene deo dogovorenih provera u okviru istog fonda sati.",
-          "U 25 sati ulaze pregled, testiranje, izrada izveštaja, jednosatni sastanak o rezultatima i jedan krug provere ispravki u trajanju do dva sata. Proveru ispravki treba da zatražite u roku od 10 radnih dana od dostavljanja izveštaja.",
-          "Bezbednosni audit, testiranje opterećenja i izradu okvira za automatizaciju dogovaramo zasebno. Izveštaj pomaže pri odluci o objavljivanju, a konačnu odluku donosi vlasnik proizvoda."
+          "Do dva desktop browsera. Testiranje na mobilnim uređajima i API testovi mogu da zamene deo dogovorenog obima u okviru istog fonda sati.",
+          "U 25 sati ulaze pregled materijala, testiranje, izveštaj, jednosatni sastanak o rezultatima i jedan retest ispravljenih bagova do dva sata. Retest treba da zatražite u roku od 10 radnih dana od dostavljanja izveštaja.",
+          "Bezbednosni audit, testiranje opterećenja i izradu framework-a za automatizaciju dogovaramo zasebno. Izveštaj pomaže pri odluci o release-u, a konačnu odluku donosi product owner."
         ],
-        "contact": "Opišite proizvod, planirani datum objavljivanja i korisničke tokove koje želite da proverim. Proveriću da li vam ovaj paket odgovara i potvrditi obim rada pre početka."
+        "contact": "Opišite aplikaciju, planirani datum release-a i korisničke tokove koje želite da testiram. Proveriću da li vam audit odgovara i potvrditi obim rada pre početka."
       },
       "lead": {
-        "title": "Vođenje QA procesa",
+        "title": "QA lead",
         "timing": "Mesečno, uz dogovorene termine svake nedelje",
-        "body": "Vodim QA proces uz angažman do 40 sati mesečno. Pregledam planirane zadatke, pomažem timu da dogovori kriterijume za objavljivanje i usklađujem prioritete testiranja sa rizicima proizvoda.",
+        "body": "Vodim QA proces do 40 sati mesečno. Pregledam planirane zadatke, pomažem timu da dogovori release kriterijume i usklađujem prioritete testiranja sa rizicima.",
         "outputs": [
-          "Ažuran QA plan, prioriteti i kriterijumi za objavljivanje.",
-          "Pregled pokrivenosti testovima, načina prijavljivanja i praćenja grešaka i predloga za automatizaciju.",
-          "Nedeljni QA sastanak, mentorska podrška i mesečni pregled odluka i narednih koraka."
+          "Ažuran QA plan, prioriteti i release kriterijumi.",
+          "Pregled pokrivenosti testovima, procesa za prijavu i praćenje bagova i predloga za automatizaciju.",
+          "Nedeljni QA review, mentorstvo i mesečni pregled odluka i sledećih koraka."
         ],
         "details": [
-          "Do 40 sati po kalendarskom mesecu, prema rasporedu koji dogovaramo sa timom. Sastanci i pregledi materijala van sastanaka ulaze u isti fond sati.",
-          "Jedan tim koji razvija proizvod. Dogovaramo na kojim sastancima za planiranje, razradu zahteva i pripremu novih verzija treba da učestvujem.",
-          "Mogu da pomognem pri zapošljavanju, uvođenju u posao i korišćenju AI alata u QA radu, prema dogovorenim prioritetima. Redovno testiranje dogovaramo zasebno ili ga, po dogovoru, uključujemo u isti fond sati.",
+          "Do 40 sati po kalendarskom mesecu, uz raspored dogovoren sa timom. Sastanci i asinhroni review ulaze u isti fond sati.",
+          "Jedan produktni tim. Dogovaramo na kojim sastancima za planiranje, refinement i release treba da učestvujem.",
+          "U okviru dogovorenih prioriteta mogu da pomognem oko zapošljavanja, onboardinga i QA rada uz AI. Redovno testiranje dogovaramo zasebno ili ga, po dogovoru, uključujemo u isti fond sati.",
           "Saradnju dogovaramo iz meseca u mesec. Neiskorišćeni sati se ne prenose u naredni mesec. Promene ili prekid saradnje treba najaviti 14 kalendarskih dana pre obnove."
         ],
-        "contact": "Opišite tim, ritam objavljivanja novih verzija i QA odluke za koje vam je potrebna podrška. Navedite kada treba da budemo dostupni u isto vreme i na kojim sastancima treba da učestvujem."
+        "contact": "Opišite tim, release ritam i QA odgovornosti koje želite da preuzmem. Navedite potrebne zajedničke termine i timske sastanke."
       },
       "embedded": {
         "title": "QA u vašem timu",
         "timing": "Mesečno, u vašim alatima i ritmu rada",
-        "body": "Za tim kome je potrebno testiranje tokom razvoja proizvoda. Uključujem se u vaš način rada, pregledam zahteve tokom planiranja, testiram izmene i redovno ažuriram regresione testove i nalaze.",
+        "body": "Radim QA tokom razvoja kao deo vašeg tima. Pregledam zahteve tokom planiranja, testiram izmene i održavam regresione testove i prijave bagova.",
         "outputs": [
-          "Testiranje dogovorenih izmena u veb i mobilnim aplikacijama i API-jima, uz prijave grešaka u vašem alatu.",
-          "Ažurni testovi i regresione provere, uz proveru ispravljenih grešaka.",
-          "Učešće na svim redovnim timskim sastancima: dnevnim sastancima, razradi zahteva, planiranju, pregledima rezultata, retrospektivama i sastancima za pripremu novih verzija."
+          "Testiranje dogovorenih izmena u web i mobilnim aplikacijama i API-jima, uz prijave bagova u vašem alatu.",
+          "Ažurni test case-ovi, regresioni testovi i retest ispravljenih bagova.",
+          "Učešće na svim redovnim timskim sastancima, uključujući stand-up, refinement, planiranje, review, retrospektive i release pozive."
         ],
         "details": [
-          "Do 128 sati po kalendarskom mesecu za jedan tim koji razvija proizvod. Svi sastanci, priprema, testiranje i dokumentacija ulaze u taj fond sati.",
+          "Do 128 sati po kalendarskom mesecu za jedan produktni tim. Svi sastanci, priprema, testiranje i dokumentacija ulaze u taj fond sati.",
           "Pre početka meseca dogovaramo radne dane, zajedničko radno vreme po CET/CEST i raspored sastanaka. Dodatni sastanci ulaze u isti fond sati. Skrećem pažnju ako zbog njih nema dovoljno vremena za planirano testiranje.",
-          "Održavanje automatizovanih testova, provere podataka i istraživanje integracija planiramo prema prioritetima, zajedno sa ostalim zadacima. Izradu većeg okvira za automatizaciju dogovaramo zasebno.",
+          "Održavanje automatizovanih testova, provere podataka i istraživanje integracija planiramo prema prioritetima, zajedno sa ostalim zadacima. Izradu većeg framework-a za automatizaciju dogovaramo zasebno.",
           "Saradnju dogovaramo iz meseca u mesec. Promene ili prekid saradnje treba najaviti 14 kalendarskih dana pre obnove. Neiskorišćeni sati se ne prenose u naredni mesec. Dodatne sate i rad van dogovorenog vremena ugovaramo zasebno."
         ],
-        "contact": "Opišite proizvod, plan objavljivanja novih verzija i timske sastanke. Navedite alate, potrebno zajedničko radno vreme i šta treba testirati."
+        "contact": "Opišite aplikaciju, release plan i timske sastanke. Navedite alate, potrebno zajedničko radno vreme i šta treba testirati."
       }
     },
     "checksLabel": "Provere mogu da obuhvate"
