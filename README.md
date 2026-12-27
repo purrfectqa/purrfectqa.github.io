@@ -14,7 +14,7 @@ The homepage's package link opens a dialog using the existing sheet interaction.
 
 NDA wording applies before confidential materials or access are shared. Client materials must not be uploaded to external AI tools without written permission. This is a working policy statement, not an assertion of a certification or automatic GDPR compliance.
 
-Only the existing professional case descriptions are published. Fictional examples and downloadable demonstration files have been removed. No private agreement, NDA, banking details or invoice files belong in this public repository.
+Selected work includes the existing professional case descriptions and a clearly labelled independent Pro Anima AI-assisted QA portfolio project. The case links to the public repository and CI results; the homepage's AI tooling area links directly to the case. Fictional client examples and downloadable demonstration files have been removed. No private agreement, NDA, banking details or invoice files belong in this public repository.
 
 Two short recommendation excerpts credit former colleagues Olga Shadura (QA Lead) and Konstantin Oborotov (Senior Frontend Engineer / Tech Lead). The original English wording is preserved on both language versions and links to the received recommendations on Tatiana's LinkedIn profile. Shared excerpts and attribution live in `source/content.json`.
 

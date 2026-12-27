@@ -81,6 +81,17 @@
     <p class="case-result">Test case-ovi i prijave bagova postali su jasniji. Tim je lakše razumeo i pratio release proces.</p>
   </div>
 </details>
+<details class="case" id="case-ai-workflow" data-case-entry="ai-workflow" open>
+  <summary><h2>AI workflow za QA na projektu Pro Anima</h2></summary>
+  <div class="case-prose">
+    <p>Samostalni portfolio projekat na stvarnoj Kotlin/Ktor aplikaciji za prihvatilište za životinje. Kada se profil životinje povuče iz objave, posetioci više ne bi smeli da ga pronađu u katalogu niti da mu pristupe preko direktnog linka.</p>
+    <h3>Moj doprinos</h3>
+    <p>Napravila sam workflow uz Codex, Python i Playwright: nezavisna analiza zahteva i rizika, planiranje testiranja, generisanje predloga testova i analiza neuspelih testova. Pregledani testovi proveravaju nacrt, objavu i povlačenje profila na ruskom, engleskom i srpskom, kroz odvojene administratorske i korisničke sesije.</p>
+    <h3>Rezultat</h3>
+    <p class="case-result">Regresiono testiranje se svakodnevno pokreće u GitHub Actions na izolovanoj lokalnoj instanci aplikacije sa privremenom bazom. Testovi orkestracije koriste simulirane odgovore AI alata, bez poziva modelima i bez izmena na produkciji.</p>
+    <div class="scope-actions"><a href="https://github.com/panipanda/qa-workflow-demo" target="_blank" rel="noopener noreferrer">GitHub repozitorijum</a><a href="https://github.com/panipanda/qa-workflow-demo/actions" target="_blank" rel="noopener noreferrer">CI rezultati</a></div>
+  </div>
+</details>
 </main>
 <footer class="site-footer">
   <p>Tatiana Kashitsyna PR Beograd · MB 66761002 · PIB 113351005</p>
