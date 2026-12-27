@@ -11,7 +11,7 @@ CAT = (ROOT / 'assets/cat-q.svg').read_text(encoding='utf-8').strip()
 CAT = CAT.replace('<svg ', '<svg class="logo-q" aria-hidden="true" focusable="false" ')
 CAT = re.sub(r'fill="#[0-9a-fA-F]{6}"', 'fill="currentColor"', CAT)
 ORDER = list(DATA['en']['scopes'])
-CASES = ['regression', 'team', 'tooling']
+CASES = ['regression', 'team', 'tooling', 'ai-workflow']
 PAGES = ['work', 'about', 'faq', 'packages', 'contact']
 LAYOUT = 'side'
 
@@ -154,12 +154,13 @@ def scope_content(c, key, mobile=False):
     s = c['scopes'][key]
     heading = 'h2'
     checks = ''.join(f'<li>{e(item)}</li>' for item in s['checks'])
+    case_link = f'\n    <a href="work.html#case-ai-workflow">{e(s["caseLink"])}</a>' if 'caseLink' in s else ''
     return f'''<{heading}>{s['heading']}</{heading}>
   <p class="scope-description">{s['body']}</p>
   <p class="scope-outcome"><strong>{c['deliverable']}</strong>{s['output']}</p>
   <details class="scope-detail"><summary>{e(c['checksLabel'])}</summary><ul>{checks}</ul></details>
   <div class="scope-actions">
-    <a class="scope-contact" href="contact.html?scope={key}" data-sheet="contact" data-contact-service="{key}">{c['scopeAction']}</a>
+    <a class="scope-contact" href="contact.html?scope={key}" data-sheet="contact" data-contact-service="{key}">{c['scopeAction']}</a>{case_link}
   </div>'''
 
 
@@ -170,6 +171,11 @@ def case_list(c, modal):
     for key in CASES:
         case = c['cases'][key]
         opened = not modal
+        links = ''.join(
+            f'<a href="{e(item["url"])}" target="_blank" rel="noopener noreferrer">{e(item["label"])}</a>'
+            for item in case.get('links', [])
+        )
+        links = f'\n    <div class="scope-actions">{links}</div>' if links else ''
         output.append(f'''<details class="case" id="case-{key}" data-case-entry="{key}"{' open' if opened else ''}>
   <summary><{title_tag}>{case['short']}</{title_tag}></summary>
   <div class="case-prose">
@@ -177,7 +183,7 @@ def case_list(c, modal):
     <{label_tag}>{c['roleLabel']}</{label_tag}>
     <p>{case['action']}</p>
     <{label_tag}>{c['resultLabel']}</{label_tag}>
-    <p class="case-result">{case['result']}</p>
+    <p class="case-result">{case['result']}</p>{links}
   </div>
 </details>''')
     return '\n'.join(output)

@@ -76,6 +76,16 @@
         "result": "Test cases and bug reports became clearer. The team could understand and follow the release process more easily.",
         "relevance": "I use tools to make QA work more consistent and easier to review. Their output still needs checking against requirements and actual product behaviour.",
         "resultLabel": "Clearer work"
+      },
+      "ai-workflow": {
+        "short": "AI-powered QA workflow for Pro Anima",
+        "context": "An independent portfolio project for a real Kotlin/Ktor animal shelter application. When an animal profile is withdrawn, visitors should no longer be able to find it in the catalogue or open its direct link.",
+        "action": "I built a review-first workflow using Codex, Python and Playwright: independent requirements and risk analysis, test planning, candidate generation and failure triage. The reviewed tests check draft, publication and withdrawal across Russian, English and Serbian using separate admin and visitor sessions.",
+        "result": "The checked-in regression runs daily in GitHub Actions against an isolated local application with a disposable database. Orchestration is tested with mocked AI providers; CI does not call a live model or write to production.",
+        "links": [
+          {"label": "View GitHub repository", "url": "https://github.com/panipanda/qa-workflow-demo"},
+          {"label": "View CI results", "url": "https://github.com/panipanda/qa-workflow-demo/actions"}
+        ]
       }
     },
     "title": "Product QA before release.",
@@ -155,6 +165,7 @@
         "heading": "AI tools that follow your QA process.",
         "body": "I adapt tools such as Claude Code to requirements tracking, test cases, bug reports and release preparation. I refine prompts and skills, and define checks against your product’s requirements.",
         "output": "Configured workflows, reusable skills and a documented review process.",
+        "caseLink": "See the public QA demo",
         "checks": [
           "Requirements tracking, test drafting and defect-report workflows.",
           "Reusable prompts and skills with explicit human review.",
@@ -358,6 +369,16 @@
         "result": "Test case-ovi i prijave bagova postali su jasniji. Tim je lakše razumeo i pratio release proces.",
         "relevance": "Alate koristim da QA rad bude dosledniji i lakši za proveru. Njihove rezultate i dalje treba proveriti u odnosu na zahteve i stvarno ponašanje aplikacije.",
         "resultLabel": "Jasniji rad"
+      },
+      "ai-workflow": {
+        "short": "AI workflow za QA na projektu Pro Anima",
+        "context": "Samostalni portfolio projekat na stvarnoj Kotlin/Ktor aplikaciji za prihvatilište za životinje. Kada se profil životinje povuče iz objave, posetioci više ne bi smeli da ga pronađu u katalogu niti da mu pristupe preko direktnog linka.",
+        "action": "Napravila sam workflow uz Codex, Python i Playwright: nezavisna analiza zahteva i rizika, planiranje testiranja, generisanje predloga testova i analiza neuspelih testova. Pregledani testovi proveravaju nacrt, objavu i povlačenje profila na ruskom, engleskom i srpskom, kroz odvojene administratorske i korisničke sesije.",
+        "result": "Regresiono testiranje se svakodnevno pokreće u GitHub Actions na izolovanoj lokalnoj instanci aplikacije sa privremenom bazom. Testovi orkestracije koriste simulirane odgovore AI alata, bez poziva modelima i bez izmena na produkciji.",
+        "links": [
+          {"label": "GitHub repozitorijum", "url": "https://github.com/panipanda/qa-workflow-demo"},
+          {"label": "CI rezultati", "url": "https://github.com/panipanda/qa-workflow-demo/actions"}
+        ]
       }
     },
     "title": "Prvo QA. Onda release.",
@@ -437,6 +458,7 @@
         "heading": "AI alati za vaš QA workflow.",
         "body": "Prilagođavam Claude Code i slične alate za rad sa zahtevima, pisanje test case-ova, prijavu bagova i pripremu release-a. Podešavam promptove i skills i definišem kako tim proverava rezultate prema zahtevima aplikacije.",
         "output": "Podešeni tokovi rada, skills za ponovnu upotrebu i dokumentovan postupak provere rezultata.",
+        "caseLink": "Pogledajte javni QA demo",
         "checks": [
           "Praćenje zahteva, pisanje test case-ova i prijavljivanje bagova.",
           "Promptove i skills za ponovnu upotrebu, uz obaveznu ljudsku proveru rezultata.",
